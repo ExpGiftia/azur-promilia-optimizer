@@ -1,5 +1,9 @@
 # Azur Promilia PC Optimizer
 
+> **Windows may still report an untrusted publisher by default.** This is a trust limitation of self-signed certificates. The tool does not change Windows certificate trust settings.
+>
+> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](docs/SIGNING.en.md)
+
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 A Windows PC toolkit for shader cache cleanup, cache relocation, and performance tuning on the **JP, KR, and TW** servers.

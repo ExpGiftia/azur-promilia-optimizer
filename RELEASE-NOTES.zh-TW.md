@@ -1,5 +1,9 @@
 # 藍色星原 PC 最佳化工具（國際服）
 
+> **Windows 預設仍可能顯示發行者不受信任。** 這是自我簽署憑證的信任限制。工具不會變更 Windows 憑證的信任設定。
+>
+> 若要讓目前的 Windows 使用者信任此簽章，請先核對憑證的 SHA-256，再視需要手動匯入。 [驗證及信任自我簽署憑證](docs/SIGNING.tw.md)
+
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 一鍵啟動與獨立效能最佳化都會保留日服啟動器。實測關閉啟動器時，遊戲也會一併結束。

@@ -1,5 +1,9 @@
 # Azur Promilia - Performance Analysis
 
+> **Windows may still report an untrusted publisher by default.** This is a trust limitation of self-signed certificates. The tool does not change Windows certificate trust settings.
+>
+> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](SIGNING.en.md)
+
 - Analysis date: 2026-11-30
 - Reference videos:
   - [Technical analysis: what actually causes the performance issues?](https://www.bilibili.com/video/BV1xv1Nz9Ewf)
