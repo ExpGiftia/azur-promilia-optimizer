@@ -2,6 +2,8 @@
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
+一键启动和独立性能优化都会保留日服启动器。实测关闭启动器时，游戏也随之退出。
+
 ## 本版变化
 
 - 双击 `Start-Optimized.bat` 打开工具列表，输入 **1** 进入模式菜单。

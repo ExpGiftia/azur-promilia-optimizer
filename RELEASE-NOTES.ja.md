@@ -2,6 +2,8 @@
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
+日本版では、ゲームの起動時も最適化のみを実行する場合も、ランチャーを起動したままにします。動作確認では、ランチャーを終了するとゲームも終了しました。
+
 ## このバージョンの変更点
 
 - `Start-Optimized.bat` をダブルクリックし、ツール一覧で **1** を選ぶとモード選択画面が開きます。

@@ -28,7 +28,7 @@ One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** o
 The game ships the kernel-level anti-cheat **Tencent ACE**. This toolkit only performs **system-level, reversible** operations:
 
 - power plan switching (High performance)
-- closing the background game launcher (a normal client behavior; only the auto-detected launcher of *your* client is touched)
+- Closing a verified launcher after the game window is ready, except for JP
 - game process priority adjustment (standard Windows API)
 - disabling Game DVR background recording
 - Windows Defender exclusions (less real-time scanning during the 450 MB cache rewrite)
@@ -73,7 +73,7 @@ docs/
 [0] Exit
 ```
 
-Mode 2 flow: **clean the repeatedly-written cache → High performance power plan + Game DVR off → auto-detect and launch your client (JP/KR/TW) → once the game process is up, close the resource-hungry launcher (when auto-detected) → set the game process to High priority** → print in-game recommendations (turn off DLSS, etc.).
+Mode 2 cleans the cache, applies performance settings, and starts the game. Once the game window is ready, the optimizer attempts to close the verified launcher on supported clients and set the game priority to High.
 
 If several clients are detected, the menu asks which one to launch.
 
@@ -94,7 +94,7 @@ Non-interactive usage:
 | `-KeepLauncher` | Do not close the launcher |
 | `-ShutdownWsl` | Also shut down WSL2 to free memory |
 
-The optimizer keeps the JP launcher running. In testing, closing it also exited the game.
+The optimizer keeps the JP launcher running during both startup and standalone optimization. Closing it caused the game to exit during testing. To keep the launcher open on other servers too, use `-KeepLauncher`.
 
 ## Standalone cache cleaner
 
@@ -175,7 +175,9 @@ A cleaner app probably deleted the junction. Run `.\Start-Optimized.bat Move-Cac
 
 Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove Defender exclusions added by System Setup.
 
-**Q: PowerShell blocks the scripts ("not digitally signed" / "running scripts is disabled on this system")?**  That is a default Windows restriction for downloaded scripts, not a security problem. Either double-click the bundled `Start-Optimized.bat` (it bypasses the execution policy), or right-click the zip > Properties > Unblock, or run `Unblock-File` on the extracted folder. For a formal digital signature (commercial distribution) you can sign the scripts with your own Authenticode code-signing certificate.
+**Q: How are the scripts signed?**
+
+The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) certificate, a detached signature for `SHA256SUMS.txt`, and the checksum manifest covering the BAT launchers and the other package files.
 
 ## Sources
 

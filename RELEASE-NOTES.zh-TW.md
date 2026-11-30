@@ -2,6 +2,8 @@
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
+一鍵啟動與獨立效能最佳化都會保留日服啟動器。實測關閉啟動器時，遊戲也會一併結束。
+
 ## 這個版本的變更
 
 - 按兩下 `Start-Optimized.bat` 開啟工具清單，輸入 **1** 進入模式選單。

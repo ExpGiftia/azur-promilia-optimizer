@@ -31,7 +31,7 @@ The game ships the kernel-level anti-cheat **Tencent ACE**.
 
 ### What this toolkit does (system-level, safe)
 
-Only **Windows power plan, process priority, closing the launcher, Defender exclusions, Game DVR, cache cleanup/relocation** - nothing touches game memory or game files, outside ACE's detection scope. Closing the launcher is a normal client behavior (verified by the second video); process priority is a standard Windows API.
+The tool applies Windows performance settings and manages the shader cache. When the game window is ready, it attempts to close the verified launcher on supported clients. The JP launcher stays open during startup and standalone optimization because closing it also exited the game in testing.
 
 ## 3. Optimization plan (by value)
 
@@ -51,7 +51,7 @@ Only **Windows power plan, process priority, closing the launcher, Defender excl
 |---|---|---|
 | Start-Optimized.ps1 | Clean + optimize + launch, one click | Every session |
 | Clean-Cache.ps1 | Cache cleanup only | When you need space |
-| Optimize-Performance.ps1 | High performance power plan + close launcher + high priority (optional WSL2 shutdown) | After the game is running |
+| Optimize-Performance.ps1 | High performance power plan + verified launcher handling + high priority (optional WSL2 shutdown) | After the game is running |
 | Restore-Performance.ps1 | Restore power plan / priority | After gaming |
 | System-Setup.ps1 | Defender exclusions for game/cache dirs + Game DVR off | Once (admin) |
 | Performance-Diagnostics.ps1 | Sample CPU/RAM/GPU while playing | When diagnosing stutter |

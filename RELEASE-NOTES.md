@@ -4,6 +4,8 @@
 
 A Windows PC toolkit for shader cache cleanup, cache relocation, and performance tuning on the **JP, KR, and TW** servers.
 
+The JP launcher stays open during startup and standalone optimization. Closing it caused the game to exit during testing.
+
 ## What's new
 
 - **Start-Optimized.bat** opens the tools menu. Choose **1** to open the mode menu.
