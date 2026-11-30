@@ -1,0 +1,23 @@
+# 藍色星原 PC 最佳化工具（國際服）
+
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+
+## 這個版本的變更
+
+- 按兩下 `Start-Optimized.bat` 開啟工具清單，輸入 **1** 進入模式選單。
+- 清理或最佳化完成後會回到模式選單，輸入 **0** 可返回上一層。
+- 使用 `Restore-Performance.bat` 可還原電源計畫、遊戲處理程序的優先順序和快取位置。
+
+## 快速開始
+
+完整解壓縮 ZIP 後執行 `Start-Optimized.bat`。在模式選單輸入 **1** 僅清理快取，輸入 **2** 則依序清理、最佳化並啟動遊戲。
+
+## 支援伺服器
+
+- **日服（Yostar）** 已在實機驗證
+- **台服（JIMI）** 支援社群回報的兩種快取資料夾
+- **韓服（Nexon）** 支援自動偵測快取資料夾，尚未經實機驗證
+
+需要 Windows 10 或 11，以及 Windows PowerShell 5.1。詳細操作請見 [繁體中文 README](README.zh-TW.md)。
+
+- 授權：程式碼採用 [PolyForm Noncommercial 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md)，文件採用 [CC BY-SA 4.0](LICENSE)。

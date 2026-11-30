@@ -1,0 +1,185 @@
+# Azur Promilia PC 优化工具（国际服：日服 / 韩服 / 台服）
+
+[![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
+
+完整解压后，双击 `Start-Optimized.bat`，在工具列表中输入 **1** 进入模式菜单。清理或优化完成后会回到该菜单，输入 **0** 可返回工具列表。
+
+一键解决《蓝色星原：旅谣》(Azur Promilia) PC 版在国际服（中国大陆以外服务器）最常被反馈的两个问题：
+
+1. **系统盘被着色器缓存无限塞满**：每次启动游戏都会把约 **450 MB** 的 `ShaderProgramCodeCache` 重新写进 `%TEMP%`，而且不会清理旧文件。玩上几天就可能浪费数 GB 空间，还白白消耗 SSD 写入寿命。
+   - 参考视频：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
+2. **卡顿**：瓶颈**不是显卡**，而是 CPU 单线程 + 内存 + 引擎本身。启动器在后台抢 CPU/内存、DLSS 有 bug、游戏越玩越卡（内存泄漏）。
+   - 参考视频：[技术分析：性能问题究竟因何而起？](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[为什么关掉游戏启动器，游戏能够变流畅？](https://www.bilibili.com/video/BV1js11zXEBd)
+
+## 服务器覆盖范围（2026-11-30 核查）
+
+| 服务器 | 代理商 | 客户端文件 | 缓存目录（自动检测） | 覆盖状态 |
+|---|---|---|---|---|
+| 日服 | Yostar | `AzurPromiliaJP.exe` / `AZUPRO_JP_Gamelauncher.exe` | `%TEMP%\YostarJP\AzurPromiliaJP\ShaderProgramCodeCache` | ✅ 已在真实日服安装上实测 |
+| 台服 | JIMI | `AzurPromilia*.exe` / `launcher*.exe` | `%TEMP%\manju\AzurPromilia\...` 或 `%TEMP%\manjuu\...` — **两种目录写法都会处理** | ✅ 社区反馈（PTT/巴哈姆特/NGA），两种变体均已覆盖 |
+| 韩服 | Nexon | `AzurPromilia*.exe`（通过官网 GAME START 流程安装） | 官方未公开确切目录名 — **自动发现**：`%TEMP%\nexon\` 下任何 `AzurPromilia*` 目录也会被处理 | ⚠️ **尚未在真实韩服客户端上实测**。如行为不同，请在 issue 中反馈 |
+| 全球/英文服 | 未定 | 未定 | 未定 | ⏳ 尚未发布（预计 2027），发布后再验证 |
+
+> 中国大陆国服（简体「蓝色星原：旅谣」）已尽可能**排除在外**。支持国服的中文版工具在姊妹项目 `蓝色星原一键优化` 中。
+
+## 安全性（重要）
+
+游戏内置内核级反作弊 **腾讯 ACE**。本工具集只做**系统级、可回滚**的操作：
+
+- 切换电源计划（高性能）
+- 关闭后台游戏启动器（客户端本身的正常行为；只针对自动检测到的你那一份启动器）
+- 调整游戏进程优先级（Windows 标准 API）
+- 关闭 Game DVR 后台录制
+- 添加 Windows Defender 排除项（避免实时扫描拖慢每次 450 MB 的缓存重写）
+- 删除 / 迁移着色器缓存目录（游戏会自行重建）
+
+**不注入、不修改游戏文件/内存/封包/存档**，与 ACE 的检测维度无关，不会被判定作弊。请**不要**在这台机器上使用 OptiScaler、ReShade 等注入类工具。
+
+## 目录结构
+
+```text
+Start-Optimized.bat
+Restore-Performance.bat
+tools/
+docs/
+```
+
+## 快速开始
+
+**首次使用（推荐顺序）：**
+
+```powershell
+# 1) 把缓存目录搬到别的盘（推荐；提示时直接回车用建议的盘）
+.\Start-Optimized.bat Move-Cache-to-Other-Drive
+
+# 2) 安装「登录自愈」：清理软件误删联接后，下次登录自动恢复
+.\Start-Optimized.bat Login-Healer -Install
+
+# 3) 一次性系统设置（会弹出 UAC）
+.\Start-Optimized.bat System-Setup
+
+# 4) 以后每次玩游戏：
+.\Start-Optimized.bat
+```
+
+## Start-Optimized 菜单
+
+```
+[1] 仅清理缓存（不优化、不启动游戏）
+[2] 清理 + 优化 + 启动游戏（一次完成，推荐）
+[3] 优化 + 启动游戏（不清理）
+[4] 仅应用优化（切电源计划，不启动游戏）
+[0] 退出
+```
+
+模式 2 流程：**清理重复写入的缓存 → 高性能电源计划 + 关 Game DVR → 自动检测并启动你的客户端（日/韩/台服）→ 游戏进程起来后关掉抢资源的启动器（检测到才关）→ 游戏进程设为高优先级** → 最后打印游戏内建议（关 DLSS 等）。
+
+若检测到多个客户端，菜单会询问启动哪一个。也可以带参数直接执行：
+
+```powershell
+.\Start-Optimized.bat -Mode 2          # 一键全套
+.\Start-Optimized.bat -Mode 1 -DryRun  # 只预览清理量
+.\Start-Optimized.bat -DetectOnly      # 只打印检测结果
+```
+
+| 参数 | 说明 |
+|---|---|
+| `-Mode 1/2/3/4/0` | 跳过菜单直接执行对应模式 |
+| `-DryRun` | 清理只预览、不删除 |
+| `-WaitSeconds N` | 等待游戏进程出现的最长秒数（默认 180） |
+| `-Priority High/AboveNormal/Normal` | 游戏进程优先级（默认 High） |
+| `-KeepLauncher` | 不关闭启动器 |
+| `-ShutdownWsl` | 顺带关闭 WSL2 释放内存 |
+
+## 独立清理脚本
+
+只想单独清理缓存（不动性能设置、不启动游戏）：
+
+```powershell
+.\Start-Optimized.bat Clean-Cache          # 清理
+.\Start-Optimized.bat Clean-Cache -DryRun  # 预览
+```
+
+它会**自动检测**：缓存目录（日服 `%TEMP%\YostarJP`、台服 `%TEMP%\manju` / `%TEMP%\manjuu`、韩服 `%TEMP%\nexon\AzurPromilia*`）、游戏/启动器是否在运行、以及已安装客户端位置（注册表 + 磁盘扫描，仅供显示）。**没有任何写死的路径。** 删除缓存是安全的：游戏会重新生成，不影响账号和存档。若缓存已迁移到别的盘（是目录联接），清理只清空内容、**保留联接**。
+
+## 各脚本一览
+
+| 脚本 | 用途 | 何时运行 |
+|---|---|---|
+| Start-Optimized | 清理 + 优化 + 启动一次完成 | 每次玩游戏 |
+| Clean-Cache | 只清缓存 | 需要腾空间时 |
+| Optimize-Performance | 只做优化（不启动游戏） | 游戏已在运行 / 已手动启动时 |
+| Restore-Performance | 还原电源计划与优先级 | 玩完之后 |
+| System-Setup | Defender 排除 + 关 Game DVR | 一次性（管理员） |
+| Performance-Diagnostics | 采样 CPU/内存/GPU | 卡顿排查时 |
+| Cache-Monitor | 统计每次启动的写入量 | 想量化问题时 |
+| Move-Cache-to-Other-Drive | 缓存搬到别的盘 | 一次性 / 联接丢失后 |
+| Login-Healer | 登录自动重建联接 | 一次性安装 |
+
+## 游戏内设置建议（最重要）
+
+- **关掉 DLSS**（这游戏的 DLSS 会掉帧、间歇卡顿），改用 FSR 或原生 + TAA；
+- 关闭自适应/动态分辨率；
+- 帧率上限锁到显示器刷新率；游戏内垂直同步关掉、改用驱动/G-Sync；
+- 越玩越卡 = 内存泄漏，**整个游戏大退重进**最有效。
+
+## 系统要求
+
+- Windows 10 / 11（64 位）
+- Windows PowerShell 5.1（系统自带）
+- 脚本为 **UTF-8 with BOM** 编码，PowerShell 5.1 直接运行不会乱码
+- **Windows 11 说明**：完全支持。现代待机（S0）笔记本可能没有「高性能」电源计划——脚本会自动改用「卓越性能」或创建该计划（需管理员）；若仍失败，请到 设置 > 系统 > 电源 把电源模式设为「最佳性能」。
+
+## 还原性能设置和缓存位置
+
+退出游戏和启动器后，双击 `Restore-Performance.bat`。
+
+- **1** 全部还原（默认）
+- **2** 仅还原性能设置
+- **3** 仅恢复缓存位置
+- **0** 退出
+
+恢复缓存位置时，核对列出的目录联接和登录自愈任务，再输入 `YES`。迁移盘上的已有缓存文件会保留。
+
+## 常见问题
+
+**Q：会不会封号？**
+
+不会。全部都是系统级设置，不注入、不修改游戏。详见「安全性」。
+
+**Q：支持哪些服务器？**
+
+日服（Yostar）、台服（JIMI）、韩服（Nexon）。全球/英文服预计 2027 年推出，若它的缓存目录不同，欢迎贡献修改（见 `tools/lib/Azur-Tools.psm1` 的 `Get-AzurCachePaths`）。
+
+**Q：清缓存会不会让加载变慢？**
+
+不会——这游戏每次启动本来就会重写整份缓存（这就是那个 bug）。想保留缓存就用菜单模式 3。
+
+**Q：检测不到我的客户端？**
+
+检测会扫描注册表卸载信息和各固定磁盘的 `YostarGames`、`AzurPromilia`、`Nexon` 文件夹。特殊安装位置请先手动启动游戏，再运行 `.\Start-Optimized.bat Optimize-Performance` 补做优化。
+
+**Q：缓存又出现在 C 盘了？**
+
+多半是清理软件删掉了目录联接。再运行一次 `.\Start-Optimized.bat Move-Cache-to-Other-Drive`，或安装 `Login-Healer -Install` 让系统在登录时自动修复。
+
+**Q：如何全部还原？**
+
+如需移除系统设置添加的 Defender 排除项，请以管理员身份运行 `.\Start-Optimized.bat System-Setup -Remove`。
+
+## 来源
+
+- 视频：[BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/)、[BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)
+- [PTT：SSD 疯狂读写问题](https://pttweb.tw/C_Chat/M.1795713708.A.86D)（台服 `%TEMP%\manju\AzurPromilia`、日服 `%TEMP%\YostarJP\AzurPromiliaJP`）
+- [PTT 回帖：日服/台服目录差异](https://pttweb.tw/C_Chat/M.1795714607.A.276)
+- [AAYYY：PC 掉帧卡顿怎么办（台服 manjuu 文件夹膨胀）](https://www.aayyy.net/藍色星原-旅謠/藍色星原-旅謠-pc-掉幀卡頓怎麼辦-配置需求-ssd-讀寫與常見問題排查一次看/)
+- [NGA：非国服每次启动重生成着色器缓存](https://ngabbs.com/read.php?tid=47993201)
+- [NGA：所有 PC 端玩家注意，检查 C 盘](https://ngabbs.com/read.php?tid=47997774)
+- [TapTap：磁盘杀手 bug](https://www.taptap.cn/moment/875401334814149512)
+- [MMORPGBR：全球版预计 2027；发行商 Yostar(日)/Nexon(韩)/JIMI(台)/Manjuu(中)](https://mmorpgbr.com.br/azur-promilia-ganha-data-de-lancamento-para-novembro-mas-versao-global-ficara-para-2027/)
+- [Gameple：韩服预下载说明](https://www.gameple.co.kr/news/articleView.html?idxno=217064)
+
+## 许可证
+
+双许可：**代码**（`.ps1` / `.psm1`）按 [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](LICENSE) 授权。

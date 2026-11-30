@@ -1,0 +1,5 @@
+# runtime artifacts, do not commit
+*.log
+*.csv
+power-scheme-state.txt
+*.tmp

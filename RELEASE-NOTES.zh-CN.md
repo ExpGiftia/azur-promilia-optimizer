@@ -1,0 +1,23 @@
+# 蓝色星原 PC 优化工具（国际服）
+
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+
+## 本版变化
+
+- 双击 `Start-Optimized.bat` 打开工具列表，输入 **1** 进入模式菜单。
+- 清理或优化完成后会回到模式菜单，输入 **0** 返回上一级。
+- 使用 `Restore-Performance.bat` 可恢复电源计划、游戏进程优先级和缓存位置。
+
+## 快速开始
+
+完整解压 ZIP 后运行 `Start-Optimized.bat`。在模式菜单选择 **1** 仅清理缓存，选择 **2** 则依次清理、优化并启动游戏。
+
+## 服务器支持
+
+- **日服（Yostar）** 已实机验证
+- **台服（JIMI）** 支持社区报告的两种缓存目录
+- **韩服（Nexon）** 支持自动检测缓存目录，尚未实机验证
+
+需要 Windows 10 或 11 和 Windows PowerShell 5.1。详细使用说明见 [简体中文 README](README.zh-CN.md)。
+
+- 许可：代码采用 [PolyForm Noncommercial 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md)，文档采用 [CC BY-SA 4.0](LICENSE)。

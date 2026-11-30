@@ -1,0 +1,187 @@
+# Azur Promilia PC Optimizer (International servers: JP / KR / TW)
+
+[![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
+
+Extract the whole folder, double-click `Start-Optimized.bat` and choose **[1]** to open the mode menu. After an operation finishes, you can choose another mode. Enter **[0]** to return to the tools list.
+
+One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** on the international servers (anything outside mainland China):
+
+1. **The system drive gets endlessly filled with shader cache** - every launch re-writes ~450 MB of `ShaderProgramCodeCache` into `%TEMP%` and never cleans up the old files. A few days of playing can waste several GB and burn SSD write endurance.
+   - Reference: [你的C盘正在被蓝色星原无限塞屎 (Bilibili)](https://www.bilibili.com/video/BV1C714zyEs7/)
+2. **Stutter** - the bottleneck is **not the GPU**: it's CPU single-thread + RAM + the engine itself. The launcher steals CPU/RAM in the background, DLSS is buggy, and the game leaks memory over time.
+   - References: [technical analysis](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [why closing the launcher makes the game smoother](https://www.bilibili.com/video/BV1js11zXEBd)
+
+## Server coverage (checked 2026-11-30)
+
+| Server | Publisher | Client files | Cache directory (auto-detected) | Coverage |
+|---|---|---|---|---|
+| JP | Yostar | `AzurPromiliaJP.exe` / `AZUPRO_JP_Gamelauncher.exe` | `%TEMP%\YostarJP\AzurPromiliaJP\ShaderProgramCodeCache` | ✅ Verified (tested on a real JP install) |
+| TW | JIMI | `AzurPromilia*.exe` / `launcher*.exe` | `%TEMP%\manju\AzurPromilia\...` or `%TEMP%\manjuu\...` - **both variants are handled** | ✅ Community-reported (PTT/Bahamut/NGA); both folder variants cleaned |
+| KR | Nexon | `AzurPromilia*.exe` (installed via the official site's GAME START flow) | exact folder not publicly documented - **auto-discovered**: any `AzurPromilia*` folder under `%TEMP%\nexon\` is also handled | ⚠️ **NOT TESTED on a real KR client yet** - if anything behaves differently, please report an issue |
+| Global / EN | TBD | TBD | TBD | ⏳ Not released yet (planned 2027) - verify when it ships |
+
+> The mainland-CN client (蓝色星原：旅谣, simplified Chinese) is **excluded** where it can be identified. A Chinese edition that supports the CN client exists in the sibling project `蓝色星原一键优化`.
+
+## Safety (important)
+
+The game ships the kernel-level anti-cheat **Tencent ACE**. This toolkit only performs **system-level, reversible** operations:
+
+- power plan switching (High performance)
+- closing the background game launcher (a normal client behavior; only the auto-detected launcher of *your* client is touched)
+- game process priority adjustment (standard Windows API)
+- disabling Game DVR background recording
+- Windows Defender exclusions (less real-time scanning during the 450 MB cache rewrite)
+- deleting / relocating the shader cache directory (the game regenerates it)
+
+**No injection, no game file/memory/packet/save modification** - nothing that ACE looks at. It will not get you banned. Do **not** use injector-style tools (OptiScaler, ReShade, etc.) on this machine.
+
+## Directory structure
+
+```text
+Start-Optimized.bat
+Restore-Performance.bat
+tools/
+docs/
+```
+
+## Quick start
+
+**First-time setup (recommended order):**
+
+```powershell
+# 1) Move the cache directory to another drive (optional but recommended; press Enter for the suggested drive)
+.\Start-Optimized.bat Move-Cache-to-Other-Drive
+
+# 2) Install the logon self-healer (rebuilds the junction if a cleaner app deletes it)
+.\Start-Optimized.bat Login-Healer -Install
+
+# 3) One-time system setup (UAC prompt appears)
+.\Start-Optimized.bat System-Setup
+
+# 4) From now on, every time you play:
+.\Start-Optimized.bat
+```
+
+## Start-Optimized menu
+
+```
+[1] Clean cache only (no optimize, no launch)
+[2] Clean + optimize + launch game (all-in-one, recommended)
+[3] Optimize + launch game (no clean)
+[4] Optimize only (power plan, no launch)
+[0] Exit
+```
+
+Mode 2 flow: **clean the repeatedly-written cache → High performance power plan + Game DVR off → auto-detect and launch your client (JP/KR/TW) → once the game process is up, close the resource-hungry launcher (when auto-detected) → set the game process to High priority** → print in-game recommendations (turn off DLSS, etc.).
+
+If several clients are detected, the menu asks which one to launch.
+
+Non-interactive usage:
+
+```powershell
+.\Start-Optimized.bat -Mode 2          # all-in-one
+.\Start-Optimized.bat -Mode 1 -DryRun  # preview the cleanup
+.\Start-Optimized.bat -DetectOnly      # print detection results only
+```
+
+| Parameter | Description |
+|---|---|
+| `-Mode 1/2/3/4/0` | Skip the menu and run that mode directly |
+| `-DryRun` | Cleaning is preview-only |
+| `-WaitSeconds N` | Max seconds to wait for the game process (default 180) |
+| `-Priority High/AboveNormal/Normal` | Game process priority (default High) |
+| `-KeepLauncher` | Do not close the launcher |
+| `-ShutdownWsl` | Also shut down WSL2 to free memory |
+
+## Standalone cache cleaner
+
+Clean the cache only (no performance changes, no launch):
+
+```powershell
+.\Start-Optimized.bat Clean-Cache          # clean
+.\Start-Optimized.bat Clean-Cache -DryRun  # preview
+```
+
+It **auto-detects everything** - the cache directories (JP `%TEMP%\YostarJP`, TW `%TEMP%\manju` / `%TEMP%\manjuu`, KR `%TEMP%\nexon\AzurPromilia*`), whether the game/launcher is running, and the installed client locations (registry + disk scan, for display only). **No hardcoded paths.** Deleting the cache is safe: the game regenerates it; account/saves are untouched. If a cache dir has been moved to another drive (junction), cleanup clears only its contents and keeps the junction.
+
+## Script overview
+
+| Script | Purpose | When |
+|---|---|---|
+| Start-Optimized | Clean + optimize + launch in one go | Every session |
+| Clean-Cache | Cache cleanup only | When you need the space |
+| Optimize-Performance | Tweaks only (no launch) | Game already running / manually started |
+| Restore-Performance | Restore power plan & priority | After gaming |
+| System-Setup | Defender exclusions + Game DVR off | Once (admin) |
+| Performance-Diagnostics | Sample CPU/RAM/GPU | When diagnosing stutter |
+| Cache-Monitor | Measure per-session writes | When quantifying the issue |
+| Move-Cache-to-Other-Drive | Relocate cache off system drive | Once / after junction loss |
+| Login-Healer | Logon auto-repair of the junction | Once (install) |
+
+## In-game settings (most important)
+
+- **Turn OFF DLSS** (it causes frame drops / intermittent stutter in this game) - use FSR or native + TAA;
+- disable adaptive/dynamic resolution;
+- cap FPS at your monitor refresh rate; disable in-game V-Sync and use driver/G-Sync instead;
+- if the game gets progressively worse, it's the memory leak - **fully restart the game**.
+
+## Requirements
+
+- Windows 10 / 11 (64-bit)
+- Windows PowerShell 5.1 (built into Windows)
+- Scripts are saved as **UTF-8 with BOM**, so PowerShell 5.1 renders all text correctly out of the box.
+- **Windows 11 note**: fully supported. On Modern Standby (S0) laptops the High performance power plan may be hidden - the scripts fall back to Ultimate performance or create the plan (admin required); if it still fails, set **Settings > System > Power > Power mode** to "Best performance".
+
+## Restore settings and cache location
+
+Close the game and launcher, then double-click `Restore-Performance.bat`.
+
+- **1** Restore everything (default)
+- **2** Restore performance only
+- **3** Restore cache location only
+- **0** Exit
+
+For cache restoration, review the junctions and logon repair tasks, then type `YES`. Existing cache files on the destination drive are kept.
+
+## FAQ
+
+**Q: Can I get banned?**
+
+No. Everything is a system-level setting; nothing is injected or modified. See Safety.
+
+**Q: Which servers are supported?**
+
+JP (Yostar), TW (JIMI), KR (Nexon). See the coverage table. The global/EN server is planned for 2027 - if it uses a different cache folder, contributions are welcome (see `tools/lib/Azur-Tools.psm1` -> `Get-AzurCachePaths`).
+
+**Q: Does cleaning the cache make loading slower?**
+
+No - the game re-writes the whole cache on every launch anyway (that's the bug). If you want to keep the cache, use menu mode 3.
+
+**Q: My client was not detected?**
+
+Detection scans registry uninstall info plus `<drive>:\YostarGames`, `<drive>:\AzurPromilia` and `<drive>:\Nexon` folders on fixed disks. For unusual locations, start the game manually and run `.\Start-Optimized.bat Optimize-Performance` to finish the tweaks.
+
+**Q: The cache appeared on C: again?**
+
+A cleaner app probably deleted the junction. Run `.\Start-Optimized.bat Move-Cache-to-Other-Drive` again, or install `Login-Healer -Install` to auto-repair it at logon.
+
+**Q: How do I undo everything?**
+
+Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove Defender exclusions added by System Setup.
+
+## Sources
+
+- Videos: [BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/), [BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)
+- [PTT: SSD 疯狂读写问题](https://pttweb.tw/C_Chat/M.1795713708.A.86D) (TW: `%TEMP%\manju\AzurPromilia`, JP: `%TEMP%\YostarJP\AzurPromiliaJP`)
+- [PTT reply: JP/TW folder differences](https://pttweb.tw/C_Chat/M.1795714607.A.276)
+- [AAYYY: PC 掉帧卡顿怎么办（台服 manjuu 文件夹膨胀）](https://www.aayyy.net/藍色星原-旅謠/藍色星原-旅謠-pc-掉幀卡頓怎麼辦-配置需求-ssd-讀寫與常見問題排查一次看/)
+- [NGA: 非国服每次启动重生成着色器缓存](https://ngabbs.com/read.php?tid=47993201)
+- [NGA: 所有 PC 端玩家注意，检查 C 盘](https://ngabbs.com/read.php?tid=47997774)
+- [TapTap: 磁盘杀手 bug](https://www.taptap.cn/moment/875401334814149512)
+- [MMORPGBR: global version planned for 2027; publishers Yostar(JP)/Nexon(KR)/JIMI(TW)/Manjuu(CN)](https://mmorpgbr.com.br/azur-promilia-ganha-data-de-lancamento-para-novembro-mas-versao-global-ficara-para-2027/)
+- [Gameple: KR pre-download details](https://www.gameple.co.kr/news/articleView.html?idxno=217064)
+
+## License
+
+Dual license: the **code** (`.ps1` / `.psm1`) is licensed under [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](LICENSE).
