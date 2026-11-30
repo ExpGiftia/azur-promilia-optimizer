@@ -168,6 +168,8 @@ docs/
 
 若要移除系統設定新增的 Defender 排除項目，請以系統管理員身分執行 `.\Start-Optimized.bat System-Setup -Remove`。
 
+**Q：出現「此指令碼未簽署」而無法執行？**  這是 Windows 對從網路下載之指令碼的預設限制，並非安全問題。直接點兩下同目錄的 `Start-Optimized.bat`（內建略過執行原則），或對下載的 ZIP 按右鍵 → 內容 → 勾選「解除封鎖」，或對解壓後的資料夾執行 `Unblock-File`。如需正式數位簽章（商業發佈），可用自己的 Authenticode 程式碼簽章憑證簽署。
+
 ## 來源
 
 - 影片：[BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/)、[BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)

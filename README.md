@@ -170,6 +170,8 @@ A cleaner app probably deleted the junction. Run `.\Start-Optimized.bat Move-Cac
 
 Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove Defender exclusions added by System Setup.
 
+**Q: PowerShell blocks the scripts ("not digitally signed" / "running scripts is disabled on this system")?**  That is a default Windows restriction for downloaded scripts, not a security problem. Either double-click the bundled `Start-Optimized.bat` (it bypasses the execution policy), or right-click the zip > Properties > Unblock, or run `Unblock-File` on the extracted folder. For a formal digital signature (commercial distribution) you can sign the scripts with your own Authenticode code-signing certificate.
+
 ## Sources
 
 - Videos: [BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/), [BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)

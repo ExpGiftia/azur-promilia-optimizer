@@ -168,6 +168,8 @@ docs/
 
 Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized.bat System-Setup -Remove` を実行してください。
 
+**Q：「デジタル署名されていません」と表示され、スクリプトを実行できません。**  これはダウンロードしたスクリプトに対する Windows の既定の制限であり、安全性の問題ではありません。同梱の `Start-Optimized.bat` をダブルクリックするか（実行ポリシーを回避します）、ZIP を右クリックしてプロパティから「ブロックの解除」を行うか、展開先で `Unblock-File` を実行してください。正式なデジタル署名（商用配布）には、ご自身の Authenticode コード署名証明書で署名できます。
+
 ## 出典
 
 - 動画：[BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/)、[BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)
