@@ -17,66 +17,42 @@
 #>
 [CmdletBinding()]
 param(
-    [int]$Seconds = 300,
-    [int]$Interval = 3
+    [ValidateRange(1, 86400)][int]$Seconds = 300,
+    [ValidateRange(1, 3600)][int]$Interval = 3,
+    [string]$OutCsv
 )
 
-$ErrorActionPreference = 'SilentlyContinue'
-$OutCsv = Join-Path $PSScriptRoot 'performance-diagnostics.csv'
-
-$cpuC  = '\Processor(_Total)\% Processor Time'
-$memC  = '\Memory\Available MBytes'
-$commC = '\Memory\% Committed Bytes In Use'
-$gpuC  = '\GPU Engine(*)\Utilization Percentage'
-
-$rows = New-Object System.Collections.Generic.List[object]
-$deadline = (Get-Date).AddSeconds($Seconds)
-
-Write-Host ("Diagnostics started: {0} s, every {1} s..." -f $Seconds, $Interval) -ForegroundColor Yellow
-Write-Host "Play normally (especially the scenes that stutter). Ctrl+C to stop early.`n"
-
-while ((Get-Date) -lt $deadline) {
-    $ts = (Get-Date).ToString('HH:mm:ss')
-    $cpu = $null; $avail = $null; $comm = $null; $gmax = $null
-
-    $s = Get-Counter -Counter $cpuC -ErrorAction SilentlyContinue
-    if ($s) { $cpu = [math]::Round($s.CounterSamples[0].CookedValue, 1) }
-
-    $s = Get-Counter -Counter $memC -ErrorAction SilentlyContinue
-    if ($s) { $avail = [math]::Round($s.CounterSamples[0].CookedValue, 0) }
-
-    $s = Get-Counter -Counter $commC -ErrorAction SilentlyContinue
-    if ($s) { $comm = [math]::Round($s.CounterSamples[0].CookedValue, 1) }
-
-    $s = Get-Counter -Counter $gpuC -ErrorAction SilentlyContinue
-    if ($s -and $s.CounterSamples) { $gmax = [math]::Round(($s.CounterSamples | Measure-Object CookedValue -Maximum).Maximum, 1) }
-
-    $rows.Add([pscustomobject]@{
-        Time          = $ts
-        CPU_Pct       = $cpu
-        RAMFree_MB    = $avail
-        RAMCommit_Pct = $comm
-        GPUbusiest_Pct = $gmax
-    }) | Out-Null
-
-    Write-Host ("{0}  CPU {1}%  free RAM {2} MB  committed {3}%  GPU busiest {4}%" -f $ts, $cpu, $avail, $comm, $gmax)
-    Start-Sleep -Seconds $Interval
+$ErrorActionPreference = 'Stop'
+if (!$OutCsv) {
+    $fileName = 'performance-diagnostics-{0}.csv' -f (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+    $OutCsv = Join-Path (Split-Path -Parent $PSScriptRoot) $fileName
 }
+$OutCsv = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutCsv)
+$clock = [Diagnostics.Stopwatch]::StartNew()
 
-if ($rows.Count -gt 0) {
-    $rows | Export-Csv -LiteralPath $OutCsv -NoTypeInformation -Encoding UTF8
-    Write-Host "`nDetails saved to: $OutCsv" -ForegroundColor Cyan
+Write-Host ('Sampling for {0} seconds at {1}-second intervals.' -f $Seconds, $Interval) -ForegroundColor Yellow
+Write-Host ('Writing samples to {0}. Press Ctrl+C to stop early.' -f $OutCsv) -ForegroundColor Cyan
 
-    $avgCpu = [math]::Round(($rows | Where-Object { $_.CPU_Pct -ne $null } | Measure-Object CPU_Pct -Average).Average, 1)
-    $avgGpu = [math]::Round(($rows | Where-Object { $_.GPUbusiest_Pct -ne $null } | Measure-Object GPUbusiest_Pct -Average).Average, 1)
-    $firstRam = $rows[0].RAMFree_MB
-    $lastRam  = $rows[$rows.Count - 1].RAMFree_MB
-    Write-Host "===== Summary =====" -ForegroundColor Yellow
-    Write-Host ("Average CPU {0}% / GPU (busiest engine) {1}%" -f $avgCpu, $avgGpu)
-    if ($firstRam -and $lastRam) {
-        $delta = [math]::Round($firstRam - $lastRam, 0)
-        Write-Host ("Free RAM: start {0} MB -> end {1} MB (delta {2} MB)" -f $firstRam, $lastRam, $delta)
-        if ($delta -gt 800) { Write-Host "Free RAM is shrinking steadily - consistent with a memory leak. Fully restarting the game is the most effective fix." -ForegroundColor DarkYellow }
+do {
+    $sampleTime = Get-Date
+    $cpu = Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'" -ErrorAction SilentlyContinue
+    $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory -ErrorAction SilentlyContinue
+    $gpu = Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine -ErrorAction SilentlyContinue
+    $row = [pscustomobject]@{
+        Time = $sampleTime.ToString('yyyy-MM-dd HH:mm:ss')
+        CPU_Pct = $cpu.PercentProcessorTime
+        RAMFree_MB = $memory.AvailableMBytes
+        RAMCommit_Pct = $memory.PercentCommittedBytesInUse
+        GPUbusiest_Pct = ($gpu | Measure-Object UtilizationPercentage -Maximum).Maximum
     }
-    Write-Host "Reading: if GPU stays far below 90% while CPU is high and RAM shrinks, the bottleneck is CPU/RAM, not the GPU. Prioritize: close the launcher, close background apps, restart the game to clear leaked memory, turn off DLSS." -ForegroundColor Cyan
-}
+    $row | Export-Csv -LiteralPath $OutCsv -NoTypeInformation -Encoding UTF8 -Append
+    Write-Host ('{0}  CPU {1}%  free RAM {2} MB  committed {3}%  busiest GPU engine {4}%' -f $row.Time, $row.CPU_Pct, $row.RAMFree_MB, $row.RAMCommit_Pct, $row.GPUbusiest_Pct)
+    if ($null -eq $row.CPU_Pct -and $null -eq $row.RAMFree_MB -and $null -eq $row.GPUbusiest_Pct) {
+        throw 'Windows returned no performance counter data.'
+    }
+
+    $remaining = $Seconds - $clock.Elapsed.TotalSeconds
+    if ($remaining -gt 0) { Start-Sleep -Milliseconds ([int](1000 * [Math]::Min($Interval, $remaining))) }
+} while ($clock.Elapsed.TotalSeconds -lt $Seconds)
+
+Write-Host ('Sampling finished. CSV saved to {0}.' -f $OutCsv) -ForegroundColor Cyan

@@ -42,6 +42,7 @@ param(
     [switch]$ShutdownWsl
 )
 
+$script:OptimizerEntryPath = $PSCommandPath
 $ErrorActionPreference = 'Continue'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.txt'
@@ -103,21 +104,49 @@ function Invoke-SelectedMode {
 
     # ---------- Mode 1: clean only ----------
     if ($Mode -eq 1) {
-        Write-Host "`nMode 1: clean cache only" -ForegroundColor Yellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`nキャッシュの削除" } else { "`nMode 1: clean cache only" }) -ForegroundColor Yellow
         $rows = @(Invoke-AzurCacheCleanup -DryRun:$DryRun -Force:$false)
         foreach ($r in $rows) {
             if ($r.Path -eq '(total)') { continue }
             $mb = [math]::Round($r.Bytes / 1MB, 1)
-            if (-not $r.Exists) { Write-Host ("  [skip] {0} (missing)" -f $r.Path) -ForegroundColor DarkGray }
-            else { Write-Host ("  [{0}] {1} -> {2} files / {3} MB" -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
+            if (-not $r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [対象なし] {0}" } else { "  [skip] {0} (missing)" }) -f $r.Path) -ForegroundColor DarkGray }
+            else { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
         }
         $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
-        Write-Host ("  Total: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (preview, nothing deleted)' } else { '' })) -ForegroundColor Yellow
-        Write-Host "`nTip: use mode 2 to clean + optimize + launch in one go." -ForegroundColor DarkGray
+        Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  合計 {0} ファイル / {1:N1} MB{2}" } else { "  Total: {0} files / {1:N1} MB{2}" }) -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '（プレビュー。ファイルは削除されません）' } else { ' (preview, nothing deleted)' }) } else { '' })) -ForegroundColor Yellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n削除から起動まで続けて行うには、モード 2 を選択してください。" } else { "`nTip: use mode 2 to clean + optimize + launch in one go." }) -ForegroundColor DarkGray
         return
     }
 
     # ---------- Modes 2/3/4 ----------
+    if ($Mode -in 2, 3) {
+        $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+        $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+        if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) -ForegroundColor Yellow
+            $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
+                '-Mode', $Mode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+            if ($DryRun) { $arguments += '-DryRun' }
+            if ($KeepLauncher) { $arguments += '-KeepLauncher' }
+            if ($ShutdownWsl) { $arguments += '-ShutdownWsl' }
+            $processOptions = @{
+                FilePath = Join-Path $PSHOME 'powershell.exe'
+                Verb = 'RunAs'
+                ArgumentList = $arguments
+                PassThru = $true
+                ErrorAction = 'Stop'
+            }
+            try {
+                $child = Start-Process @processOptions
+                $child.WaitForExit()
+                if ($child.ExitCode -ne 0) { throw "PowerShell exit code: $($child.ExitCode)" }
+            } catch {
+                throw ('Elevated launch failed or was cancelled: {0}' -f $_.Exception.Message)
+            }
+            return
+        }
+    }
+
     $doClean  = ($Mode -eq 2)
     $doLaunch = ($Mode -eq 2 -or $Mode -eq 3)
 
@@ -127,7 +156,7 @@ function Invoke-SelectedMode {
         foreach ($r in $rows) {
             if ($r.Path -eq '(total)') { continue }
             $mb = [math]::Round($r.Bytes / 1MB, 1)
-            if ($r.Exists) { Write-Host ("  [{0}] {1} -> {2} files / {3} MB" -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
+            if ($r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
         }
         $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
         Write-Host ("  Cleaned: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (DryRun preview)' } else { '' })) -ForegroundColor Green
@@ -180,7 +209,7 @@ function Invoke-SelectedMode {
         return
     }
     $launch = @{ FilePath = $startPath; ErrorAction = 'Stop' }
-    Start-Process @launch
+    $startedProcess = Start-Process @launch -PassThru
     Write-Host ("  Started: {0}" -f $startPath) -ForegroundColor Green
 
     $procName = ''
@@ -203,11 +232,34 @@ function Invoke-SelectedMode {
     Write-Host ("  Game process found: {0} (PID {1})" -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
 
     # Close launcher (core tweak: the launcher steals CPU/RAM)
-    if (-not $KeepLauncher -and $client.LauncherPath) {
+    if ($client.Key -eq 'JP') {
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) -ForegroundColor DarkYellow
+    } elseif (-not $KeepLauncher -and $client.LauncherPath) {
+        $readyGame = $null
+        do {
+            foreach ($process in $game) {
+                $process.Refresh()
+                if (!$process.HasExited -and $process.MainWindowHandle -ne [IntPtr]::Zero) {
+                    $readyGame = $process
+                    break
+                }
+            }
+            if ($readyGame -or (Get-Date) -ge $deadline) { break }
+            Start-Sleep -Milliseconds 500
+        } while ($true)
+
+        if ($readyGame) {
+            Start-Sleep -Seconds 5
+            $readyGame.Refresh()
+        }
+        if (!$readyGame -or $readyGame.HasExited -or $readyGame.MainWindowHandle -eq [IntPtr]::Zero) {
+            Write-Warning 'The game window is not ready. The launcher will stay open.'
+            return
+        }
+
         $launchers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
             ($_.Path -and $_.Path -ieq $client.LauncherPath) -or
-            $_.ProcessName -eq 'AZUPRO_JP_Gamelauncher' -or
-            ($_.ProcessName -eq 'launcher' -and $_.Path -and $_.Path -match 'AzurPromilia')
+            ($startPath -ieq $client.LauncherPath -and $_.Id -eq $startedProcess.Id)
         })
         foreach ($l in $launchers) {
             try {
@@ -217,7 +269,7 @@ function Invoke-SelectedMode {
                 } else { Write-Warning ("PID {0}: timeout" -f $l.Id) }
             } catch { Write-Warning $_.Exception.Message }
         }
-        if ($launchers.Count -eq 0) { Write-Host "  No running launcher found (it may have exited already)." -ForegroundColor DarkGray }
+        if ($launchers.Count -eq 0) { Write-Host "  No verified launcher process found. Check whether the launcher is still running." -ForegroundColor DarkGray }
     }
 
     # High priority
@@ -229,7 +281,7 @@ function Invoke-SelectedMode {
 
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host " All done! In-game recommendations:" -ForegroundColor Cyan
+    Write-Host " Game started. In-game recommendations:" -ForegroundColor Cyan
     Write-Host "   - Turn OFF DLSS (it causes frame drops in this game), use FSR or native+TAA" -ForegroundColor Yellow
     Write-Host "   - Disable dynamic resolution; cap FPS to your refresh rate" -ForegroundColor Yellow
     Write-Host "   - Getting worse over time = memory leak; fully restart the game" -ForegroundColor Yellow
@@ -239,24 +291,24 @@ function Invoke-SelectedMode {
 
 Write-Banner
 if ($Mode -ne -1) {
-    if ($Mode -eq 0) { Write-Host "Exited." -ForegroundColor DarkGray; return }
+    if ($Mode -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { "Exited." }) -ForegroundColor DarkGray; return }
     Invoke-SelectedMode -Mode $Mode
     return
 }
 
 while ($true) {
-    Write-Host "`nChoose a mode:" -ForegroundColor Yellow
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n操作を選択してください。" } else { "`nChoose a mode:" }) -ForegroundColor Yellow
     Write-Host "  [1] Clean cache only (no optimize, no launch)"
     Write-Host "  [2] Clean + optimize + launch game (all-in-one, recommended)"
     Write-Host "  [3] Optimize + launch game (no clean)"
     Write-Host "  [4] Optimize only (power plan, no launch)"
     Write-Host "  [0] Exit"
-    $pick = Read-Host "Enter number"
+    $pick = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "番号を入力してください" } else { "Enter number" })
     if ($null -eq $pick) { return }
     $choice = 0
     if (-not [int]::TryParse([string]$pick, [ref]$choice)) { $choice = -1 }
-    if ($choice -lt 0 -or $choice -gt 4) { Write-Host "Invalid choice. Please try again." -ForegroundColor Red; continue }
-    if ($choice -eq 0) { Write-Host "Exited." -ForegroundColor DarkGray; return }
+    if ($choice -lt 0 -or $choice -gt 4) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "選択できる番号を入力してください。" } else { "Invalid choice. Please try again." }) -ForegroundColor Red; continue }
+    if ($choice -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { "Exited." }) -ForegroundColor DarkGray; return }
     try {
         Invoke-SelectedMode -Mode $choice
     } catch {

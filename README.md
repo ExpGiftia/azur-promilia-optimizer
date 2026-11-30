@@ -94,6 +94,8 @@ Non-interactive usage:
 | `-KeepLauncher` | Do not close the launcher |
 | `-ShutdownWsl` | Also shut down WSL2 to free memory |
 
+The optimizer keeps the JP launcher running. In testing, closing it also exited the game.
+
 ## Standalone cache cleaner
 
 Clean the cache only (no performance changes, no launch):
@@ -106,6 +108,8 @@ Clean the cache only (no performance changes, no launch):
 It **auto-detects everything** - the cache directories (JP `%TEMP%\YostarJP`, TW `%TEMP%\manju` / `%TEMP%\manjuu`, KR `%TEMP%\nexon\AzurPromilia*`), whether the game/launcher is running, and the installed client locations (registry + disk scan, for display only). **No hardcoded paths.** Deleting the cache is safe: the game regenerates it; account/saves are untouched. If a cache dir has been moved to another drive (junction), cleanup clears only its contents and keeps the junction.
 
 ## Script overview
+
+Double-click `Performance-Monitor.bat` while playing to capture CPU, memory, and GPU metrics for five minutes. The CSV is saved in the project folder.
 
 | Script | Purpose | When |
 |---|---|---|
@@ -132,6 +136,7 @@ It **auto-detects everything** - the cache directories (JP `%TEMP%\YostarJP`, TW
 - Windows PowerShell 5.1 (built into Windows)
 - Scripts are saved as **UTF-8 with BOM**, so PowerShell 5.1 renders all text correctly out of the box.
 - **Windows 11 note**: fully supported. On Modern Standby (S0) laptops the High performance power plan may be hidden - the scripts fall back to Ultimate performance or create the plan (admin required); if it still fails, set **Settings > System > Power > Power mode** to "Best performance".
+- Modes 2 and 3 and standalone optimization that waits for the game request administrator privileges when needed. Cache cleanup, detection, and power-plan-only mode do not request elevation.
 
 ## Restore settings and cache location
 

@@ -31,6 +31,35 @@ param(
     [switch]$ShutdownWsl
 )
 
+$script:OptimizerEntryPath = $PSCommandPath
+if (!$NoWait) {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+    if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) -ForegroundColor Yellow
+        $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
+            '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+        if ($KeepLauncher) { $arguments += '-KeepLauncher' }
+        if ($ShutdownWsl) { $arguments += '-ShutdownWsl' }
+        $processOptions = @{
+            FilePath = Join-Path $PSHOME 'powershell.exe'
+            Verb = 'RunAs'
+            ArgumentList = $arguments
+            PassThru = $true
+            ErrorAction = 'Stop'
+        }
+        try {
+            $child = Start-Process @processOptions
+            $child.WaitForExit()
+            if ($child.ExitCode -ne 0) { throw "PowerShell exit code: $($child.ExitCode)" }
+        } catch {
+            $message = if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '管理者権限での実行に失敗したか、操作が取り消されました。' } else { 'Elevated optimization failed or was cancelled.' }
+            throw ('{0} {1}' -f $message, $_.Exception.Message)
+        }
+        return
+    }
+}
+
 $ErrorActionPreference = 'Continue'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.txt'
@@ -72,14 +101,42 @@ Write-Host ("Game process found: {0} (PID {1})" -f $game[0].ProcessName, $game[0
 
 # 4) Close the launcher (auto-detected paths, nothing hardcoded)
 if (-not $KeepLauncher) {
-    $launcherPaths = @()
-    foreach ($c in @(Get-AzurClients)) {
-        if ($c.LauncherPath) { $launcherPaths += $c.LauncherPath }
+    $readyGame = $null
+    do {
+        foreach ($process in $game) {
+            $process.Refresh()
+            if (!$process.HasExited -and $process.MainWindowHandle -ne [IntPtr]::Zero) {
+                $readyGame = $process
+                break
+            }
+        }
+        if ($readyGame -or (Get-Date) -ge $deadline) { break }
+        Start-Sleep -Milliseconds 500
+    } while ($true)
+
+    if ($readyGame) {
+        Start-Sleep -Seconds 5
+        $readyGame.Refresh()
     }
+    if (!$readyGame -or $readyGame.HasExited -or $readyGame.MainWindowHandle -eq [IntPtr]::Zero) {
+        Write-Warning 'The game window is not ready. The launcher will stay open.'
+        return
+    }
+
+    $clients = @(Get-AzurClients | Where-Object {
+        $client = $_
+        if (!$client.ExePath -or !$client.LauncherPath) { return $false }
+        $name = [IO.Path]::GetFileNameWithoutExtension($client.ExePath)
+        @($game | Where-Object {
+            $_.ProcessName -ieq $name -and (!$_.Path -or $_.Path -ieq $client.ExePath)
+        }).Count -gt 0
+    })
+    if (@($clients | Where-Object Key -eq 'JP').Count) {
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) -ForegroundColor DarkYellow
+    }
+    $launcherPaths = @($clients | Where-Object Key -ne 'JP' | ForEach-Object LauncherPath)
     $launchers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        ($_.Path -and $launcherPaths -contains $_.Path) -or
-        $_.ProcessName -eq 'AZUPRO_JP_Gamelauncher' -or
-        ($_.ProcessName -eq 'launcher' -and $_.Path -and $_.Path -match 'AzurPromilia')
+        ($_.Path -and $_.Path -in $launcherPaths)
     })
     foreach ($l in $launchers) {
         try {
@@ -89,7 +146,7 @@ if (-not $KeepLauncher) {
             } else { Write-Warning ("PID {0}: timeout" -f $l.Id) }
         } catch { Write-Warning $_.Exception.Message }
     }
-    if ($launchers.Count -eq 0) { Write-Host "No running launcher found (it may have exited already)." -ForegroundColor DarkGray }
+    if ($launcherPaths.Count -gt 0 -and $launchers.Count -eq 0) { Write-Host "No verified launcher process found. Check whether the launcher is still running." -ForegroundColor DarkGray }
 }
 
 # 5) Game priority
