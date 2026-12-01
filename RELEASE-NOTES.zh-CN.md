@@ -27,3 +27,5 @@
 需要 Windows 10 或 11 和 Windows PowerShell 5.1。详细使用说明见 [简体中文 README](README.zh-CN.md)。
 
 - 许可：代码采用 [PolyForm Noncommercial 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md)，文档采用 [CC BY-SA 4.0](LICENSE)。
+
+v1.0.1 提供英文、日文和繁体中文独立安装包，每种语言都有 ZIP 和 7z 两种格式。 [v1.0.1 Release](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1)

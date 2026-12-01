@@ -27,3 +27,5 @@ ZIP ファイルを展開し、`Start-Optimized.bat` を起動してください
 Windows 10 または 11 と Windows PowerShell 5.1 が必要です。詳しくは [日本語 README](README.ja.md) をご覧ください。
 
 - ライセンス：コードは [PolyForm Noncommercial 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md)、ドキュメントは [CC BY-SA 4.0](LICENSE)。
+
+v1.0.1 では、英語版・日本語版・繁体字中国語版を個別に配布しています。それぞれ ZIP 形式と 7z 形式からお選びいただけます。 [v1.0.1 Release](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1)

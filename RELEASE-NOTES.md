@@ -31,3 +31,5 @@ Extract the entire ZIP and double-click **Start-Optimized.bat**. In the mode men
 - Requires Windows 10 or 11 and Windows PowerShell 5.1.
 - Scheduled tasks, cache junctions, and Defender exclusions are managed separately. See the [English README](README.md), [日本語](README.ja.md), [繁體中文](README.zh-TW.md), or [简体中文](README.zh-CN.md).
 - [Code: PolyForm Noncommercial 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) · [Docs: CC BY-SA 4.0](LICENSE)
+
+The v1.0.1 release has separate English, Japanese, and Traditional Chinese packages. Each language is available as ZIP or 7z. [v1.0.1 Release](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1)
