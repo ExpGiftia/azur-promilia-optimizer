@@ -3,7 +3,7 @@
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
 
-**專案介紹影片 (YouTube)** · [中文](https://youtu.be/0kyk1XeCL9o) · [English](https://youtu.be/WTBhEeQLDuM) · [日本語](https://youtu.be/DDmrg0ne4tQ)
+**專案介紹影片 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
 > **Windows 預設仍可能顯示發行者不受信任。** 這是自我簽署憑證的信任限制。工具不會變更 Windows 憑證的信任設定。
 >
@@ -179,9 +179,9 @@ docs/
 
 若要移除系統設定新增的 Defender 排除項目，請以系統管理員身分執行 `.\Start-Optimized.bat System-Setup -Remove`。
 
-**Q: 如何驗證指令碼簽章？**
+**Q：如何驗證指令碼簽章？**
 
-PowerShell 指令碼與模組附有自我簽署的 Authenticode 簽章。Windows 預設不信任此發行者。發行套件包含公開憑證 [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer)、`SHA256SUMS.txt` 和其分離式簽章，可用來核對 BAT 啟動檔與其他套件檔案。
+PowerShell 指令碼與模組附有自我簽署的 Authenticode 簽章。Windows 預設不信任此發行者。發行套件包含公開憑證 [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) 和 `SHA256SUMS.txt`，可用來核對 BAT 啟動檔與其他套件檔案。
 
 ## 來源
 

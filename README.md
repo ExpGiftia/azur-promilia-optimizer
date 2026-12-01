@@ -183,7 +183,7 @@ Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove D
 
 **Q: How are the scripts signed?**
 
-The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) certificate, a detached signature for `SHA256SUMS.txt`, and the checksum manifest covering the BAT launchers and the other package files.
+The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) certificate and the `SHA256SUMS.txt` checksum manifest covering the BAT launchers and the other package files.
 
 ## Sources
 
