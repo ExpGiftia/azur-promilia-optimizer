@@ -1,13 +1,13 @@
 # Azur Promilia PC 最適化ツール（国際サーバー版：日本 / 韓国 / 台湾）
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
+[![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
 > **Windows の既定の設定では、発行元が信頼されていないと表示される場合があります。** 自己署名証明書は既定では信頼されません。本ツールは Windows の証明書の信頼設定を変更しません。
 >
-> ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
+> ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
 
 ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
@@ -18,7 +18,7 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 2. **カクつき**：ボトルネックは **GPU ではありません**。CPU のシングルスレッド性能とメモリ、そしてエンジン自体が原因です。ランチャーがバックグラウンドで CPU/メモリを消費し、DLSS に不具合があり、プレイ時間が長いほどメモリリークで重くなります。
    - 参考動画：[技術解説：性能問題の本当の原因](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[ランチャーを終了すると快適になる理由](https://www.bilibili.com/video/BV1js11zXEBd)
 
-日本語で操作する場合は、開始時に `Start-Optimized-ja.bat`、復元時に `Restore-Performance-ja.bat` を実行してください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
+日本語で操作する場合は、起動時に `Start-Optimized-ja.bat`、復元時に `Restore-Performance-ja.bat` を実行してください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
 
 ## 対応サーバーと検証状況（2026-11-30 時点）
 
@@ -29,7 +29,7 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 | 韓国 | Nexon | `AzurPromilia*.exe`（公式サイトの GAME START から導入） | 正確なフォルダ名は公開されていません — **自動検出**：`%TEMP%\nexon\` 配下の `AzurPromilia*` フォルダにも対応 | ⚠️ **実機未検証**。挙動が異なる場合は GitHub の Issues からお知らせください |
 | グローバル版 | 未定 | 未定 | 未定 | ⏳ 未リリース（2027 年予定）。リリース後に要検証 |
 
-> 中国本土サーバー（簡体字版「蓝色星原：旅谣」）は可能な範囲で**対象外**としています。中国本土サーバー対応版は姉妹プロジェクト `蓝色星原一键优化` をご覧ください。
+> 中国本土サーバー（簡体字版「蓝色星原：旅谣」）は可能な限り自動検出の対象から除外しています。中国本土サーバー対応版は姉妹プロジェクト `蓝色星原一键优化` をご覧ください。
 
 ## 安全性について（重要）
 
@@ -102,16 +102,16 @@ docs/
 
 日本版では、ゲームの起動時も、最適化だけを実行する場合も、ランチャーを起動したままにします。動作確認では、ランチャーを終了するとゲームも終了しました。ほかのサーバーでもランチャーを起動したままにするには、`-KeepLauncher` を指定してください。
 
-## 単体のキャッシュクリーンアップ
+## キャッシュだけを削除する
 
-キャッシュのクリーンアップだけを実行したい場合（性能設定の変更なし・ゲーム起動なし）：
+パフォーマンス設定を変更せず、ゲームも起動せずにキャッシュだけを削除するには、次のコマンドを実行してください。
 
 ```powershell
 .\Start-Optimized.bat Clean-Cache          # クリーンアップを実行
 .\Start-Optimized.bat Clean-Cache -DryRun  # プレビューのみ
 ```
 
-キャッシュフォルダ（日本 `%TEMP%\YostarJP`、台湾 `%TEMP%\manju` / `%TEMP%\manjuu`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、中身だけを消して**ジャンクションは保持**します。
+キャッシュフォルダ（日本 `%TEMP%\YostarJP`、台湾 `%TEMP%\manju` / `%TEMP%\manjuu`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、中のファイルだけを削除し、**ジャンクションは保持**します。
 
 ## ツール一覧
 
@@ -119,7 +119,7 @@ docs/
 
 | スクリプト | 用途 | 実行タイミング |
 |---|---|---|
-| Start-Optimized | キャッシュ削除 + 最適化 + 起動をまとめて実行 | プレイするたび |
+| Start-Optimized | キャッシュ削除 + 最適化 + 起動をまとめて実行 | プレイ前 |
 | Clean-Cache | キャッシュのクリーンアップのみ | 空き容量を確保したいとき |
 | Optimize-Performance | 最適化のみ（起動しない） | ゲーム起動後 / 手動起動時 |
 | Restore-Performance | 電源プランと優先度を戻す | プレイ後 |
@@ -131,8 +131,8 @@ docs/
 
 ## ゲーム内設定のアドバイス（最も重要）
 
-- **DLSS をオフ**（本作の DLSS はフレーム低下・断続的なカクつきの原因になります）。FSR またはネイティブ + TAA を使用してください。
-- アダプティブ（適応型）/動的解像度をオフにしてください。
+- **DLSS をオフ**（本作の DLSS はフレームレートの低下・断続的なカクつきの原因になります）。FSR またはネイティブ + TAA を使用してください。
+- 適応解像度（動的解像度）をオフにしてください。
 - フレームレート上限をモニターのリフレッシュレートに合わせて、ゲーム内の垂直同期をオフにし、ドライバ/G-Sync を使ってください。
 - プレイ時間とともに重くなるのはメモリリークです。**ゲームを完全に再起動**するのが最も効果的です。
 
@@ -142,7 +142,7 @@ docs/
 - Windows PowerShell 5.1（標準搭載）
 - スクリプトは **UTF-8（BOM 付き）** のため、PowerShell 5.1 でそのまま文字化けせず動作します
 - **Windows 11 について**：Modern Standby（S0）搭載のノート PC では「高パフォーマンス」プランが非表示の場合があります。その場合、スクリプトは「究極のパフォーマンス」への切り替え、またはプランの作成（要管理者権限）を自動で試みます。それでも失敗する場合は、設定 > システム > 電源 の「電源モード」を「最適なパフォーマンス」にしてください。
-- モード 2・3 と、ゲームプロセスを待機する最適化ツールでは、必要に応じて管理者権限を求めます。キャッシュの削除、検出結果の表示、電源プランのみの変更では、権限の昇格は求めません。
+- モード 2・3 と、ゲームプロセスの起動を待つ最適化ツールでは、必要に応じて管理者権限を求めます。キャッシュの削除、検出結果の表示、電源プランのみの変更では、権限の昇格は求めません。
 
 ## 設定とキャッシュの保存先を復元する
 
@@ -161,11 +161,11 @@ docs/
 
 すべてシステムレベルの設定であり、インジェクションやゲームの改変は行いません。「安全性について」をご覧ください。
 
-**Q：対応サーバーは？**
+**Q：どのサーバーに対応していますか？**
 
 日本（Yostar）、台湾（JIMI）、韓国（Nexon）です。上記の対応表をご覧ください。グローバル版は 2027 年リリース予定で、キャッシュフォルダが異なる場合は `tools/lib/Azur-Tools.psm1` の `Get-AzurCachePaths` への追記を歓迎します。
 
-**Q：キャッシュを消すと読み込みが遅くなりませんか？**
+**Q：キャッシュを削除すると読み込みが遅くなりませんか？**
 
 本作では起動時にキャッシュが再生成されます。キャッシュを残したい場合はメニューのモード 3 を使ってください。
 
@@ -175,9 +175,9 @@ docs/
 
 **Q：C ドライブにキャッシュが戻ってしまいました。**
 
-クリーナーソフトがジャンクションを削除した可能性が高いです。`.\Start-Optimized.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
+クリーナーソフトがジャンクションを削除した可能性があります。`.\Start-Optimized.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
 
-**Q：すべて元に戻すには？**
+**Q：Defender の除外設定を解除するにはどうすればよいですか？**
 
 Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized.bat System-Setup -Remove` を実行してください。
 
@@ -199,4 +199,4 @@ PowerShell スクリプトとモジュールには、自己署名証明書を使
 
 ## ライセンス
 
-デュアルライセンス：**コード**（`.ps1` / `.psm1`）は [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md)（商用利用は禁止）、**ドキュメント**は [CC BY-SA 4.0](LICENSE) で提供されます。
+**コード**（`.ps1` / `.psm1` / `.bat`）は [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) に基づき、非商用目的でご利用いただけます。**ドキュメント**（README、リリースノートなど）には [CC BY-SA 4.0](LICENSE) が適用されます。
