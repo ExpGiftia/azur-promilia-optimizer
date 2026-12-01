@@ -36,7 +36,7 @@ The game ships the kernel-level anti-cheat **Tencent ACE**. This toolkit only pe
 - power plan switching (High performance)
 - Closing a verified launcher after the game window is ready, except for JP
 - game process priority adjustment (standard Windows API)
-- disabling Game DVR background recording
+- Setting the current user Game DVR capture preference to off and verifying the value after writing
 - Windows Defender exclusions (less real-time scanning during the 450 MB cache rewrite)
 - deleting / relocating the shader cache directory (the game regenerates it)
 
@@ -101,6 +101,8 @@ Non-interactive usage:
 | `-ShutdownWsl` | Also shut down WSL2 to free memory |
 
 The optimizer keeps the JP launcher running during both startup and standalone optimization. Closing it caused the game to exit during testing. To keep the launcher open on other servers too, use `-KeepLauncher`.
+
+Before launching, the optimizer checks the detected client and executable. It reports the launcher process and detected game process separately. If startup fails, follow the warning and return to the mode menu. The Game DVR check confirms the registry value for the current user; it does not verify whether an existing recording has stopped.
 
 ## Standalone cache cleaner
 

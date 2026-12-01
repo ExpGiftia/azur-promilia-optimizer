@@ -39,14 +39,21 @@ param(
     [ValidateSet('Normal', 'AboveNormal', 'High')]
     [string]$Priority = 'High',
     [switch]$KeepLauncher,
-    [switch]$ShutdownWsl
+    [switch]$ShutdownWsl,
+    [switch]$ElevatedWorker
 )
 
 $script:OptimizerEntryPath = $PSCommandPath
 $ErrorActionPreference = 'Continue'
-Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.txt'
 
+function Message($Japanese, $TraditionalChinese, $English) {
+    switch ($env:AZUR_OPTIMIZER_LANGUAGE) {
+        'ja-JP' { return $Japanese }
+        'zh-TW' { return $TraditionalChinese }
+        default { return $English }
+    }
+}
 function Write-Banner {
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
@@ -56,9 +63,9 @@ function Write-Banner {
 }
 
 # ---------- Detection ----------
-$clients = @(Get-AzurClients)
-
 if ($DetectOnly) {
+    Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force -ErrorAction Stop
+    $clients = @(Get-AzurClients)
     Write-Banner
     Write-Host "`n[1] Game client detection (international only):" -ForegroundColor Cyan
     if ($clients.Count -eq 0) {
@@ -101,6 +108,7 @@ if ($DetectOnly) {
 # ---------- Menu ----------
 function Invoke-SelectedMode {
     param([int]$Mode)
+    Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force -ErrorAction Stop
 
     # ---------- Mode 1: clean only ----------
     if ($Mode -eq 1) {
@@ -120,12 +128,19 @@ function Invoke-SelectedMode {
 
     # ---------- Modes 2/3/4 ----------
     if ($Mode -in 2, 3) {
+        $client = @(Get-AzurClients) | Select-Object -First 1
+        if (-not $client) { throw (Message 'クライアントが見つかりません。インストール先をご確認ください。' '找不到遊戲用戶端，請確認安裝位置。' 'Game client not detected. Please check the installation.') }
+        $startPath = if ($client.LauncherPath) { $client.LauncherPath } else { $client.ExePath }
+        if (-not $startPath -or -not (Test-Path -LiteralPath $startPath -PathType Leaf)) {
+            throw (Message '起動ファイルが見つかりません。インストール先をご確認ください。' '找不到啟動程式，請確認安裝位置。' 'Launcher or game executable not found. Please check the installation.')
+        }
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = [Security.Principal.WindowsPrincipal]::new($identity)
         if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            if ($ElevatedWorker) { throw (Message '管理者権限を取得できませんでした。' '未取得系統管理員權限。' 'Administrator privileges were not granted.') }
             Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請在 Windows 使用者帳戶控制（UAC）視窗選擇「是」，以系統管理員身分執行。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) }) -ForegroundColor Yellow
             $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
-                '-Mode', $Mode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+                '-ElevatedWorker', '-Mode', $Mode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
             if ($DryRun) { $arguments += '-DryRun' }
             if ($KeepLauncher) { $arguments += '-KeepLauncher' }
             if ($ShutdownWsl) { $arguments += '-ShutdownWsl' }
@@ -151,7 +166,7 @@ function Invoke-SelectedMode {
     $doLaunch = ($Mode -eq 2 -or $Mode -eq 3)
 
     if ($doClean) {
-        Write-Host "`n[1/3] Cleaning the repeatedly-written cache..." -ForegroundColor Yellow
+        Write-Host "`n[Cache] Checking the cache..." -ForegroundColor Yellow
         $rows = @(Invoke-AzurCacheCleanup -DryRun:$DryRun -Force:$false)
         foreach ($r in $rows) {
             if ($r.Path -eq '(total)') { continue }
@@ -159,25 +174,24 @@ function Invoke-SelectedMode {
             if ($r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [{0}] {1} → {2} 個檔案／{3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
         }
         $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
-        Write-Host ("  Cleaned: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (DryRun preview)' } else { '' })) -ForegroundColor Green
+        Write-Host ("  Cache total: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (DryRun preview)' } else { '' })) -ForegroundColor Green
     }
 
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[2/3] 正在套用效能設定……" } else { "`n[2/3] Applying performance tweaks..." }) -ForegroundColor Yellow
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[系統] 正在套用效能設定……" } else { "`n[System] Applying performance settings..." }) -ForegroundColor Yellow
 
     if (Set-AzurHighPerformancePowerPlan -StateFile $StateFile) {
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  電源計畫已切換為「高效能」。" } else { "  Power plan switched to High performance." }) -ForegroundColor Green
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已確認效能電源計畫生效。" } else { "  Performance power plan verified." }) -ForegroundColor Green
     } else {
         Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  無法切換電源計畫。" } else { "  Power plan switch failed." }) -ForegroundColor DarkYellow
         Write-Host "  Windows 11 hint: on Modern Standby (S0) laptops the plan may be missing - set Settings > System > Power mode to 'Best performance', or run this script once as admin (it will create the plan)." -ForegroundColor DarkYellow
     }
 
-    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' -Name AppCaptureEnabled -Value 0 -ErrorAction SilentlyContinue
-    Write-Host "  Game DVR background recording disabled (steadier frame times)." -ForegroundColor Green
+    & (Join-Path $PSScriptRoot 'lib\Set-AzurGameCapture.ps1')
 
     if ($ShutdownWsl) {
         if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
             wsl --shutdown
-            Write-Host "  WSL2 shut down, vmmem memory freed." -ForegroundColor Green
+            if ($LASTEXITCODE -eq 0) { Write-Host "  WSL shutdown command succeeded." } else { Write-Warning ("WSL shutdown failed: {0}" -f $LASTEXITCODE) }
         } else {
             Write-Host "  WSL not found, skipped." -ForegroundColor DarkGray
         }
@@ -191,7 +205,7 @@ function Invoke-SelectedMode {
     # ---------- Launch ----------
     if (-not $doLaunch) { return }
 
-    $client = $clients | Select-Object -First 1
+    $client = @(Get-AzurClients) | Select-Object -First 1
     if (-not $client) {
         Write-Host "`n[3/3] International client not auto-detected." -ForegroundColor Red
         Write-Host "  Launch the game manually, then run .\Optimize-Performance.ps1 to finish the tweaks." -ForegroundColor Yellow
@@ -199,7 +213,7 @@ function Invoke-SelectedMode {
         return
     }
 
-    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[3/3] 正在啟動：{0}（{1}）" } else { "`n[3/3] Launching: {0} ({1})" }) -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
+    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[啟動] 目標客戶端：{0}（{1}）" } else { "`n[Launch] Client: {0} ({1})" }) -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
 
     $startPath = $client.LauncherPath
     if (-not $startPath) { $startPath = $client.ExePath }
@@ -209,8 +223,9 @@ function Invoke-SelectedMode {
         return
     }
     $launch = @{ FilePath = $startPath; ErrorAction = 'Stop' }
+    $programLabel = if ($client.LauncherPath) { 'launcher' } else { 'game executable' }
     $startedProcess = Start-Process @launch -PassThru
-    Write-Host ("  Started: {0}" -f $startPath) -ForegroundColor Green
+    Write-Host ("  Started {0}: {1}" -f $programLabel, $startPath) -ForegroundColor Green
 
     $procName = ''
     if ($client.ExePath) { $procName = [System.IO.Path]::GetFileNameWithoutExtension($client.ExePath) }
@@ -226,8 +241,7 @@ function Invoke-SelectedMode {
     }
 
     if ($game.Count -eq 0) {
-        Write-Host "  Timed out (the game may start slowly). Run .\Optimize-Performance.ps1 once it is up." -ForegroundColor DarkYellow
-        return
+        throw (Message 'ゲームの起動待機がタイムアウトしました。ランチャーの更新やログインをご確認ください。' '等待遊戲程序逾時，請確認啟動器是否正在更新或等待登入。' 'Timed out waiting for the game process. Check the launcher for updates or login prompts.')
     }
     Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已偵測到遊戲處理程序 {0}（PID {1}）。" } else { "  Game process found: {0} (PID {1})" }) -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
 
@@ -276,12 +290,12 @@ function Invoke-SelectedMode {
     $pc = [System.Diagnostics.ProcessPriorityClass]::High
     try { $pc = [System.Diagnostics.ProcessPriorityClass]$Priority } catch {}
     foreach ($p in $game) {
-        try { $p.PriorityClass = $pc; Write-Host ("  {0} (PID {1}) priority set to {2}" -f $p.ProcessName, $p.Id, $Priority) -ForegroundColor Green } catch {}
+        try { $p.PriorityClass = $pc; Write-Host ("  {0} (PID {1}) priority set to {2}" -f $p.ProcessName, $p.Id, $Priority) -ForegroundColor Green } catch { Write-Warning ("Failed to set process priority: {0}" -f $_.Exception.Message) }
     }
 
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { " 遊戲已啟動。遊戲內設定建議：" } else { " Game started. In-game recommendations:" }) -ForegroundColor Cyan
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { " 啟動流程結束。遊戲內設定建議：" } else { " Launch steps finished. In-game recommendations:" }) -ForegroundColor Cyan
     Write-Host "   - Turn OFF DLSS (it causes frame drops in this game), use FSR or native+TAA" -ForegroundColor Yellow
     Write-Host "   - Disable dynamic resolution; cap FPS to your refresh rate" -ForegroundColor Yellow
     Write-Host "   - Getting worse over time = memory leak; fully restart the game" -ForegroundColor Yellow
@@ -292,8 +306,17 @@ function Invoke-SelectedMode {
 Write-Banner
 if ($Mode -ne -1) {
     if ($Mode -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "已離開模式選單。" } else { "Exited." }) }) -ForegroundColor DarkGray; return }
-    Invoke-SelectedMode -Mode $Mode
-    return
+    try {
+        Invoke-SelectedMode -Mode $Mode
+        return
+    } catch {
+        Write-Warning $_.Exception.Message
+        if ($ElevatedWorker) {
+            $prompt = Message 'Enter キーを押すと元の画面に戻ります。' '按 Enter 返回原視窗。' 'Press Enter to return to the previous window.'
+            Read-Host $prompt | Out-Null
+            exit 2
+        }
+    }
 }
 
 while ($true) {
@@ -320,8 +343,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBGmc5aB7pEkVl8
-# RWj3o5jCay69F1YpoTPq0mY896m/2qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCLKJYcot1SIlV5
+# Ux9t8LQA3TB5JzsAHulJfjet2Onc96CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -348,14 +371,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDP8D89qh+tM2uNmV5w2ap+
-# V2GYPbJw2YjvFYmT5KBeHzANBgkqhkiG9w0BAQEFAASCAYB9V7h+dr+b2mp753SR
-# qlQ5u14bGeETxU+U+c6Tz+nTL6NqCIhUu5CGKwbyyuR4ljobbZH3Der1FpFRIYOh
-# ZM7KRjlNCtJm8QNfSWfrjmNQ2yyrNV/JIXByA0PpJfGlCO+qicsCZz40rPl7lRwI
-# pMEEAYPSDDEC78XePwGUhc4jGHhXjamCgPENETIlKGiW0eX7iZVXMmnv3dUpsMoH
-# JtFVOk6wr2yWQJhWb6YnGzATAH+ZZvx9208Sw1Qx+NW/nal6tu3n1XM3d6GytQgV
-# izvaiNl7Z7RXkOzEtkdPGkzJn0zQ01tInrH4xo6Rd8C2Nhoqz5wWxqsJSmhrGNgs
-# FELA2eysCcwLw0SrDo+Ad+ZR5pRhKiNeDT44g14JPymqQC7d88beyHZ9BZAWVuXk
-# rW7XwvaYOj5nz7GY8nWCjESByXOXH2IMXUUh6uYPUVHFqpqAfNNQpLhWYTjjuHMh
-# HwEDIt1OdJl3KCGdF/K9H2+futOeRduwHDsji7LKFbpv8zE=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDcBvFawoK2H0Ooq0RNAcyn
+# 5huNLyd0Dcdm+AuvL3wGUTANBgkqhkiG9w0BAQEFAASCAYDpjWwVVt0UMisIPvGi
+# I/niS3QrR/b9jGeKVprTueNA+F0HKXnpZht8qCMcuVpBokCeRVcjm2GoXsCavmTL
+# 9WvvcASoZ+ccdYujIRlqAPJkcs7jWk6jFc+z6luKAbtXdPcm/v+iQrpYnqszRpCr
+# 81lTOIvPEaY4PXOzG6urGwNsk3yg8yygRsC89Yt5juKuv7FzgN19R3iC9vuYBxSq
+# bAIibUhR/dwvoAMhgCYbQQTWIHPyX1MwDWXhrTy/76oZFZ9RBn5mwhNtY3HI8rTQ
+# QHebxoD5tTMsBHWUevKB6zydKTAXNt02qS0lhow80vjhEwi70JXr/CHkt3wKss3N
+# thWht98E2TA7vfOA9+hmuIB4NyNgec+hoMc/GpEe+SXvy1qELhKWcBYqtNzhQF/O
+# VgKf5fRHTQqpffISYnyQuC1c3ZzXwi+Kw7daMDfwkfO7j5Icl1vKGhHIknZzN9Y8
+# RGa0IXUsLGGnqNy2egXGBOJ6k3G8vuiPpgnYAX8EcKGxZIc=
 # SIG # End signature block
