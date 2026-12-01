@@ -12,20 +12,20 @@ $taskNames = @('AzurPromilia-CacheJunctionHeal', 'AzurPromilia-CN-CacheJunctionH
 $tasks = @(Get-ScheduledTask | Where-Object { $_.TaskPath -eq '\' -and $_.TaskName -in $taskNames })
 
 if (!$links.Count -and !$tasks.Count) {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュのジャンクションとログオン時の自動修復タスクは見つかりませんでした。' } else { 'No cache junctions or logon repair tasks found.' })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュのジャンクションとログオン時の自動修復タスクは見つかりませんでした。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '找不到快取目錄聯結或登入自動修復工作。' } else { 'No cache junctions or logon repair tasks found.' }) })
     return
 }
 
-Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '削除するキャッシュのジャンクション' } else { 'Cache junctions to remove:' })
+Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '削除するキャッシュのジャンクション' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '即將移除的快取目錄聯結：' } else { 'Cache junctions to remove:' }) })
 $links | ForEach-Object { Write-Host "  $($_.FullName)" }
-Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '解除するログオン時の自動修復タスク' } else { 'Logon repair tasks to remove:' })
+Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '解除するログオン時の自動修復タスク' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '即將移除的登入自動修復工作：' } else { 'Logon repair tasks to remove:' }) })
 $tasks | ForEach-Object { Write-Host "  $($_.TaskName)" }
-Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '移行先ドライブのファイルはそのまま残ります。' } else { 'Existing files on the destination drive will be kept.' })
-if (!$PSCmdlet.ShouldProcess('Azur Promilia', $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュの保存先を復元' } else { 'Restore local cache paths' }))) { return }
-if (!$ConfirmReset -and (Read-Host 'Type YES to continue') -cne 'YES') { return }
+Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '移行先ドライブのファイルはそのまま残ります。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '移轉目的地上的既有檔案會保留。' } else { 'Existing files on the destination drive will be kept.' }) })
+if (!$PSCmdlet.ShouldProcess('Azur Promilia', $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュの保存先を復元' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '還原快取位置' } else { 'Restore local cache paths' }) }))) { return }
+if (!$ConfirmReset -and (Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請輸入半形 YES 繼續' } else { 'Type YES to continue' })) -cne 'YES') { return }
 
 if (@(Get-RunningGameProcesses).Count) {
-    throw $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームとランチャーを終了してから、もう一度実行してください。' } else { 'Close Azur Promilia and its launchers before restoring cache paths.' })
+    throw $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームとランチャーを終了してから、もう一度実行してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請先關閉遊戲和啟動器，再還原快取位置。' } else { 'Close Azur Promilia and its launchers before restoring cache paths.' }) })
 }
 
 foreach ($task in $tasks) {
@@ -43,13 +43,13 @@ foreach ($link in $links) {
     Write-Host "Removed junction: $($current.FullName)"
 }
 
-Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム起動時に、%TEMP% にキャッシュが作成されます。' } else { 'The game will recreate its cache under %TEMP% on the next launch.' })
+Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム起動時に、%TEMP% にキャッシュが作成されます。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '下次啟動遊戲時，會在 %TEMP% 重新建立快取。' } else { 'The game will recreate its cache under %TEMP% on the next launch.' }) })
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCClSxuFSfJO1HRF
-# QphqZ0+f4DyfCssAJ1ut8tw035DevKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCB32IQf4ITPbtRv
+# 85y7aAM7pVSDFLefsBQ/SCH+ixg9tKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -76,14 +76,14 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAEJdjBo4nHj1Ioa9H8DGe/
-# CYGBQ4sgYootJhLEpnxFWzANBgkqhkiG9w0BAQEFAASCAYB8D3GXGV1oi7QXixN4
-# 5I5gGNBX92b1c6Co1Lt3HW1msRFr1YJuMWT5X5KgqaADsZPp2Gl1Fk1Jji6I0GT5
-# ZKFRxelV79HFAMTIhjmwlcOBkK9UJaI5c6mE9jJehIsXHuZy9V9NV1JyLd8N/qaF
-# IM8XLSRRCws8cEgQsw8b7Ekh//dvZkJfTMmlNIA28Q7o2gxFe0wcYstR5OwaabPA
-# l25eAXXh+4Dm2M6NmtY3LH8U0l1OG2X2XR6kaidAbXpyhuArRwtEYPobx9KPK+X3
-# IPiCIQ3xBMyo4rbLhrVq4niMz2DZyeCoi628Wf0vE66nhwzIbP1lGWksKTHuWQmS
-# zYe4mA11C/76XVD5ts5W+JonoxwG9jzapKR+yeUIoY51aJaRUaxvXKunbaahkfSF
-# uFNKmWAWsJlb6AUtoMmkyTe3SRCrhokDbWML6RFoxsjROCiPvbgCWM9UBTrDvC1v
-# ytcTViLNjaYf+7n9mcR3RmX1AYOL4EQ6k6WtiDlsVLHo0a4=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAb+rSCE5V/s7B7lti4zY6W
+# LwEc6EwkLBIYdZOIeKPZPDANBgkqhkiG9w0BAQEFAASCAYDRyeSoWoo3I72naSjG
+# v0s8vXL86u+N/OXa9DIyPrt6PUNCeqY6B9wLkzEKzXdLC8zq7wPjVo/iPt2NYo/k
+# feBQla9FnRF75kurDau4Qelg4OvoFbqIVLVBYQ98u9hwHDJ/CAy00TJS1TkaJy2J
+# gYJjQx5PEvCJWyAXPRQVkcHQq/tVeO5yCRTdfTrOqzoJHDTHzZrw6rB4TKKN2lP8
+# GLDUkyv70Oz1SoaReBA+Tz7qQlm6ggrlUi8CGTDzFEIqHMv0pOYyLXyk2m9vx8C0
+# fsxLrWjr0SIs77ZduYsThksV2Qa0iyHI1KMDZSSni3rQRnYyP5wwOkSPIgRsQGzg
+# blEpqWiNNErUYs+uMwgUoiGEPgkN1nUo986zyDmuzEmtwQwuNO7S2gktSuBHVFqF
+# KWle6liIJOe4ujsmg4mjphrXKu8TWPy6O3x75jmJZGNHY0kdmvGl+REpH05qO7Yk
+# o7X8NEsl+/nnUqL3gtwAkzsq2B/ZP2zNyaXN077Rd5QXb5M=
 # SIG # End signature block

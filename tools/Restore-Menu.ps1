@@ -9,7 +9,7 @@ function Invoke-RestoreMode {
         $restoreCache = Join-Path $PSScriptRoot 'Restore-Cache-to-System-Drive.ps1'
         & $restoreCache -WhatIf
         if (!$WhatIf) {
-            if ((Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '復元するには半角で YES と入力してください。中止する場合は Enter キーを押してください' } else { 'Type YES to confirm the selected restore operation' })) -cne 'YES') { return }
+            if ((Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '復元するには半角で YES と入力してください。中止する場合は Enter キーを押してください' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請輸入半形 YES 確認還原，或按 Enter 取消' } else { 'Type YES to confirm the selected restore operation' }) })) -cne 'YES') { return }
             & $restoreCache -ConfirmReset
         }
     }
@@ -27,14 +27,15 @@ if ($PSBoundParameters.ContainsKey('Mode')) {
 }
 
 while ($true) {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[1] すべて復元する（既定）' } else { '[1] Restore everything (default)' })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[2] パフォーマンス設定のみ復元する' } else { '[2] Restore performance only' })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[3] キャッシュの保存先のみ復元する' } else { '[3] Restore cache location only' })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[0] 終了' } else { '[0] Exit' })
-    $choice = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '番号を入力してください。Enter キーのみで、すべて復元します' } else { 'Enter a number, or press Enter for everything' })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[1] すべて復元する（既定）' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '[1] 全部還原（預設）' } else { '[1] Restore everything (default)' }) })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[2] パフォーマンス設定のみ復元する' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '[2] 僅還原效能設定' } else { '[2] Restore performance only' }) })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[3] キャッシュの保存先のみ復元する' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '[3] 僅還原快取位置' } else { '[3] Restore cache location only' }) })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '[0] 終了' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '[0] 離開還原選單' } else { '[0] Exit' }) })
+    $choice = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '番号を入力してください。Enter キーのみで、すべて復元します' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請輸入選項編號，直接按 Enter 會選擇全部還原' } else { 'Enter a number, or press Enter for everything' }) })
+    if ($null -ne $choice -and $env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { $choice = $choice.Trim().Normalize([Text.NormalizationForm]::FormKC) }
     if ($null -eq $choice) { return }
     if ($choice -eq '') { $choice = '1' }
-    if ($choice -notmatch '^[0-3]$') { Write-Warning $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '選択できる番号を入力してください。' } else { 'Invalid selection. Please try again.' }); continue }
+    if ($choice -notmatch '^[0-3]$') { Write-Warning $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '選択できる番号を入力してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '選項無效，請重新輸入。' } else { 'Invalid selection. Please try again.' }) }); continue }
     $Mode = [int]$choice
     if ($Mode -eq 0) { return }
     try {
@@ -47,8 +48,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDucH2YjRgpfHGp
-# 6OCZh7bPGo+u5mRQKhrKAT7EcpZKDKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCA/yywwWm4KR0oH
+# rM3NoDWYZk12qogcRNSnc+u8iXE1vKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -75,14 +76,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCWXpYh0TODdtAOY92nnJIe
-# ROYVpVf8nPBVeIPOImokgTANBgkqhkiG9w0BAQEFAASCAYAr4eylFOQEVZX0GoA5
-# TITscyXtWG3eS9cK8J71JVsEq5wzbHfqzJpQ1JRiXgwsFq1adfe3on58An56l1PG
-# B3QvA7tyILarGEfGxsPP25fDm5tV0pLz9nbLre/ZL0TfFmnywakKYFqHNgT00aBX
-# zBPEnD2/Hu76W7oibarX0nd7nifaQV3Di8wqP6UcW2TEnYzCQYAzN04h88jd17C2
-# R6BEejPDI8V1ealdpptW5TelhVge3HVnpuhbkrvlpV3Y6yGY/zh+cXGTD/52iwCz
-# f+CySX0ecbRaEX5RyZPTnUQcDWv5pKD4+pwD448KDdwLMItKVIXUdZAQEA6LR16q
-# UqLg+moJJ45SDq6kBla4bjApz7nMY2eEkX7r+RoPu3DemFx5ylcgHGI/SEcBYCiH
-# sm+q8GmJSfaDQJwOZTlVNAFHNWXgP+8emAP3CU03UMGuJxddUCxr/z3tOrWr8mSO
-# XaOvCRqk1dRkKVeqMaFj05fZACJ3hqU7WS3FdqVT0950nhI=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCw8FAG8se6su3kmfnj2BVY
+# Fo7pCjNdpPSqqtkq1uetRjANBgkqhkiG9w0BAQEFAASCAYANG15YfF8yWCl1K1ie
+# 8tKMsgo6W9RFZZx7zVU0gAICD+Rs2uNbF+ePBlwZVKAlLhKBZwtivFPheyvAfK+x
+# L8TrX6UVfmhV/SLYCEl6iKEAOWPTP1quDQNgdDNlwjRZzTulHwRdQJMefnMdrPxg
+# 5Se3vxNFvB7GZRcD1CzdEfB3Rt6DCDGnCVPpbcKTovDFkdez9C/fT3th/uhbuPEO
+# YSjpYrqw0VDbN1UIA1Z1GJ+Ocl8a7eaqOQ1HWWRggCG8jHisvRRzSIj/TuDkEsSf
+# sOaM5kKzxeB9f4kXpd03O4IFyeNdCMGWHkkTjBNGKsrjVONdIOiGQonNUl5P7ShH
+# RIIAtbLqQD8OXVQ4BiLnLCSi2lUwdGkwdeZ/RET0EvbDh3KQmAvLFn8S4BY9Dy4y
+# cJM2KQwfKW/4Q9Fp4d3LE6T1ekB1l4ZZ1/O1pUrMhsykMNHkscfPaGugwnpU9Cvp
+# xwPZm2dg0eo6yBQcu59vSU+dt5C0NlkIVqxWr4uMnKvOuZ4=
 # SIG # End signature block

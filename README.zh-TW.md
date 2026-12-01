@@ -18,6 +18,8 @@
 2. **卡頓**：瓶頸**不是顯示卡**，而是 CPU 單執行緒 + 記憶體 + 引擎本身。啟動器在背景搶 CPU/記憶體、DLSS 有 bug、遊戲玩越久記憶體洩漏越嚴重。
    - 參考影片：[技術分析：效能問題究竟因何而起？](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[為什麼關掉遊戲啟動器，遊戲能夠變流暢？](https://www.bilibili.com/video/BV1js11zXEBd)
 
+使用繁體中文介面時，請按兩下 `Start-Optimized-zh-TW.bat` 啟動，或開啟 `Restore-Performance-zh-TW.bat` 還原設定。選單接受半形和全形數字。部分詳細工具輸出與 Windows 系統訊息會以英文或系統顯示語言呈現。
+
 ## 伺服器覆蓋範圍（2026-11-30 查證）
 
 | 伺服器 | 代理商 | 用戶端檔案 | 快取目錄（自動偵測） | 覆蓋狀態 |

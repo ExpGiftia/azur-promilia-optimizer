@@ -50,8 +50,8 @@ $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.tx
 function Write-Banner {
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host "  Azur Promilia (JP / KR / TW) - One-Click Optimizer" -ForegroundColor Cyan
-    Write-Host "  Clean cache + Performance tweaks + Launch" -ForegroundColor Cyan
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  藍色星原：旅謠（日／韓／台服）一鍵最佳化" } else { "  Azur Promilia (JP / KR / TW) - One-Click Optimizer" }) -ForegroundColor Cyan
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  清理快取、效能最佳化及啟動遊戲" } else { "  Clean cache + Performance tweaks + Launch" }) -ForegroundColor Cyan
     Write-Host "==================================================" -ForegroundColor Cyan
 }
 
@@ -104,17 +104,17 @@ function Invoke-SelectedMode {
 
     # ---------- Mode 1: clean only ----------
     if ($Mode -eq 1) {
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`nキャッシュの削除" } else { "`nMode 1: clean cache only" }) -ForegroundColor Yellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`nキャッシュの削除" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n僅清理快取" } else { "`nMode 1: clean cache only" }) }) -ForegroundColor Yellow
         $rows = @(Invoke-AzurCacheCleanup -DryRun:$DryRun -Force:$false)
         foreach ($r in $rows) {
             if ($r.Path -eq '(total)') { continue }
             $mb = [math]::Round($r.Bytes / 1MB, 1)
-            if (-not $r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [対象なし] {0}" } else { "  [skip] {0} (missing)" }) -f $r.Path) -ForegroundColor DarkGray }
-            else { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
+            if (-not $r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [対象なし] {0}" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [略過] {0}（不存在）" } else { "  [skip] {0} (missing)" }) }) -f $r.Path) -ForegroundColor DarkGray }
+            else { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [{0}] {1} → {2} 個檔案／{3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
         }
         $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
-        Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  合計 {0} ファイル / {1:N1} MB{2}" } else { "  Total: {0} files / {1:N1} MB{2}" }) -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '（プレビュー。ファイルは削除されません）' } else { ' (preview, nothing deleted)' }) } else { '' })) -ForegroundColor Yellow
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n削除から起動まで続けて行うには、モード 2 を選択してください。" } else { "`nTip: use mode 2 to clean + optimize + launch in one go." }) -ForegroundColor DarkGray
+        Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  合計 {0} ファイル / {1:N1} MB{2}" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  總計：{0} 個檔案／{1:N1} MB{2}" } else { "  Total: {0} files / {1:N1} MB{2}" }) }) -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '（プレビュー。ファイルは削除されません）' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { ' （僅預覽，未刪除檔案）' } else { ' (preview, nothing deleted)' }) }) } else { '' })) -ForegroundColor Yellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n削除から起動まで続けて行うには、モード 2 を選択してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n若要一次完成快取清理、最佳化和啟動，請選擇模式 2。" } else { "`nTip: use mode 2 to clean + optimize + launch in one go." }) }) -ForegroundColor DarkGray
         return
     }
 
@@ -123,7 +123,7 @@ function Invoke-SelectedMode {
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = [Security.Principal.WindowsPrincipal]::new($identity)
         if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-            Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) -ForegroundColor Yellow
+            Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請在 Windows 使用者帳戶控制（UAC）視窗選擇「是」，以系統管理員身分執行。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) }) -ForegroundColor Yellow
             $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
                 '-Mode', $Mode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
             if ($DryRun) { $arguments += '-DryRun' }
@@ -156,18 +156,18 @@ function Invoke-SelectedMode {
         foreach ($r in $rows) {
             if ($r.Path -eq '(total)') { continue }
             $mb = [math]::Round($r.Bytes / 1MB, 1)
-            if ($r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
+            if ($r.Exists) { Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "  [{0}] {1} → {2} ファイル / {3} MB" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [{0}] {1} → {2} 個檔案／{3} MB" } else { "  [{0}] {1} -> {2} files / {3} MB" }) }) -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor Green }
         }
         $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
         Write-Host ("  Cleaned: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (DryRun preview)' } else { '' })) -ForegroundColor Green
     }
 
-    Write-Host "`n[2/3] Applying performance tweaks..." -ForegroundColor Yellow
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[2/3] 正在套用效能設定……" } else { "`n[2/3] Applying performance tweaks..." }) -ForegroundColor Yellow
 
     if (Set-AzurHighPerformancePowerPlan -StateFile $StateFile) {
-        Write-Host "  Power plan switched to High performance." -ForegroundColor Green
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  電源計畫已切換為「高效能」。" } else { "  Power plan switched to High performance." }) -ForegroundColor Green
     } else {
-        Write-Host "  Power plan switch failed." -ForegroundColor DarkYellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  無法切換電源計畫。" } else { "  Power plan switch failed." }) -ForegroundColor DarkYellow
         Write-Host "  Windows 11 hint: on Modern Standby (S0) laptops the plan may be missing - set Settings > System > Power mode to 'Best performance', or run this script once as admin (it will create the plan)." -ForegroundColor DarkYellow
     }
 
@@ -199,7 +199,7 @@ function Invoke-SelectedMode {
         return
     }
 
-    Write-Host ("`n[3/3] Launching: {0} ({1})" -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
+    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[3/3] 正在啟動：{0}（{1}）" } else { "`n[3/3] Launching: {0} ({1})" }) -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
 
     $startPath = $client.LauncherPath
     if (-not $startPath) { $startPath = $client.ExePath }
@@ -216,7 +216,7 @@ function Invoke-SelectedMode {
     if ($client.ExePath) { $procName = [System.IO.Path]::GetFileNameWithoutExtension($client.ExePath) }
     if (-not $procName) { $procName = 'AzurPromiliaJP' }
 
-    Write-Host ("  Waiting for game process {0} (up to {1} s)..." -f $procName, $WaitSeconds) -ForegroundColor DarkGray
+    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  正在等待遊戲處理程序 {0}（最多 {1} 秒）……" } else { "  Waiting for game process {0} (up to {1} s)..." }) -f $procName, $WaitSeconds) -ForegroundColor DarkGray
     $deadline = (Get-Date).AddSeconds($WaitSeconds)
     $game = $null
     while ((Get-Date) -lt $deadline) {
@@ -229,11 +229,11 @@ function Invoke-SelectedMode {
         Write-Host "  Timed out (the game may start slowly). Run .\Optimize-Performance.ps1 once it is up." -ForegroundColor DarkYellow
         return
     }
-    Write-Host ("  Game process found: {0} (PID {1})" -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
+    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已偵測到遊戲處理程序 {0}（PID {1}）。" } else { "  Game process found: {0} (PID {1})" }) -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
 
     # Close launcher (core tweak: the launcher steals CPU/RAM)
     if ($client.Key -eq 'JP') {
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) -ForegroundColor DarkYellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '關閉日服啟動器可能連同遊戲一起結束，因此會保留日服啟動器。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) }) -ForegroundColor DarkYellow
     } elseif (-not $KeepLauncher -and $client.LauncherPath) {
         $readyGame = $null
         do {
@@ -253,7 +253,7 @@ function Invoke-SelectedMode {
             $readyGame.Refresh()
         }
         if (!$readyGame -or $readyGame.HasExited -or $readyGame.MainWindowHandle -eq [IntPtr]::Zero) {
-            Write-Warning 'The game window is not ready. The launcher will stay open.'
+            Write-Warning $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '遊戲主視窗尚未就緒，會保留啟動器。' } else { 'The game window is not ready. The launcher will stay open.' })
             return
         }
 
@@ -265,7 +265,7 @@ function Invoke-SelectedMode {
             try {
                 Stop-Process -InputObject $l -Force -ErrorAction Stop
                 if ($l.WaitForExit(5000)) {
-                    Write-Host ("  Launcher closed: {0} (PID {1})" -f $l.ProcessName, $l.Id) -ForegroundColor Green
+                    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已關閉啟動器 {0}（PID {1}）。" } else { "  Launcher closed: {0} (PID {1})" }) -f $l.ProcessName, $l.Id) -ForegroundColor Green
                 } else { Write-Warning ("PID {0}: timeout" -f $l.Id) }
             } catch { Write-Warning $_.Exception.Message }
         }
@@ -281,7 +281,7 @@ function Invoke-SelectedMode {
 
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host " Game started. In-game recommendations:" -ForegroundColor Cyan
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { " 遊戲已啟動。遊戲內設定建議：" } else { " Game started. In-game recommendations:" }) -ForegroundColor Cyan
     Write-Host "   - Turn OFF DLSS (it causes frame drops in this game), use FSR or native+TAA" -ForegroundColor Yellow
     Write-Host "   - Disable dynamic resolution; cap FPS to your refresh rate" -ForegroundColor Yellow
     Write-Host "   - Getting worse over time = memory leak; fully restart the game" -ForegroundColor Yellow
@@ -291,24 +291,25 @@ function Invoke-SelectedMode {
 
 Write-Banner
 if ($Mode -ne -1) {
-    if ($Mode -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { "Exited." }) -ForegroundColor DarkGray; return }
+    if ($Mode -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "已離開模式選單。" } else { "Exited." }) }) -ForegroundColor DarkGray; return }
     Invoke-SelectedMode -Mode $Mode
     return
 }
 
 while ($true) {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n操作を選択してください。" } else { "`nChoose a mode:" }) -ForegroundColor Yellow
-    Write-Host "  [1] Clean cache only (no optimize, no launch)"
-    Write-Host "  [2] Clean + optimize + launch game (all-in-one, recommended)"
-    Write-Host "  [3] Optimize + launch game (no clean)"
-    Write-Host "  [4] Optimize only (power plan, no launch)"
-    Write-Host "  [0] Exit"
-    $pick = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "番号を入力してください" } else { "Enter number" })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n操作を選択してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n請選擇操作模式" } else { "`nChoose a mode:" }) }) -ForegroundColor Yellow
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [1] 僅清理快取" } else { "  [1] Clean cache only (no optimize, no launch)" })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [2] 清理快取、最佳化並啟動遊戲" } else { "  [2] Clean + optimize + launch game (all-in-one, recommended)" })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [3] 最佳化並啟動遊戲" } else { "  [3] Optimize + launch game (no clean)" })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [4] 僅套用效能設定" } else { "  [4] Optimize only (power plan, no launch)" })
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [0] 返回工具選單" } else { "  [0] Exit" })
+    $pick = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "番号を入力してください" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "請輸入選項編號" } else { "Enter number" }) })
+    if ($null -ne $pick -and $env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
     if ($null -eq $pick) { return }
     $choice = 0
     if (-not [int]::TryParse([string]$pick, [ref]$choice)) { $choice = -1 }
-    if ($choice -lt 0 -or $choice -gt 4) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "選択できる番号を入力してください。" } else { "Invalid choice. Please try again." }) -ForegroundColor Red; continue }
-    if ($choice -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { "Exited." }) -ForegroundColor DarkGray; return }
+    if ($choice -lt 0 -or $choice -gt 4) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "選択できる番号を入力してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "選項無效，請重新輸入。" } else { "Invalid choice. Please try again." }) }) -ForegroundColor Red; continue }
+    if ($choice -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "已離開模式選單。" } else { "Exited." }) }) -ForegroundColor DarkGray; return }
     try {
         Invoke-SelectedMode -Mode $choice
     } catch {
@@ -319,8 +320,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCA/3yi0ZGBIIZPg
-# Hya3PQ+74bxRm14FRslksNTdijut2aCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBGmc5aB7pEkVl8
+# RWj3o5jCay69F1YpoTPq0mY896m/2qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -347,14 +348,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBCLy7b/VfsWApTuzpdE9o3
-# kQ/skFahrrRObzHUmecTFzANBgkqhkiG9w0BAQEFAASCAYC+tVvGLLV0MpDWI9xX
-# eshnGSC0x3V1N6HjPvLY5ta26RvGgpmdD9zmJf8srtp0+x4u5c3vLRBfoVr8A4wg
-# oddYyng6flN9A/P8AOfyH6ir2gJKCO6VTP2dtwYSfMhn7r1BTyPST969fUT8adqt
-# W8rct9tNurIjJlUn+8WkzK9vPGsjTd5tdEqJBoN+1Kdvk1DMlaIXavctcx7JC7zD
-# GATLhX40Uhs/YkpNE0B8hdSMTWifC0HztNbL2Y0BUwMGOfd2YD2Usiw2b/01pMDG
-# CTXUe0WupxgXFwE5hVl4XSZ4pjHLRlnN44Da6zOYD1gpA0TaralXtLV3ADoan1Ux
-# Js7W18i8gCqVCWigRG0L8JBbnHlDDfzPUU2O3CY3xBhjGpm3hvO4nhO+/dEvdfiP
-# ox6AFn0ve4nixl4ZFMUiQpYeneeVWSsmVxauraVFsU8354klAVmQHWwQAOSiVZSY
-# SsDJhTzG4UPnKXzpLqlbrOYWH0WDJOXwl1o93cESikFeEDo=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDP8D89qh+tM2uNmV5w2ap+
+# V2GYPbJw2YjvFYmT5KBeHzANBgkqhkiG9w0BAQEFAASCAYB9V7h+dr+b2mp753SR
+# qlQ5u14bGeETxU+U+c6Tz+nTL6NqCIhUu5CGKwbyyuR4ljobbZH3Der1FpFRIYOh
+# ZM7KRjlNCtJm8QNfSWfrjmNQ2yyrNV/JIXByA0PpJfGlCO+qicsCZz40rPl7lRwI
+# pMEEAYPSDDEC78XePwGUhc4jGHhXjamCgPENETIlKGiW0eX7iZVXMmnv3dUpsMoH
+# JtFVOk6wr2yWQJhWb6YnGzATAH+ZZvx9208Sw1Qx+NW/nal6tu3n1XM3d6GytQgV
+# izvaiNl7Z7RXkOzEtkdPGkzJn0zQ01tInrH4xo6Rd8C2Nhoqz5wWxqsJSmhrGNgs
+# FELA2eysCcwLw0SrDo+Ad+ZR5pRhKiNeDT44g14JPymqQC7d88beyHZ9BZAWVuXk
+# rW7XwvaYOj5nz7GY8nWCjESByXOXH2IMXUUh6uYPUVHFqpqAfNNQpLhWYTjjuHMh
+# HwEDIt1OdJl3KCGdF/K9H2+futOeRduwHDsji7LKFbpv8zE=
 # SIG # End signature block

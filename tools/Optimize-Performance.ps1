@@ -36,7 +36,7 @@ if (!$NoWait) {
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     $principal = [Security.Principal.WindowsPrincipal]::new($identity)
     if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) -ForegroundColor Yellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請在 Windows 使用者帳戶控制（UAC）視窗選擇「是」，以系統管理員身分執行。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) }) -ForegroundColor Yellow
         $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
             '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
         if ($KeepLauncher) { $arguments += '-KeepLauncher' }
@@ -53,7 +53,7 @@ if (!$NoWait) {
             $child.WaitForExit()
             if ($child.ExitCode -ne 0) { throw "PowerShell exit code: $($child.ExitCode)" }
         } catch {
-            $message = if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '管理者権限での実行に失敗したか、操作が取り消されました。' } else { 'Elevated optimization failed or was cancelled.' }
+            $message = if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '管理者権限での実行に失敗したか、操作が取り消されました。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '提升權限失敗或操作已取消。' } else { 'Elevated optimization failed or was cancelled.' }) }
             throw ('{0} {1}' -f $message, $_.Exception.Message)
         }
         return
@@ -66,9 +66,9 @@ $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.tx
 
 # 1) Power plan
 if (Set-AzurHighPerformancePowerPlan -StateFile $StateFile) {
-    Write-Host "Power plan switched to High performance." -ForegroundColor Green
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "電源計畫已切換為「高效能」。" } else { "Power plan switched to High performance." }) -ForegroundColor Green
 } else {
-    Write-Host "Power plan switch failed." -ForegroundColor DarkYellow
+    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "無法切換電源計畫。" } else { "Power plan switch failed." }) -ForegroundColor DarkYellow
     Write-Host "Windows 11 hint: on Modern Standby (S0) laptops the plan may be missing - set Settings > System > Power mode to 'Best performance', or run this script once as admin (it will create the plan)." -ForegroundColor DarkYellow
 }
 
@@ -119,7 +119,7 @@ if (-not $KeepLauncher) {
         $readyGame.Refresh()
     }
     if (!$readyGame -or $readyGame.HasExited -or $readyGame.MainWindowHandle -eq [IntPtr]::Zero) {
-        Write-Warning 'The game window is not ready. The launcher will stay open.'
+        Write-Warning $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '遊戲主視窗尚未就緒，會保留啟動器。' } else { 'The game window is not ready. The launcher will stay open.' })
         return
     }
 
@@ -132,7 +132,7 @@ if (-not $KeepLauncher) {
         }).Count -gt 0
     })
     if (@($clients | Where-Object Key -eq 'JP').Count) {
-        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) -ForegroundColor DarkYellow
+        Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '關閉日服啟動器可能連同遊戲一起結束，因此會保留日服啟動器。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) }) -ForegroundColor DarkYellow
     }
     $launcherPaths = @($clients | Where-Object Key -ne 'JP' | ForEach-Object LauncherPath)
     $launchers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
@@ -164,8 +164,8 @@ Write-Host "(Getting worse over time is usually the game's memory leak - fully r
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCQH4kmPQchGv/P
-# oRT6ZSsgbZolhXBRetKuFjjDByg4NqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDU9+yNsm8yti4S
+# Xjy5YNCs7GCp6J6jL5ylGg4QGZuYpqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -192,14 +192,14 @@ Write-Host "(Getting worse over time is usually the game's memory leak - fully r
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCVfGQb3QyEHTxxJAdOg82J
-# KEKBsyUAvOQrNoM0Kox+VzANBgkqhkiG9w0BAQEFAASCAYB4xw1mxOtLKpfL3y6T
-# KZLnXbxF10kcd+ZB11WnR1/ZmFAbckAhXuHIj60Wj9bjxpWdlmlv9FJGS1IlWj5e
-# EHuVkMGlFZCQhW39so/bPIJodTtqm2nRSZEkhk1GHbacDYMkb0BIHTlX2XzRLkdX
-# jd38AABxECRequ714R4bEOq9iZ5IDeaiNEQyTXmeaKl/Da6QglXIhv1ESdXKkbA0
-# kY0NXoRbTQFn5ZibfMST614IVNDFTIfFvgHwv1vEeEuzdgvoZDwMTk5fZaZ28EUR
-# PthVAEXNXuyG3Q6nV80Hq4KmLof5KWG3At/pRatKOtRMR+F+juukU4i8ye55aVmu
-# pyoZgKdlicBUIaBJd5WkMlJNygxB/S0vDzM30vrWAWjSHz9v7Etb1LrHZdUuO6Pk
-# R2nR/B8cojMHJdtxrbiRB9xiElnAizfdk8sRZIaRGrn1ANLKleKLATqtL9aHC5N+
-# qBzt0oEnCIEewudbKmwX0sgvmXOfnfec6r2Fn3TZUiB2kIE=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCip1Jc1edyWCJXcdzZvAp6
+# F0QbkWt3bW4MZLdMjbeBhzANBgkqhkiG9w0BAQEFAASCAYAFB5YWPFlIL3quZ2cL
+# VdV7T4tRCixjjjDjBcIvsNg1C2JR/jkffB73e1CQkpjQtjigd0ILdPaMeIEFaR+l
+# l8W87WZeNlWVWjThhA8O0EDpYtRLedqpCVx/0oe0EL5fR+dowzHc8sHOicDfeWXJ
+# PK434zf+6tCuAhfqdo2LOqYnsnnOqwSQHogaJMocCqXf750icwf2BUlrO121BAKB
+# uhI6iL7TZYF1wJR8JgFxGBxy9MRO/MmDs5IAdcO+foRi00fTglaSXXyCImUHDxfH
+# cmdaEsrrRvmsu7Gc2y4AwikldmPPJmxI/9jYgcBjkpEIOmFJFH+s00Z8UoM8NkY/
+# x4rcQP7G1TfdUGfjuhiUZH2Zek3G97hq/NTG5meRMdpbNwtQq8QTGUpqJDp/u48O
+# dqSzO/FTlPZFPbxSAsbrRZP8cDywBsIB0uMTBMDuK3KCebc2bOiHT8VxuyJVQ1Ai
+# Dyck4tBdR9/2gsl+CxDC76LjzenfzTesSkr9U6t3tZM6N8U=
 # SIG # End signature block

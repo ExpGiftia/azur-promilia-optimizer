@@ -51,7 +51,7 @@ if (-not $TargetDir) {
     if ($Quiet) {
         $TargetDir = $suggest
     } else {
-        $answer = Read-Host "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel"
+        $answer = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "請輸入快取的移轉目的地（建議：$suggest）。按 Enter 使用建議路徑，或輸入 0 取消" } else { "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel" })
         if ($null -eq $answer -or $answer -eq '0') { return }
         $TargetDir = if ($answer.Trim()) { $answer.Trim() } else { $suggest }
     }
@@ -87,8 +87,8 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBgjD3RqBvMhDpv
-# 5wZLtEZWAAgTlZYtxnmBXaV/rFL83KCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCOafPUrdzqmIEI
+# UPKVYbiu/U59MP7LvvhFK5a0afC0gqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -115,14 +115,14 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDjQj30jF5tUVjidlT81TDj
-# M0ukSQDdoJWqy3U4hwvXADANBgkqhkiG9w0BAQEFAASCAYDaOpoKosNAaaofvm2n
-# GDY3hDN9fXChPbwmE7cCQWSJ00eCAqJfMqQYdpG3+TxK/9X5oJOrO0ISbsGMoB2Y
-# SB548RvRYe/Tl7jeyxkT760YACPCq3q6gcQCQ+K/IRSF9Mkq21we7ujeBqds1g/g
-# SvWGWyfSwqZUoi1GhKtF/KM/mfrJ9dDF840o9CKwsH9rg2GxOmzV26aw/RpaHGYP
-# YIqJoYwHjJCxxAfP3D4+Dl//JFFeij5Xciyjpucjeb69XxY8TNyVlpuoRHNWNd1o
-# FShzbPd0Zm0lPAvYb1+zufwRUPIhUmnv2sajEJoyuWRq8NU0o91VqkJCXzmjaYHZ
-# 1Q0aefKhVf2uJCOZo3d6l6Pobes3Cgvw6QYFuMwUlQcn43rwYKhRMgsKDWDEIc+G
-# cu51WgtoziDVfzvhRjtX6PofqZx+qEdSnOWC4sukwTI/3miDLnVyL/oFOGHAcAXo
-# OHzJDkaAd62utu38nSu9c+0tCdT8FfY3BqcZJGlhyAyB2jo=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDEwjHNs8VhHAySkjnvlvVh
+# Rm09JXAC0f2+V++EFcoaDTANBgkqhkiG9w0BAQEFAASCAYDBZK5fMHpLyQLfGMFD
+# sniv1LL6xlEbyHUNWDfdq7REahO87samm0nhUsDio7uxCwClJHrDrh4GJ4AsDJe0
+# oFkotv0I/GLoAHKKvoNUxVm6MxQbHN1Dq0Iy0BsHbz29/3U5WlE6q8nsnAxXIofW
+# cQVPREVLDYGBCL4K9y06IO+Z4JXqtqPJv6NfCOlT1S/pm3jRUHjqTzuZVgQR5v2E
+# 2JHDpuBEAQhzMYDbp71mxZobE7xuykzn7F0DCR67xVdd4di1O2POc6sbqQD8Sz4y
+# 4/ExsBGl2HcU5ucW3ZOp8IWPigFDnlbav1PQvCVbWQ3Cn8dJw+y1bX8jB/dpCpuE
+# ADdtJDpNbFmD4T8LRUbZlFyPO+5/Nt7fpuijNxfocK3OvS3E+YzY9i3apRHEEJj0
+# 7PcQcMC6NCEaKsdbklIs34IDWF+AAfarbhAub0VcNuX7mvHBuOhveaeXoix8XWVV
+# k6SabCFnCIPZaIAnQWEhUhlugN7+ta2FNUTsXlMWRbIkDIU=
 # SIG # End signature block
