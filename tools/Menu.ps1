@@ -30,7 +30,7 @@ while ($true) {
     }
     Write-Host $(if ($traditionalChinese) { '[0] 離開' } elseif ($japanese) { '[0] 終了' } else { '[0] Exit' })
     $pick = Read-Host $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
-    if ($null -ne $pick -and $traditionalChinese) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
+    if ($null -ne $pick -and ($traditionalChinese -or $japanese)) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
     if ($null -eq $pick -or $pick -eq '0') { return }
     $index = 0
     if (![int]::TryParse($pick,[ref]$index) -or $index -lt 1 -or $index -gt $tools.Count) {
@@ -46,7 +46,7 @@ while ($true) {
     if ($name -eq 'Login-Healer') {
         Write-Host $(if ($traditionalChinese) { '[1] 查看狀態  [2] 安裝  [3] 立即修復  [4] 解除安裝  [0] 返回' } elseif ($japanese) { '[1] 状態の確認  [2] 登録  [3] 今すぐ修復  [4] 登録の解除  [0] 戻る' } else { '[1] Status  [2] Install  [3] Repair now  [4] Uninstall  [0] Back' })
         $pick = Read-Host $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
-        if ($null -ne $pick -and $traditionalChinese) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
+        if ($null -ne $pick -and ($traditionalChinese -or $japanese)) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
         if ($pick -notmatch '^[1-4]$') { continue }
         $options = @(@('-Status','-Install','-Heal','-Uninstall')[[int]$pick - 1])
     }
@@ -56,8 +56,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAzWFjjSoMeQ7sN
-# xwWksAIsMuok8eF/GgYGkWx64hAZ3qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAIiF9YTHYDYPH6
+# V7jKXW9ZtxtlQRMyVqgjQ/NMTmKjUaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -84,14 +84,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDCk3PX2ozrgrl86KXRJez7
-# o7imNW9A72TWcWX4jLzK4zANBgkqhkiG9w0BAQEFAASCAYAj8yFXfl7FzW7eHRwH
-# iBdryh+wnqerSvLxIaLVvrxxi8HkB5GFPcXAtLtKEp7S1dwxx25sg02aIOpK1zg5
-# /tsZWyoywZLQJv7c3fArgG1Wk0GlEobZIOXgi2rEyNvX0t+pF64x8a2jpmMoyhuz
-# Ak6/F3g7BQIaeUASrzJMxkQHey3aEo3Q0RwYsI6p49ByJkDsdiTuN7dTpkSXGdgl
-# JmxqN0T1nid2/LwNqTsMTSabr5OCqAPX0ZN7oVTJ/QwUYDpyMP/ttuOUc1bMCH/I
-# k2uKPCDcX8sQXr7WjPlKVpngPMYnXiMZ2FlbLc/jh94kYqdHW7B2VwZTdxG51wyk
-# V6g1YCRnTnpxfIKrVqqhsIrc0OLXl1t+osxP0c7d5LEsp9x+w3DcK070w6tpG9TA
-# XVYjWgMTOZwzqmX4PvuK6MiQINfpcJe3YTFe9trJ6qYXXxex1GvBFYNNyqhPqRFh
-# DJIoKnlGP+7/+zKsGesI0cgIGpR52vXKTRvKPfV/k4fMpAw=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBqf9SENLlp0IJcPc9Z4JTs
+# EA1cdFka69XfAY4q1MZq/jANBgkqhkiG9w0BAQEFAASCAYDtJPpVDG1xVjdz7Ypc
+# WvK5mwHNwaXQUKwcCP1SBpAMNvhe1tbGRfkMYg9S3prC9ctKV6kor2omfiNTNAi0
+# 8Tlv31IYhec/N3J0mn5hNGQhYaATLy1jWGH8gPDNOvGV7rJQBZaHO7f37YbKFP8i
+# oHC3sEtzB5jebTMhTVA58lbXQBoXjId1qYvfT79c31Ed+05Ln57Vm0yxTt2YQI0r
+# uJBGcd6UCpdF4okWXcAkqSkO6ez8Unkfp507OxdlQ3HH3QQGORDNf6BzvW3KGquW
+# AWGOjn0P04ELQB6L8V2vlJL/Wm3YucJvZmy+AoDmTKB9w7S1+82wlqATmCqyn1r6
+# ICOnj8bI8IBIKp5WiCP4gkeTusKIos0b5hob+GDAeJvoffdApK5b9BZW7Bes+X0z
+# udvlY6v1GnC99uBWFemQU0jLQtakYEzaN7iZWWWg0WtjmDqxsl1i3whwukcRE78y
+# Hnf/ORSfnhhZzBw38Bd/QIVKD5U5xRX0ZbnzvjSDV10VUi0=
 # SIG # End signature block

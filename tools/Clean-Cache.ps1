@@ -14,7 +14,7 @@
     - auto-detects the cache directory and the installed client (for display only);
     - detects whether the game/launcher is running (process name + path patterns);
     - if the cache dir is a directory junction (moved to another drive), only its
-      contents are cleared and the junction is kept;
+      only active .spcb shader files are removed; junctions, backups and crash logs are kept;
     - prints free space of the system drive and the drive that actually holds the cache.
 
   Usage:
@@ -107,8 +107,8 @@ foreach ($d in $drives | Select-Object -Unique) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDqXMQqexs9zuwy
-# hGQl3jZUPtcZt12gcjpBAi+BEo1X6KCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCbDaXnnxwyyOcF
+# 5o+jHrVitbuNNcYP7yArvsnZ+gb5kaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -135,14 +135,14 @@ foreach ($d in $drives | Select-Object -Unique) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDHIgz/Bobj0zQF+AEeLdCL
-# hQ+/H1F8Ck+0RTHeITqQhjANBgkqhkiG9w0BAQEFAASCAYDL1DqVbR/5VSC9vftn
-# kNj9TzYaIQjZxG6AP3/7skknYNQ/F3h5nmnemeY1wxoSwuhEloLU7jt9ohKsBmZa
-# npIi0s+Gs/5oFEdQuOiDHa4Z/XKolvqhKCtfLXxTQavNbdjKgIbMBflbgRANnyaI
-# 5xEfWbsszO/L1/BTyMKQ9yra7xLxBOx2iwJifuYfvIQxGFu4p4O/Jsi8SyoA83Iy
-# rAYBJZyvfTocCmJbQF+3k8CoVdGVVK9FF6Dfq0U4FHoZFqb5AfrDNEIV0Giie1Cp
-# Oofo+OLMCvCp5fYXrZUhI8fDAdMeQWiNsw2GLPryaS0pkdTy4zre2nINVjMbk5xr
-# Tvd7gzRT0qlBf462qJ9Kxly8oLPDvfCGR5jfRbBG6zk17I5KSv4YBAfCHxS0ogOP
-# sQNsyS5mIIt7dK6n6EpsSam7gI2b32XXb25j8LfYdEaW2Gxmd3wLlk/P/C4MMKxl
-# ym+5Q+JwOfC7P4GQ4Zt68ZIvPNsY1xtEO9Hxg0TVGtbEOUc=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCA86c4cPM7zT9uQNZTxJkDo
+# T3lbImlDAWV3seuISX1SwzANBgkqhkiG9w0BAQEFAASCAYCrvw0nf8YGrdZyGUmw
+# nzxTkcaUSBaWJd0nau3vZ9xVFzCHKcwqGOXJXqfYt3PfdlmQPC2DSdVo1ZVk0OEr
+# jVeBe//y+L634kqWER9tgTHTBmzn21x5q5WKbKcFvpEiLFrvNHzF3vftHoaEjFjT
+# lZIcolDyv7F8v6zxqfsZPCWb3Q54AHr4Jh8c8b5H60pvfjM49R/eli0E6Ljaa1u/
+# EjIjIWDdesEL2lxzkE/kAMER12J290SKmLNOYykqLIdUQn7TkURf5ReVllanAZka
+# jugbCU4Er+nSS+FX2upfKKZYuvun3+8SKFtk3ksBdHcOeUygtGdwiSXUfTBR9b7i
+# /8zy6MKyNi2OBgo5I80lGjGWZLGljDyukeL5dFod8xQQijHP0vkiu3WKof0SrJ/U
+# sRxajMOLu1srog95hEOzn/hUR0rdwSv/ngCNu0BjxG/m6KpK98ieMj68A6BZDq5o
+# pEa/4iCvWX45k5AhqNmsqPz9wvHQayJ8nFl0owfSK3kn1Wg=
 # SIG # End signature block

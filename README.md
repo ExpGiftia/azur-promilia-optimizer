@@ -18,7 +18,7 @@ One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** o
 2. **Stutter** - the bottleneck is **not the GPU**: it's CPU single-thread + RAM + the engine itself. The launcher steals CPU/RAM in the background, DLSS is buggy, and the game leaks memory over time.
    - References: [technical analysis](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [why closing the launcher makes the game smoother](https://www.bilibili.com/video/BV1js11zXEBd)
 
-[Stable scripts v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI prerelease v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+[Stable scripts v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) · [GUI prerelease v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
 
 <details>
 <summary>All versions, newest version number first</summary>
@@ -28,6 +28,7 @@ One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** o
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI prerelease |
 | [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI prerelease |
 | [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI prerelease |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | Stable scripts |
 | [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | Stable scripts |
 | [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | Stable scripts |
 | [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | Stable scripts |
@@ -92,7 +93,8 @@ docs/
 [2] Clean + optimize + launch game (all-in-one, recommended)
 [3] Optimize + launch game (no clean)
 [4] Optimize only (power plan, no launch)
-[0] Exit
+[5] Optimize and launch JP with Foxo screen translation
+[0] Back
 ```
 
 Mode 2 cleans the cache, applies performance settings, and starts the game. Once the game window is ready, the optimizer attempts to close the verified launcher on supported clients and set the game priority to High.
@@ -109,7 +111,7 @@ Non-interactive usage:
 
 | Parameter | Description |
 |---|---|
-| `-Mode 1/2/3/4/0` | Skip the menu and run that mode directly |
+| `-Mode 1/2/3/4/5/0` | Skip the menu and run that mode directly |
 | `-DryRun` | Cleaning is preview-only |
 | `-WaitSeconds N` | Max seconds to wait for the game process (default 180) |
 | `-Priority High/AboveNormal/Normal` | Game process priority (default High) |
@@ -120,6 +122,18 @@ The optimizer keeps the JP launcher running during both startup and standalone o
 
 Before launching, the optimizer checks the detected client and executable. It reports the launcher process and detected game process separately. If startup fails, follow the warning and return to the mode menu. The Game DVR check confirms the registry value for the current user; it does not verify whether an existing recording has stopped.
 
+### Optional screen translation for the JP client
+
+Install 64-bit Python 3.12 and download the [Foxo source](https://github.com/miaoyu2233/Foxo#readme). Open PowerShell in the Foxo folder that contains `requirements.txt` and run:
+
+~~~powershell
+py -3.12 -m venv .venv312
+.\.venv312\Scripts\python.exe -m pip install -r requirements.txt
+[Environment]::SetEnvironmentVariable('AZUR_FOXO_HOME', (Get-Location).Path, 'User')
+~~~
+
+Reopen `Start-Optimized.bat` as a standard user, then choose **1 → 5**. Confirm UAC for the optimization step and click Play in the JP launcher. When Foxo opens, select application-window translation, bind the `AzurPromiliaJP` window and choose your translation provider and target language. Online providers receive the recognized text. For a regular JP launch, use mode **3** with `-ServerKey JP`.
+
 ## Standalone cache cleaner
 
 Clean the cache only (no performance changes, no launch):
@@ -129,7 +143,7 @@ Clean the cache only (no performance changes, no launch):
 .\Start-Optimized.bat Clean-Cache -DryRun  # preview
 ```
 
-It **auto-detects everything** - the cache directories (JP `%TEMP%\YostarJP`, TW `%TEMP%\manju` / `%TEMP%\manjuu`, KR `%TEMP%\nexon\AzurPromilia*`), whether the game/launcher is running, and the installed client locations (registry + disk scan, for display only). **No hardcoded paths.** Deleting the cache is safe: the game regenerates it; account/saves are untouched. If a cache dir has been moved to another drive (junction), cleanup clears only its contents and keeps the junction.
+It **auto-detects everything** - the cache directories (JP `%TEMP%\YostarJP`, TW `%TEMP%\manju` / `%TEMP%\manjuu`, KR `%TEMP%\nexon\AzurPromilia*`), whether the game/launcher is running, and the installed client locations (registry + disk scan, for display only). **No hardcoded paths.** Deleting the cache is safe: the game regenerates it; account/saves are untouched. If a cache dir has been moved to another drive (junction), cleanup removes active `.spcb` files and preserves the junction, RAM-cache backups and crash logs.
 
 ## Script overview
 

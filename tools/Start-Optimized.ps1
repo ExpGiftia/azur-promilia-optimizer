@@ -14,6 +14,7 @@
     [2] Clean + optimize + launch game (all-in-one, recommended)
     [3] Optimize + launch game (no clean)
     [4] Optimize only (power plan, no launch)
+    [5] Optimize and launch JP with Foxo screen translation
     [0] Exit
 
   Non-interactive examples:
@@ -21,7 +22,8 @@
     powershell -ExecutionPolicy Bypass -File .\Start-Optimized.ps1 -Mode 1 -DryRun
     powershell -ExecutionPolicy Bypass -File .\Start-Optimized.ps1 -DetectOnly
 
-  -Mode        1/2/3/4/0; -1 shows the interactive menu (default)
+  -Mode        1/2/3/4/5/0; -1 shows the interactive menu (default)
+  -ServerKey   optionally select JP, TW or KR; mode 5 always uses JP
   -DetectOnly  print detection results (client/cache/power) and exit
   -DryRun      cleaning in modes 1/2 is preview-only
   -WaitSeconds how long to wait for the game process (default 180)
@@ -31,7 +33,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet(-1, 0, 1, 2, 3, 4)]
+    [ValidateSet(-1, 0, 1, 2, 3, 4, 5)]
     [int]$Mode = -1,
     [switch]$DetectOnly,
     [switch]$DryRun,
@@ -40,9 +42,16 @@ param(
     [string]$Priority = 'High',
     [switch]$KeepLauncher,
     [switch]$ShutdownWsl,
-    [switch]$ElevatedWorker
+    [switch]$ElevatedWorker,
+    [ValidateSet('JP', 'TW', 'KR')]
+    [string]$ServerKey,
+    [string]$SelectedLaunchPath,
+    [string]$SelectedGamePath,
+    [ValidateSet('en', 'ja-JP', 'zh-TW')]
+    [string]$WorkerLanguage
 )
 
+if ($ElevatedWorker -and $WorkerLanguage) { $env:AZUR_OPTIMIZER_LANGUAGE = $WorkerLanguage }
 $script:OptimizerEntryPath = $PSCommandPath
 $ErrorActionPreference = 'Continue'
 $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.txt'
@@ -57,8 +66,8 @@ function Message($Japanese, $TraditionalChinese, $English) {
 function Write-Banner {
     Write-Host ""
     Write-Host "==================================================" -ForegroundColor Cyan
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  藍色星原：旅謠（日／韓／台服）一鍵最佳化" } else { "  Azur Promilia (JP / KR / TW) - One-Click Optimizer" }) -ForegroundColor Cyan
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  清理快取、效能最佳化及啟動遊戲" } else { "  Clean cache + Performance tweaks + Launch" }) -ForegroundColor Cyan
+    Write-Host (Message '  アズールプロミリア PC 最適化ツール（日本・韓国・台湾版）' '  藍色星原：旅謠（日／韓／台服）一鍵最佳化' '  Azur Promilia (JP / KR / TW) - One-Click Optimizer') -ForegroundColor Cyan
+    Write-Host (Message '  キャッシュの削除・最適化・ゲームの起動' '  清理快取、效能最佳化及啟動遊戲' '  Clean cache + Performance tweaks + Launch') -ForegroundColor Cyan
     Write-Host "==================================================" -ForegroundColor Cyan
 }
 
@@ -106,6 +115,97 @@ if ($DetectOnly) {
 }
 
 # ---------- Menu ----------
+function Select-LaunchClient {
+    param($Clients, [string]$Key)
+    if (!$Key -and $Clients.Count) { $Key = $Clients[0].Key }
+    $candidates = @($Clients | Where-Object Key -eq $Key)
+    $gameOnly = $null
+    $launcherOnly = $null
+    foreach ($client in $candidates) {
+        $hasGame = $client.ExePath -and (Test-Path -LiteralPath $client.ExePath -PathType Leaf)
+        $hasLauncher = $client.LauncherPath -and (Test-Path -LiteralPath $client.LauncherPath -PathType Leaf)
+        if ($hasGame -and $hasLauncher) { return $client }
+        if ($hasGame -and !$gameOnly) { $gameOnly = $client }
+        if ($hasLauncher -and !$launcherOnly) { $launcherOnly = $client }
+    }
+    if ($gameOnly) { return $gameOnly }
+    return $launcherOnly
+}
+
+function Get-JapaneseFoxoRoot {
+    $root = $env:AZUR_FOXO_HOME
+    if (-not $root) {
+        $root = [IO.Path]::Combine((Split-Path (Split-Path $PSScriptRoot)), 'work', 'Foxo')
+    }
+    if ($root -notmatch '^(?:[a-zA-Z]:[\\/]|\\\\[^\\]+\\[^\\]+)') {
+        Write-Warning (Message 'AZUR_FOXO_HOME には Foxo のフォルダーを絶対パスで指定してください。' '請將 AZUR_FOXO_HOME 設為 Foxo 資料夾的完整路徑。' 'Set AZUR_FOXO_HOME to the full path of the Foxo folder.')
+        return
+    }
+    foreach ($file in 'foxo\__main__.py', 'requirements.txt', '.venv312\pyvenv.cfg', '.venv312\Scripts\python.exe', '.venv312\Scripts\pythonw.exe') {
+        if (-not (Test-Path -LiteralPath ([IO.Path]::Combine($root, $file)) -PathType Leaf -ErrorAction SilentlyContinue)) {
+            Write-Warning ((Message 'Foxo のフォルダーに必要なファイルがありません。{0} / {1}' 'Foxo 資料夾缺少必要檔案。{0} / {1}' 'Missing file in the Foxo installation: {0} / {1}') -f $root, $file)
+            Write-Host 'https://github.com/miaoyu2233/Foxo#readme'
+            Write-Host (Message 'Foxo のルートフォルダーで、README に従って Python 3.12 の仮想環境 .venv312 と依存パッケージを準備してください。' '請依照 README，在 Foxo 根目錄建立 Python 3.12 虛擬環境 .venv312 並安裝相依套件。' 'Follow the README to create the .venv312 Python 3.12 environment and install the dependencies in the Foxo source folder.')
+            Write-Host (Message '別の場所にインストールした場合は、AZUR_FOXO_HOME にそのフォルダーを指定してください。' '若安裝於其他位置，請將 AZUR_FOXO_HOME 指向該資料夾。' 'For another installation location, set AZUR_FOXO_HOME to that folder.')
+            return
+        }
+    }
+    $root = (Resolve-Path -LiteralPath $root -ErrorAction Stop).Path
+    $python = Join-Path $root '.venv312\Scripts\python.exe'
+    $check = 'import sys; from PySide6 import QtWidgets; import requests, mss, numpy, PIL; sys.exit(0 if sys.version_info[:2] == (3, 12) else 1)'
+    try {
+        Push-Location -LiteralPath $root -ErrorAction Stop
+        try {
+            $output = & $python -I -c $check 2>&1
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning (Message 'Python 3.12 と requirements.txt の依存パッケージをご確認ください。' '請確認 Python 3.12 與 requirements.txt 列出的相依套件皆已安裝。' 'Check Python 3.12 and the packages listed in requirements.txt.')
+                if ($output) { Write-Host ($output | Out-String) }
+                return
+            }
+        } finally {
+            Pop-Location
+        }
+    } catch {
+        Write-Warning ((Message 'Foxo の環境を確認できませんでした。{0}' '無法檢查 Foxo 環境。{0}' 'Could not check the Foxo environment: {0}') -f $_.Exception.Message)
+        return
+    }
+    return $root
+}
+
+function Start-JapaneseFoxo {
+    param([string]$Root)
+    try {
+        $python = Join-Path $Root '.venv312\Scripts\pythonw.exe'
+        $interpreters = @($python, (Join-Path $Root '.venv312\Scripts\python.exe'))
+        $session = (Get-Process -Id $PID).SessionId
+        function Get-FoxoProcess {
+            Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction Stop |
+            Where-Object {
+                $_.SessionId -eq $session -and $_.ExecutablePath -in $interpreters -and
+                $_.CommandLine -cmatch '^\s*(?:"[^"]+"|\S+)\s+(?:"-m"|-m)\s+(?:"foxo"|foxo)(?:\s|$)'
+            }
+        }
+        $running = Get-FoxoProcess
+        if ($running) {
+            Write-Host (Message 'Foxo はすでに起動しています。翻訳対象のウィンドウが AzurPromiliaJP になっているかご確認ください。' 'Foxo 已在執行，請確認翻譯目標視窗為 AzurPromiliaJP。' 'Foxo is already running. Check that its translation window is bound to AzurPromiliaJP.')
+            return
+        }
+        Start-Process -FilePath $python -ArgumentList '-m foxo' -WorkingDirectory $Root -ErrorAction Stop
+        $deadline = (Get-Date).AddSeconds(6)
+        do {
+            Start-Sleep -Milliseconds 750
+            $running = Get-FoxoProcess
+        } until ($running -or (Get-Date) -ge $deadline)
+        if ($running) {
+            Write-Host (Message 'Foxo を検出しました。Foxo のアプリウィンドウ翻訳で AzurPromiliaJP を選択してください。' '已偵測到 Foxo。請在應用程式視窗翻譯中選擇 AzurPromiliaJP。' 'Foxo detected. In Foxo, select application-window translation and choose AzurPromiliaJP.')
+        } else {
+            Write-Warning ((Message 'Foxo を検出できませんでした。{0} で run_foxo.bat を実行して環境をご確認ください。' '未偵測到 Foxo，請在 {0} 執行 run_foxo.bat 檢查環境。' 'Foxo was not detected. Run run_foxo.bat in {0} to check the installation.') -f $Root)
+        }
+    } catch {
+        Write-Warning ((Message 'Foxo の起動を確認できませんでした。{0}' '無法確認 Foxo 是否已啟動。{0}' 'Could not verify Foxo startup: {0}') -f $_.Exception.Message)
+    }
+}
+
 function Invoke-SelectedMode {
     param([int]$Mode)
     Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force -ErrorAction Stop
@@ -127,20 +227,46 @@ function Invoke-SelectedMode {
     }
 
     # ---------- Modes 2/3/4 ----------
-    if ($Mode -in 2, 3) {
-        $client = @(Get-AzurClients) | Select-Object -First 1
-        if (-not $client) { throw (Message 'クライアントが見つかりません。インストール先をご確認ください。' '找不到遊戲用戶端，請確認安裝位置。' 'Game client not detected. Please check the installation.') }
-        $startPath = if ($client.LauncherPath) { $client.LauncherPath } else { $client.ExePath }
+    if ($Mode -in 2, 3, 5) {
+        $clients = @(Get-AzurClients)
+        if ($ElevatedWorker -and $SelectedLaunchPath) {
+            $clients = @($clients | Where-Object {
+                ($_.LauncherPath -eq $SelectedLaunchPath -or $_.ExePath -eq $SelectedLaunchPath) -and
+                (!$SelectedGamePath -or $_.ExePath -eq $SelectedGamePath)
+            })
+        }
+        $key = $ServerKey
+        if ($Mode -eq 5) {
+            if ($key -and $key -ne 'JP') { throw (Message 'Foxo を使用できるのは日本版のみです。' 'Foxo 選項僅適用於日服。' 'Foxo mode requires the JP client.') }
+            $key = 'JP'
+        }
+        $client = Select-LaunchClient $clients $key
+        if (!$client) { throw (Message '対象のクライアントが見つかりません。インストール先をご確認ください。' '找不到指定的遊戲用戶端，請確認安裝位置。' 'The selected game client was not found. Check the installation.') }
+        $gamePath = $client.ExePath
+        if ($gamePath -and !(Test-Path -LiteralPath $gamePath -PathType Leaf)) { $gamePath = $null }
+        $startPath = $client.LauncherPath
+        if (!$startPath -or !(Test-Path -LiteralPath $startPath -PathType Leaf)) { $startPath = $gamePath }
         if (-not $startPath -or -not (Test-Path -LiteralPath $startPath -PathType Leaf)) {
             throw (Message '起動ファイルが見つかりません。インストール先をご確認ください。' '找不到啟動程式，請確認安裝位置。' 'Launcher or game executable not found. Please check the installation.')
         }
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+        if ($Mode -eq 5) {
+            if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+                throw (Message '通常の権限で BAT ファイルを開き直してください。最適化に必要な管理者権限は別途要求されます。' '請以一般使用者身分重新開啟 BAT。最佳化步驟會另外要求系統管理員權限。' 'Reopen the BAT launcher as a standard user. Optimization requests elevation separately.')
+            }
+            $foxoRoot = Get-JapaneseFoxoRoot
+            if (!$foxoRoot) { throw (Message 'Foxo の環境を確認できなかったため、ゲームの起動を中止しました。' 'Foxo 環境未就緒，已取消啟動遊戲。' 'Game launch cancelled because the Foxo environment is not ready.') }
+        }
         if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
             if ($ElevatedWorker) { throw (Message '管理者権限を取得できませんでした。' '未取得系統管理員權限。' 'Administrator privileges were not granted.') }
             Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請在 Windows 使用者帳戶控制（UAC）視窗選擇「是」，以系統管理員身分執行。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) }) -ForegroundColor Yellow
+            $workerMode = if ($Mode -eq 5) { 3 } else { $Mode }
+            $lang = if ($env:AZUR_OPTIMIZER_LANGUAGE -in 'ja-JP','zh-TW') { $env:AZUR_OPTIMIZER_LANGUAGE } else { 'en' }
             $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
-                '-ElevatedWorker', '-Mode', $Mode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+                '-ElevatedWorker', '-WorkerLanguage', $lang, '-Mode', $workerMode, '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+            $arguments += @('-ServerKey', $client.Key, '-SelectedLaunchPath', ('"{0}"' -f $startPath))
+            if ($gamePath) { $arguments += @('-SelectedGamePath', ('"{0}"' -f $gamePath)) }
             if ($DryRun) { $arguments += '-DryRun' }
             if ($KeepLauncher) { $arguments += '-KeepLauncher' }
             if ($ShutdownWsl) { $arguments += '-ShutdownWsl' }
@@ -156,8 +282,9 @@ function Invoke-SelectedMode {
                 $child.WaitForExit()
                 if ($child.ExitCode -ne 0) { throw "PowerShell exit code: $($child.ExitCode)" }
             } catch {
-                throw ('Elevated launch failed or was cancelled: {0}' -f $_.Exception.Message)
+                throw ((Message '管理者権限での操作が失敗したか、キャンセルされました。{0}' '系統管理員操作失敗或已取消。{0}' 'Elevated launch failed or was cancelled: {0}') -f $_.Exception.Message)
             }
+            if ($Mode -eq 5) { Start-JapaneseFoxo -Root $foxoRoot }
             return
         }
     }
@@ -177,7 +304,7 @@ function Invoke-SelectedMode {
         Write-Host ("  Cache total: {0} files / {1:N1} MB{2}" -f $total.Files, ($total.Bytes / 1MB), $(if ($DryRun) { ' (DryRun preview)' } else { '' })) -ForegroundColor Green
     }
 
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[系統] 正在套用效能設定……" } else { "`n[System] Applying performance settings..." }) -ForegroundColor Yellow
+    Write-Host (Message '[システム] パフォーマンス設定を適用しています。' '[系統] 正在套用效能設定……' '[System] Applying performance settings...') -ForegroundColor Yellow
 
     if (Set-AzurHighPerformancePowerPlan -StateFile $StateFile) {
         Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已確認效能電源計畫生效。" } else { "  Performance power plan verified." }) -ForegroundColor Green
@@ -205,37 +332,31 @@ function Invoke-SelectedMode {
     # ---------- Launch ----------
     if (-not $doLaunch) { return }
 
-    $client = @(Get-AzurClients) | Select-Object -First 1
-    if (-not $client) {
-        Write-Host "`n[3/3] International client not auto-detected." -ForegroundColor Red
-        Write-Host "  Launch the game manually, then run .\Optimize-Performance.ps1 to finish the tweaks." -ForegroundColor Yellow
-        Write-Host "  (Detection scans registry uninstall info and <drive>:\YostarGames folders.)" -ForegroundColor Yellow
-        return
-    }
+    Write-Host ((Message '[起動] 対象のクライアント：{0}（{1}）' '[啟動] 目標用戶端：{0}（{1}）' '[Launch] Client: {0} ({1})') -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
 
-    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n[啟動] 目標客戶端：{0}（{1}）" } else { "`n[Launch] Client: {0} ({1})" }) -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
-
-    $startPath = $client.LauncherPath
-    if (-not $startPath) { $startPath = $client.ExePath }
-
-    if (-not $startPath -or -not (Test-Path -LiteralPath $startPath)) {
-        Write-Host "  Cannot find a startable program. Launch the game manually." -ForegroundColor Red
-        return
-    }
     $launch = @{ FilePath = $startPath; ErrorAction = 'Stop' }
-    $programLabel = if ($client.LauncherPath) { 'launcher' } else { 'game executable' }
+    $programLabel = if ($startPath -eq $client.LauncherPath) { 'launcher' } else { 'game executable' }
     $startedProcess = Start-Process @launch -PassThru
     Write-Host ("  Started {0}: {1}" -f $programLabel, $startPath) -ForegroundColor Green
 
-    $procName = ''
-    if ($client.ExePath) { $procName = [System.IO.Path]::GetFileNameWithoutExtension($client.ExePath) }
-    if (-not $procName) { $procName = 'AzurPromiliaJP' }
+    $procName = if ($gamePath) { [IO.Path]::GetFileNameWithoutExtension($gamePath) }
+                elseif ($client.Key -eq 'JP') { 'AzurPromiliaJP' }
+                else { 'AzurPromilia*' }
+    $installPrefix = if ($client.InstallDir) { [IO.Path]::GetFullPath($client.InstallDir).TrimEnd('\') + '\' }
+    $sessionId = (Get-Process -Id $PID).SessionId
 
-    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  正在等待遊戲處理程序 {0}（最多 {1} 秒）……" } else { "  Waiting for game process {0} (up to {1} s)..." }) -f $procName, $WaitSeconds) -ForegroundColor DarkGray
+    Write-Host ((Message '  ゲームの起動を待っています（{0}、最大 {1} 秒）。' '  正在等待遊戲程序 {0}（最多 {1} 秒）……' '  Waiting for game process {0} (up to {1} s)...') -f $procName, $WaitSeconds) -ForegroundColor DarkGray
     $deadline = (Get-Date).AddSeconds($WaitSeconds)
     $game = $null
     while ((Get-Date) -lt $deadline) {
-        $game = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -ieq $procName })
+        $game = @(Get-Process -Name $procName -ErrorAction SilentlyContinue | Where-Object {
+            if ($_.SessionId -ne $sessionId) { return $false }
+            if ($gamePath) { return $_.Path -eq $gamePath }
+            if ($client.Key -eq 'JP') { return $true }
+            return $installPrefix -and $_.Path -and $_.Path.StartsWith($installPrefix, [StringComparison]::OrdinalIgnoreCase) -and
+                $_.ProcessName -notmatch 'launcher|crash|anti.?cheat' -and $_.Path -ne $startPath
+        })
+        if (!$gamePath -and $game.Count -gt 1) { throw (Message '同名のゲームが複数起動しているため、対象を特定できません。' '偵測到多個同名遊戲程序，無法確認目標。' 'Multiple game processes match. The selected installation could not be identified.') }
         if ($game.Count -gt 0) { break }
         Start-Sleep -Seconds 2
     }
@@ -243,7 +364,7 @@ function Invoke-SelectedMode {
     if ($game.Count -eq 0) {
         throw (Message 'ゲームの起動待機がタイムアウトしました。ランチャーの更新やログインをご確認ください。' '等待遊戲程序逾時，請確認啟動器是否正在更新或等待登入。' 'Timed out waiting for the game process. Check the launcher for updates or login prompts.')
     }
-    Write-Host ($(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  已偵測到遊戲處理程序 {0}（PID {1}）。" } else { "  Game process found: {0} (PID {1})" }) -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
+    Write-Host ((Message '  ゲームを検出しました：{0}（PID {1}）' '  已偵測到遊戲程序 {0}（PID {1}）。' '  Game process found: {0} (PID {1})') -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
 
     # Close launcher (core tweak: the launcher steals CPU/RAM)
     if ($client.Key -eq 'JP') {
@@ -320,18 +441,19 @@ if ($Mode -ne -1) {
 }
 
 while ($true) {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "`n操作を選択してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "`n請選擇操作模式" } else { "`nChoose a mode:" }) }) -ForegroundColor Yellow
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [1] 僅清理快取" } else { "  [1] Clean cache only (no optimize, no launch)" })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [2] 清理快取、最佳化並啟動遊戲" } else { "  [2] Clean + optimize + launch game (all-in-one, recommended)" })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [3] 最佳化並啟動遊戲" } else { "  [3] Optimize + launch game (no clean)" })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [4] 僅套用效能設定" } else { "  [4] Optimize only (power plan, no launch)" })
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "  [0] 返回工具選單" } else { "  [0] Exit" })
+    Write-Host (Message '操作を選択してください。' '請選擇操作模式' 'Choose a mode:') -ForegroundColor Yellow
+    Write-Host (Message '[1] キャッシュのみ削除' '[1] 僅清理快取' '[1] Clean cache only')
+    Write-Host (Message '[2] キャッシュを削除して最適化・起動' '[2] 清理快取、最佳化並啟動遊戲' '[2] Clean, optimize and launch')
+    Write-Host (Message '[3] 最適化して起動' '[3] 最佳化並啟動遊戲' '[3] Optimize and launch')
+    Write-Host (Message '[4] 最適化のみ' '[4] 僅套用效能設定' '[4] Optimize only')
+    Write-Host (Message '[5] 日本版を最適化して Foxo と一緒に起動' '[5] 最佳化日服並啟動 Foxo 螢幕翻譯' '[5] Optimize and launch JP with Foxo screen translation')
+    Write-Host (Message '[0] 戻る' '[0] 返回' '[0] Back')
     $pick = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "番号を入力してください" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "請輸入選項編號" } else { "Enter number" }) })
-    if ($null -ne $pick -and $env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
+    if ($null -ne $pick -and $env:AZUR_OPTIMIZER_LANGUAGE -in 'ja-JP','zh-TW') { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
     if ($null -eq $pick) { return }
     $choice = 0
     if (-not [int]::TryParse([string]$pick, [ref]$choice)) { $choice = -1 }
-    if ($choice -lt 0 -or $choice -gt 4) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "選択できる番号を入力してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "選項無效，請重新輸入。" } else { "Invalid choice. Please try again." }) }) -ForegroundColor Red; continue }
+    if ($choice -lt 0 -or $choice -gt 5) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "選択できる番号を入力してください。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "選項無效，請重新輸入。" } else { "Invalid choice. Please try again." }) }) -ForegroundColor Red; continue }
     if ($choice -eq 0) { Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { "モード選択を終了しました。" } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "已離開模式選單。" } else { "Exited." }) }) -ForegroundColor DarkGray; return }
     try {
         Invoke-SelectedMode -Mode $choice
@@ -343,8 +465,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCLKJYcot1SIlV5
-# Ux9t8LQA3TB5JzsAHulJfjet2Onc96CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDQ7lQ9eGu7PDzK
+# 4ItYcR+rp2wHuYpLNEIysomiAjRPhKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -371,14 +493,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDcBvFawoK2H0Ooq0RNAcyn
-# 5huNLyd0Dcdm+AuvL3wGUTANBgkqhkiG9w0BAQEFAASCAYDpjWwVVt0UMisIPvGi
-# I/niS3QrR/b9jGeKVprTueNA+F0HKXnpZht8qCMcuVpBokCeRVcjm2GoXsCavmTL
-# 9WvvcASoZ+ccdYujIRlqAPJkcs7jWk6jFc+z6luKAbtXdPcm/v+iQrpYnqszRpCr
-# 81lTOIvPEaY4PXOzG6urGwNsk3yg8yygRsC89Yt5juKuv7FzgN19R3iC9vuYBxSq
-# bAIibUhR/dwvoAMhgCYbQQTWIHPyX1MwDWXhrTy/76oZFZ9RBn5mwhNtY3HI8rTQ
-# QHebxoD5tTMsBHWUevKB6zydKTAXNt02qS0lhow80vjhEwi70JXr/CHkt3wKss3N
-# thWht98E2TA7vfOA9+hmuIB4NyNgec+hoMc/GpEe+SXvy1qELhKWcBYqtNzhQF/O
-# VgKf5fRHTQqpffISYnyQuC1c3ZzXwi+Kw7daMDfwkfO7j5Icl1vKGhHIknZzN9Y8
-# RGa0IXUsLGGnqNy2egXGBOJ6k3G8vuiPpgnYAX8EcKGxZIc=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCB3z4Re+qyb8w2STXKfnURA
+# R0d5F3JomzxvxmMzwYHkOjANBgkqhkiG9w0BAQEFAASCAYC3qnvmD/Ixzhtc8Sfb
+# X8etkGqxvUCBjxzCv3Og54y1WviDSPGzsQx2wPPQgZzDYtANzflOOcA/ja4eDp27
+# 5EqzdLR/zDUQ5QRQQUfv9igSG1P1qUgBb3EoFpZFKioDT/zJd6Ows40Yvv7e/qAV
+# AYiGyPoRlrnhW/A3ypShtr93pQupV0aBW9TK0muCx4gyponKdy3O+xNqWcxidKf3
+# hDs92uy8K8WU9Ob44FeHa4IeEaDN6UyyRtruvlj05kJAQnkdT5JBgKlHHGCxVNrH
+# Q3uLjlKkOEb9FsmmVaaGzc10UIuqF8ZuXObiquc2Vy3/42eDuEv+oQT7LuIGc0gO
+# f1//xJvq3Kx+TAGfuFIn6G4SLVHgvUf69xbHSCXB9+hFoL2vtIgl33tEycsursbf
+# z38xZ9yp69F/CQCV3mmkfYzXmy27pZLKv+8xLtsnBqNAJ3fK1js1lImUoJwrKOnN
+# aLLJtpHI+wb/Md8RMRFAfEGkmfxHIlF4+Lck3LW83GMY87w=
 # SIG # End signature block

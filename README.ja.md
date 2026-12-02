@@ -9,7 +9,7 @@
 >
 > ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
 
-ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
+ZIP ファイルを展開し、`Start-Optimized-ja.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
 『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本 / 韓国 / 台湾の各サーバー向け）。
 
@@ -20,7 +20,7 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 
 日本語で操作する場合は、起動時に `Start-Optimized-ja.bat`、復元時に `Restore-Performance-ja.bat` を実行してください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
 
-[スクリプト版（正式版） v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI 版（プレリリース） v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+[スクリプト版（正式版） v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) · [GUI 版（プレリリース） v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
 
 <details>
 <summary>すべてのバージョン（バージョン番号の降順）</summary>
@@ -30,6 +30,7 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 版（プレリリース） |
 | [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 版（プレリリース） |
 | [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 版（プレリリース） |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | スクリプト版（正式版） |
 | [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | スクリプト版（正式版） |
 | [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | スクリプト版（正式版） |
 | [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | スクリプト版（正式版） |
@@ -63,8 +64,8 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 ## フォルダ構成
 
 ```text
-Start-Optimized.bat
-Restore-Performance.bat
+Start-Optimized-ja.bat
+Restore-Performance-ja.bat
 tools/
 docs/
 ```
@@ -75,16 +76,16 @@ docs/
 
 ```powershell
 # 1) キャッシュフォルダを別ドライブへ移行（推奨。表示された移行先を使う場合は Enter キーを押してください）
-.\Start-Optimized.bat Move-Cache-to-Other-Drive
+.\Start-Optimized-ja.bat Move-Cache-to-Other-Drive
 
 # 2) ログオン時の自動修復を導入（クリーナーソフトがジャンクションを消しても復旧）
-.\Start-Optimized.bat Login-Healer -Install
+.\Start-Optimized-ja.bat Login-Healer -Install
 
 # 3) 初回のみのシステム設定（UAC が表示されます）
-.\Start-Optimized.bat System-Setup
+.\Start-Optimized-ja.bat System-Setup
 
 # 4) 次回からはツール一覧を開き、［1］を選んでください
-.\Start-Optimized.bat
+.\Start-Optimized-ja.bat
 ```
 
 ## Start-Optimized のメニュー
@@ -94,7 +95,8 @@ docs/
 [2] キャッシュ削除 + 最適化 + ゲーム起動（おすすめ）
 [3] 最適化 + ゲーム起動（キャッシュ削除なし）
 [4] 最適化のみ（電源プラン切り替え、起動なし）
-[0] 終了
+[5] 日本版を最適化して Foxo と一緒に起動
+[0] 戻る
 ```
 
 モード 2 では、キャッシュを削除し、電源プランなどを調整してからゲームを起動します。ゲーム画面が表示されたら、対象のランチャーを終了し、ゲームプロセスの優先度を「高」に変更します。ゲーム画面が表示されない場合は、ランチャーを起動したままにします。
@@ -102,14 +104,14 @@ docs/
 複数のクライアントが検出された場合は、検出結果の先頭にあるクライアントを起動します。モードを指定して直接実行することもできます。
 
 ```powershell
-.\Start-Optimized.bat -Mode 2          # キャッシュの削除、最適化、ゲームの起動を順に実行
-.\Start-Optimized.bat -Mode 1 -DryRun  # 削除量のプレビューのみ
-.\Start-Optimized.bat -DetectOnly      # 検出結果の表示のみ
+.\Start-Optimized-ja.bat -Mode 2          # キャッシュの削除、最適化、ゲームの起動を順に実行
+.\Start-Optimized-ja.bat -Mode 1 -DryRun  # 削除量のプレビューのみ
+.\Start-Optimized-ja.bat -DetectOnly      # 検出結果の表示のみ
 ```
 
 | 引数 | 説明 |
 |---|---|
-| `-Mode 1/2/3/4/0` | メニューをスキップして該当モードを直接実行 |
+| `-Mode 1/2/3/4/5/0` | メニューをスキップして該当モードを直接実行 |
 | `-DryRun` | クリーンアップをプレビューのみにする |
 | `-WaitSeconds N` | ゲームプロセスを待つ最大秒数（既定 180） |
 | `-Priority High/AboveNormal/Normal` | ゲームプロセスの優先度（既定 High） |
@@ -120,16 +122,28 @@ docs/
 
 起動前に、検出されたクライアントと起動ファイルを確認します。ランチャーの起動とゲームプロセスの検出は、それぞれ別に表示します。起動に失敗した場合は、警告を確認してモード選択画面から再操作できます。Game DVR の確認対象は現在のユーザーのレジストリ設定値です。実行中の録画が停止したかどうかは確認しません。
 
+### 日本版で Foxo の画面翻訳を使う
+
+64 ビット版の Python 3.12 をインストールし、[Foxo のソースコード](https://github.com/miaoyu2233/Foxo#readme)をダウンロードしてください。`requirements.txt` がある Foxo のフォルダーで PowerShell を開き、次のコマンドを実行してください。
+
+~~~powershell
+py -3.12 -m venv .venv312
+.\.venv312\Scripts\python.exe -m pip install -r requirements.txt
+[Environment]::SetEnvironmentVariable('AZUR_FOXO_HOME', (Get-Location).Path, 'User')
+~~~
+
+`Start-Optimized-ja.bat` を通常の権限で開き直し、**1 → 5** の順に選択してください。最適化のための UAC を許可し、日本版ランチャーでゲームを起動してください。Foxo が開いたら、アプリウィンドウ翻訳の対象に `AzurPromiliaJP` を指定し、翻訳先の言語とサービスを選択してください。オンライン翻訳では、読み取った文字が選択したサービスに送信されます。通常どおり日本版を起動する場合は、モード **3** と `-ServerKey JP` をお使いください。
+
 ## キャッシュだけを削除する
 
 パフォーマンス設定を変更せず、ゲームも起動せずにキャッシュだけを削除するには、次のコマンドを実行してください。
 
 ```powershell
-.\Start-Optimized.bat Clean-Cache          # クリーンアップを実行
-.\Start-Optimized.bat Clean-Cache -DryRun  # プレビューのみ
+.\Start-Optimized-ja.bat Clean-Cache          # クリーンアップを実行
+.\Start-Optimized-ja.bat Clean-Cache -DryRun  # プレビューのみ
 ```
 
-キャッシュフォルダ（日本 `%TEMP%\YostarJP`、台湾 `%TEMP%\manju` / `%TEMP%\manjuu`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、中のファイルだけを削除し、**ジャンクションは保持**します。
+キャッシュフォルダ（日本 `%TEMP%\YostarJP`、台湾 `%TEMP%\manju` / `%TEMP%\manjuu`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、使用中の `.spcb` だけを削除し、ジャンクション、RAM キャッシュのバックアップ、クラッシュログを保持します。
 
 ## ツール一覧
 
@@ -164,7 +178,7 @@ docs/
 
 ## 設定とキャッシュの保存先を復元する
 
-ゲームとランチャーを終了してから、`Restore-Performance.bat` をダブルクリックしてください。
+ゲームとランチャーを終了してから、`Restore-Performance-ja.bat` をダブルクリックしてください。
 
 - **1** すべて復元（既定）
 - **2** パフォーマンス設定のみ復元
@@ -189,15 +203,15 @@ docs/
 
 **Q：クライアントが検出されません。**
 
-レジストリのアンインストール情報と、各固定ディスクの `YostarGames` / `AzurPromilia` / `Nexon` フォルダを走査します。特殊な場所にインストールしている場合は、手動でゲームを起動してから `.\Start-Optimized.bat Optimize-Performance` を実行してください。
+レジストリのアンインストール情報と、各固定ディスクの `YostarGames` / `AzurPromilia` / `Nexon` フォルダを走査します。特殊な場所にインストールしている場合は、手動でゲームを起動してから `.\Start-Optimized-ja.bat Optimize-Performance` を実行してください。
 
 **Q：C ドライブにキャッシュが戻ってしまいました。**
 
-クリーナーソフトがジャンクションを削除した可能性があります。`.\Start-Optimized.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
+クリーナーソフトがジャンクションを削除した可能性があります。`.\Start-Optimized-ja.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized-ja.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
 
 **Q：Defender の除外設定を解除するにはどうすればよいですか？**
 
-Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized.bat System-Setup -Remove` を実行してください。
+Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized-ja.bat System-Setup -Remove` を実行してください。
 
 **Q：スクリプトの署名はどのように確認できますか？**
 

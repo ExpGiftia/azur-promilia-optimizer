@@ -9,7 +9,7 @@
 >
 > 若要讓目前的 Windows 使用者信任此簽章，請先核對憑證的 SHA-256，再視需要手動匯入。 [驗證及信任自我簽署憑證](docs/SIGNING.tw.md)
 
-請先解壓縮整個資料夾，再按兩下 `Start-Optimized.bat`。在工具清單輸入 **1** 即可選擇模式。清理或最佳化完成後會回到模式選單，輸入 **0** 可返回工具清單。
+請先解壓縮整個資料夾，再按兩下 `Start-Optimized-zh-TW.bat`。在工具清單輸入 **1** 即可選擇模式。清理或最佳化完成後會回到模式選單，輸入 **0** 可返回工具清單。
 
 一鍵解決《藍色星原：旅謠》(Azur Promilia) PC 版在國際服（中國大陸以外伺服器）最常被反映的兩個問題：
 
@@ -20,7 +20,7 @@
 
 使用繁體中文介面時，請按兩下 `Start-Optimized-zh-TW.bat` 啟動，或開啟 `Restore-Performance-zh-TW.bat` 還原設定。選單接受半形和全形數字。部分詳細工具輸出與 Windows 系統訊息會以英文或系統顯示語言呈現。
 
-[指令碼正式版 v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI 預覽版 v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+[指令碼正式版 v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) · [GUI 預覽版 v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
 
 <details>
 <summary>查看所有版本（依版本號由新到舊）</summary>
@@ -30,6 +30,7 @@
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 預覽版 |
 | [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 預覽版 |
 | [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 預覽版 |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | 指令碼正式版 |
 | [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | 指令碼正式版 |
 | [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | 指令碼正式版 |
 | [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | 指令碼正式版 |
@@ -63,8 +64,8 @@
 ## 目錄結構
 
 ```text
-Start-Optimized.bat
-Restore-Performance.bat
+Start-Optimized-zh-TW.bat
+Restore-Performance-zh-TW.bat
 tools/
 docs/
 ```
@@ -75,16 +76,16 @@ docs/
 
 ```powershell
 # 1) 把快取目錄搬到其他硬碟（建議；提示時直接按 Enter 用建議的磁碟）
-.\Start-Optimized.bat Move-Cache-to-Other-Drive
+.\Start-Optimized-zh-TW.bat Move-Cache-to-Other-Drive
 
 # 2) 安裝「登入自動修復」：清理軟體誤刪聯結後，下次登入自動恢復
-.\Start-Optimized.bat Login-Healer -Install
+.\Start-Optimized-zh-TW.bat Login-Healer -Install
 
 # 3) 一次性系統設定（會跳出 UAC）
-.\Start-Optimized.bat System-Setup
+.\Start-Optimized-zh-TW.bat System-Setup
 
 # 4) 以後每次玩遊戲：
-.\Start-Optimized.bat
+.\Start-Optimized-zh-TW.bat
 ```
 
 ## Start-Optimized 選單
@@ -94,7 +95,8 @@ docs/
 [2] 清理 + 最佳化 + 啟動遊戲（一次完成，推薦）
 [3] 最佳化 + 啟動遊戲（不清理）
 [4] 僅套用最佳化（切電源計畫，不啟動遊戲）
-[0] 離開
+[5] 最佳化日服並啟動 Foxo 螢幕翻譯
+[0] 返回
 ```
 
 模式 2 會清理快取、套用效能設定並啟動遊戲。遊戲主視窗就緒後，工具會嘗試關閉符合條件的啟動器，並將遊戲處理程序的優先順序設為「高」。
@@ -102,14 +104,14 @@ docs/
 若偵測到多個用戶端，工具會啟動偵測結果中的第一個。也可用參數直接執行：
 
 ```powershell
-.\Start-Optimized.bat -Mode 2          # 一次全套
-.\Start-Optimized.bat -Mode 1 -DryRun  # 只預覽清理量
-.\Start-Optimized.bat -DetectOnly      # 只列印偵測結果
+.\Start-Optimized-zh-TW.bat -Mode 2          # 一次全套
+.\Start-Optimized-zh-TW.bat -Mode 1 -DryRun  # 只預覽清理量
+.\Start-Optimized-zh-TW.bat -DetectOnly      # 只列印偵測結果
 ```
 
 | 參數 | 說明 |
 |---|---|
-| `-Mode 1/2/3/4/0` | 跳過選單直接執行對應模式 |
+| `-Mode 1/2/3/4/5/0` | 跳過選單直接執行對應模式 |
 | `-DryRun` | 清理只預覽、不刪除 |
 | `-WaitSeconds N` | 等待遊戲程序出現的最長秒數（預設 180） |
 | `-Priority High/AboveNormal/Normal` | 遊戲處理程序優先權（預設 High） |
@@ -120,16 +122,28 @@ docs/
 
 啟動前會檢查偵測到的用戶端與啟動檔案，並分別顯示啟動器和遊戲處理程序的狀態。啟動失敗時，請依警告內容處理，再回到模式選單重試。Game DVR 的讀回檢查確認的是目前使用者的登錄值，無法確認正在進行的錄影是否已停止。
 
+### 在日服使用 Foxo 螢幕翻譯
+
+請先安裝 64 位元版 Python 3.12，並下載 [Foxo 原始碼](https://github.com/miaoyu2233/Foxo#readme)。在含有 `requirements.txt` 的 Foxo 資料夾中開啟 PowerShell，執行以下指令。
+
+~~~powershell
+py -3.12 -m venv .venv312
+.\.venv312\Scripts\python.exe -m pip install -r requirements.txt
+[Environment]::SetEnvironmentVariable('AZUR_FOXO_HOME', (Get-Location).Path, 'User')
+~~~
+
+以一般使用者身分重新開啟 `Start-Optimized-zh-TW.bat`，依序選擇 **1 → 5**。允許最佳化步驟的 UAC 提示後，在日服啟動器按下開始遊戲。Foxo 開啟後，請在應用程式視窗翻譯中選取 `AzurPromiliaJP`，再選擇目標語言與翻譯服務。使用線上翻譯時，辨識出的文字會傳送給所選服務。只想啟動日服時，可使用模式 **3** 搭配 `-ServerKey JP`。
+
 ## 獨立清理腳本
 
 只想單獨清理快取（不動效能設定、不啟動遊戲）：
 
 ```powershell
-.\Start-Optimized.bat Clean-Cache          # 清理
-.\Start-Optimized.bat Clean-Cache -DryRun  # 預覽
+.\Start-Optimized-zh-TW.bat Clean-Cache          # 清理
+.\Start-Optimized-zh-TW.bat Clean-Cache -DryRun  # 預覽
 ```
 
-它會**自動偵測**：快取目錄（日服 `%TEMP%\YostarJP`、台服 `%TEMP%\manju` / `%TEMP%\manjuu`、韓服 `%TEMP%\nexon\AzurPromilia*`）、遊戲/啟動器是否在執行、以及已安裝用戶端位置（登錄檔 + 磁碟掃描，僅供顯示）。**沒有任何寫死的路徑。** 刪除快取是安全的：遊戲會重新產生，不影響帳號與存檔。若快取已搬到其他硬碟（是目錄聯結），清理只會清空內容、**保留聯結**。
+它會**自動偵測**：快取目錄（日服 `%TEMP%\YostarJP`、台服 `%TEMP%\manju` / `%TEMP%\manjuu`、韓服 `%TEMP%\nexon\AzurPromilia*`）、遊戲/啟動器是否在執行、以及已安裝用戶端位置（登錄檔 + 磁碟掃描，僅供顯示）。**沒有任何寫死的路徑。** 刪除快取是安全的：遊戲會重新產生，不影響帳號與存檔。若快取已搬到其他硬碟（是目錄聯結），清理只會移除目前的 `.spcb` 著色器檔案，並保留目錄聯結、RAM 快取備份及當機記錄。
 
 ## 各腳本一覽
 
@@ -164,7 +178,7 @@ docs/
 
 ## 還原效能設定與快取位置
 
-關閉遊戲與啟動器後，按兩下 `Restore-Performance.bat`。
+關閉遊戲與啟動器後，按兩下 `Restore-Performance-zh-TW.bat`。
 
 - **1** 全部還原（預設）
 - **2** 只還原效能設定
@@ -189,15 +203,15 @@ docs/
 
 **Q：偵測不到我的用戶端？**
 
-偵測會掃登錄檔卸載資訊，以及各固定磁碟的 `YostarGames`、`AzurPromilia`、`Nexon` 資料夾。特殊安裝位置請先手動啟動遊戲，再執行 `.\Start-Optimized.bat Optimize-Performance` 補做最佳化。
+偵測會掃登錄檔卸載資訊，以及各固定磁碟的 `YostarGames`、`AzurPromilia`、`Nexon` 資料夾。特殊安裝位置請先手動啟動遊戲，再執行 `.\Start-Optimized-zh-TW.bat Optimize-Performance` 補做最佳化。
 
 **Q：快取又出現在 C 碟了？**
 
-多半是清理軟體刪掉了目錄聯結。再執行一次 `.\Start-Optimized.bat Move-Cache-to-Other-Drive`，或安裝 `Login-Healer -Install` 讓系統在登入時自動修復。
+多半是清理軟體刪掉了目錄聯結。再執行一次 `.\Start-Optimized-zh-TW.bat Move-Cache-to-Other-Drive`，或安裝 `Login-Healer -Install` 讓系統在登入時自動修復。
 
 **Q：如何全部還原？**
 
-若要移除系統設定新增的 Defender 排除項目，請以系統管理員身分執行 `.\Start-Optimized.bat System-Setup -Remove`。
+若要移除系統設定新增的 Defender 排除項目，請以系統管理員身分執行 `.\Start-Optimized-zh-TW.bat System-Setup -Remove`。
 
 **Q：如何驗證指令碼簽章？**
 
