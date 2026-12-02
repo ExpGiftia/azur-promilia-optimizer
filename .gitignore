@@ -3,3 +3,4 @@
 *.csv
 power-scheme-state.txt
 *.tmp
+/Optimizer.exe

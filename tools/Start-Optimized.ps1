@@ -310,6 +310,7 @@ if ($Mode -ne -1) {
         Invoke-SelectedMode -Mode $Mode
         return
     } catch {
+        if ($global:AzurGuiWorker) { throw }
         Write-Warning $_.Exception.Message
         if ($ElevatedWorker) {
             $prompt = Message 'Enter キーを押すと元の画面に戻ります。' '按 Enter 返回原視窗。' 'Press Enter to return to the previous window.'
@@ -343,8 +344,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCLKJYcot1SIlV5
-# Ux9t8LQA3TB5JzsAHulJfjet2Onc96CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAOUMa2d+ULuqaX
+# JyxIJxJIr7A9ZPcYHqnozSCc/D22X6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -371,14 +372,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDcBvFawoK2H0Ooq0RNAcyn
-# 5huNLyd0Dcdm+AuvL3wGUTANBgkqhkiG9w0BAQEFAASCAYDpjWwVVt0UMisIPvGi
-# I/niS3QrR/b9jGeKVprTueNA+F0HKXnpZht8qCMcuVpBokCeRVcjm2GoXsCavmTL
-# 9WvvcASoZ+ccdYujIRlqAPJkcs7jWk6jFc+z6luKAbtXdPcm/v+iQrpYnqszRpCr
-# 81lTOIvPEaY4PXOzG6urGwNsk3yg8yygRsC89Yt5juKuv7FzgN19R3iC9vuYBxSq
-# bAIibUhR/dwvoAMhgCYbQQTWIHPyX1MwDWXhrTy/76oZFZ9RBn5mwhNtY3HI8rTQ
-# QHebxoD5tTMsBHWUevKB6zydKTAXNt02qS0lhow80vjhEwi70JXr/CHkt3wKss3N
-# thWht98E2TA7vfOA9+hmuIB4NyNgec+hoMc/GpEe+SXvy1qELhKWcBYqtNzhQF/O
-# VgKf5fRHTQqpffISYnyQuC1c3ZzXwi+Kw7daMDfwkfO7j5Icl1vKGhHIknZzN9Y8
-# RGa0IXUsLGGnqNy2egXGBOJ6k3G8vuiPpgnYAX8EcKGxZIc=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCD2/qxQzjf/I2J30Rr2nvds
+# wXYpIVN66Zxlvnpdnqs4EzANBgkqhkiG9w0BAQEFAASCAYClvsSaazOIyTjczP9U
+# zNUBJR+UFJmAKzpRD2PsEGMjK5+DqS+ct2QrOB7+WPZ8nJOkBEcKTtIVo+PWdNru
+# 1ICDlrnYQFmFlKQSEJwgjyO0IlQfu6Y9mibYWANoQH6P7V9JDS8TalKrLE0hnJtG
+# lKMz48I9kuawPKQqftb7taKZqQWl2s2SRB07BbdMzXX94ArN6GVkLcXGCMgFr74P
+# CFXNLQo9+fjuRr0Mw91Q4U5xv9KyLSE0pcYuroT6lHOuSYVVamotkmsIZK9HAACR
+# YndIEjtClHvJShVJRJxICe1ILWu7yXmNzybrrMpcMBxGGvLS2eySfxQ3dUBsUeXy
+# WPYyRx57Hp0Bms0Kyc1QqRqYSpBPgjkf0OiwunxVmpYOZ4HuxIQ1+HfDuog6B5pU
+# adbvtoXHzKmgFI5m/HPoTqeBBfaU4+txX8Q6GpzS/jm3vQZR0zQzpJMhz0B8CfB1
+# eobWG6yBWm/Js+uxgft0kRosws0dQRnVJTKT8dPtBUM5Jig=
 # SIG # End signature block

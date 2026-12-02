@@ -4,6 +4,11 @@
 
 ## What's new
 
-- Verify the current user's Game DVR setting after writing it and report failures.
-- Check the client and executable before optimization, improve launch status messages, and return to the menu after recoverable errors.
-- The JP launcher remains open during game startup.
+- The desktop window brings launch, cache management, restore and monitoring together. Choose the Windows, light or dark theme. Click the status line to read or copy the script output.
+- The optimizer scans for clients on startup. If it finds multiple installations, select the one to launch. You can also choose the folder containing the game executable and its matching `_Data` folder.
+- The JP launcher stays open while the game runs.
+- Updates are checked against the latest stable release. Some diagnostic messages use the underlying script’s language.
+
+## Quick start
+
+Download the ZIP or 7z for your language, extract the whole archive to a writable folder and open `Optimizer.exe`. Windows 10 or 11 with Windows PowerShell 5.1 is required. The BAT launchers are also included.

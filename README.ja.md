@@ -9,6 +9,10 @@
 >
 > ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
 
+**[GUI ベータ版 · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+
+日本語版の ZIP または 7z を書き込み可能なフォルダーにすべて展開し、`Optimizer.exe` を開いてください。Windows 10 または 11 と Windows PowerShell 5.1 が必要です。従来の BAT ファイルも同梱しています。
+
 ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
 『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本 / 韓国 / 台湾の各サーバー向け）。

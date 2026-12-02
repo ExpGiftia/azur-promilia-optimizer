@@ -9,6 +9,10 @@
 >
 > 若要讓目前的 Windows 使用者信任此簽章，請先核對憑證的 SHA-256，再視需要手動匯入。 [驗證及信任自我簽署憑證](docs/SIGNING.tw.md)
 
+**[圖形介面測試版 · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+
+請下載繁體中文版的 ZIP 或 7z，完整解壓縮至可寫入的資料夾，再開啟 `Optimizer.exe`。需要 Windows 10 或 11 及 Windows PowerShell 5.1。壓縮檔內也保留了原有的 BAT 啟動檔。
+
 請先解壓縮整個資料夾，再按兩下 `Start-Optimized.bat`。在工具清單輸入 **1** 即可選擇模式。清理或最佳化完成後會回到模式選單，輸入 **0** 可返回工具清單。
 
 一鍵解決《藍色星原：旅謠》(Azur Promilia) PC 版在國際服（中國大陸以外伺服器）最常被反映的兩個問題：

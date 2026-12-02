@@ -9,6 +9,10 @@
 >
 > To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](docs/SIGNING.en.md)
 
+**[GUI beta · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+
+Download the ZIP or 7z for your language, extract the whole archive to a writable folder and open `Optimizer.exe`. Windows 10 or 11 with Windows PowerShell 5.1 is required. The BAT launchers are also included.
+
 Extract the whole folder, double-click `Start-Optimized.bat` and choose **[1]** to open the mode menu. After an operation finishes, you can choose another mode. Enter **[0]** to return to the tools list.
 
 One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** on the international servers (anything outside mainland China):

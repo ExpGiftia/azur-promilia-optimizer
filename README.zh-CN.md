@@ -9,6 +9,10 @@
 >
 > 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](docs/SIGNING.cn.md)
 
+**[图形界面测试版 · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+
+任选 ZIP 或 7z，完整解压到可写入的目录，再双击 `Optimizer.exe`。需要 Windows 10 或 11 和 Windows PowerShell 5.1。压缩包里也保留了原来的 BAT 入口。
+
 完整解压后，双击 `Start-Optimized.bat`，在工具列表中输入 **1** 进入模式菜单。清理或优化完成后会回到该菜单，输入 **0** 可返回工具列表。
 
 一键解决《蓝色星原：旅谣》(Azur Promilia) PC 版在国际服（中国大陆以外服务器）最常被反馈的两个问题：
