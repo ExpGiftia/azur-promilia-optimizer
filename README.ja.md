@@ -1,5 +1,7 @@
 # Azur Promilia PC 最適化ツール（国際サーバー版：日本 / 韓国 / 台湾）
 
+> GUI の開発、配布、不具合報告は専用リポジトリに移行しました。このリポジトリでは引き続き BAT 版を配布します。 [独立 GUI 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
+
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
 
@@ -19,7 +21,7 @@
 
 互換モードを無効にすると、TapTap や WeGame などの利用者向けに注意が表示されます。15 秒後に、直接起動に切り替えるか、キャンセルするかを選べます。
 
-**[GUI 正式版 · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [操作ガイド · v2.0.0](docs/GUI-v2.0.0.ja.md)
+**[国際版 GUI v2.0.0（旧版）](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [操作ガイド · v2.0.0](docs/GUI-v2.0.0.ja.md)
 
 [安定版スクリプト v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)
 
