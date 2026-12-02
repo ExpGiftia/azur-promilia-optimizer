@@ -9,9 +9,15 @@
 >
 > 若要讓目前的 Windows 使用者信任此簽章，請先核對憑證的 SHA-256，再視需要手動匯入。 [驗證及信任自我簽署憑證](docs/SIGNING.tw.md)
 
-**[圖形介面測試版 · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+此分支的圖形介面採用 C 語言開發，可在 Windows 上獨立執行。安裝 Visual Studio 2022 的「使用 C++ 的桌面開發」工作負載及 Windows SDK 後，可用下列指令建置，再開啟 `Optimizer.exe`。點選用戶端卡片可切換安裝位置，「設定」可調整語言和記錄時間。清理快取時只會刪除目前快取目錄下的 `.spcb` 檔案，並保留 RAM 快取備份。
 
-請下載繁體中文版的 ZIP 或 7z，完整解壓縮至可寫入的資料夾，再開啟 `Optimizer.exe`。需要 Windows 10 或 11 及 Windows PowerShell 5.1。壓縮檔內也保留了原有的 BAT 啟動檔。
+    .\gui\Build.ps1 -Language zh-TW
+
+按一下「執行記錄」右上角的小箭頭，再選「匯出記錄」，檔案總管就會開啟記錄所在的資料夾。操作失敗時也會自動儲存記錄。到 GitHub 回報問題時，請註明伺服器、重現步驟、預期與實際結果，並先檢查記錄中是否含有私人路徑，再附上檔案。
+
+**[圖形介面測試版 · v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1)** · [操作說明 · v1.2.0-beta.1](docs/GUI-v1.2.0-beta.1.zh-TW.md)
+
+下載繁體中文版 ZIP 或 7z，完整解壓縮到可寫入的資料夾，再開啟 `Optimizer.exe`。圖形介面適用於 64 位元 Windows。
 
 請先解壓縮整個資料夾，再按兩下 `Start-Optimized.bat`。在工具清單輸入 **1** 即可選擇模式。清理或最佳化完成後會回到模式選單，輸入 **0** 可返回工具清單。
 

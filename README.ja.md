@@ -9,9 +9,15 @@
 >
 > ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
 
-**[GUI ベータ版 · v1.1.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.1-beta.1)**
+このブランチの GUI は C 言語で実装した Windows アプリです。Visual Studio 2022 の「C++ によるデスクトップ開発」と Windows SDK を用意してビルドし、`Optimizer.exe` を起動してください。クライアントのカードから起動先を、「設定」から表示言語と記録時間を選べます。キャッシュの削除対象は使用中の保存先にある `.spcb` ファイルです。RAM キャッシュのバックアップは保持します。
 
-日本語版の ZIP または 7z を書き込み可能なフォルダーにすべて展開し、`Optimizer.exe` を開いてください。Windows 10 または 11 と Windows PowerShell 5.1 が必要です。従来の BAT ファイルも同梱しています。
+    .\gui\Build.ps1 -Language ja
+
+「実行ログ」右上の矢印をクリックし、「ログを書き出す」を選ぶと、保存先がエクスプローラーで開きます。処理に失敗した場合も、ログは自動で保存されます。GitHub でご報告の際は、ご利用のサーバー、再現手順、期待した結果と実際の結果をお知らせください。ログに含まれる個人用フォルダーのパスをご確認のうえ、ファイルを添付してください。
+
+**[GUI ベータ版 · v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1)** · [操作ガイド · v1.2.0-beta.1](docs/GUI-v1.2.0-beta.1.ja.md)
+
+日本語版の ZIP または 7z を書き込み可能なフォルダーにすべて展開し、`Optimizer.exe` を起動してください。GUI は 64 ビット版 Windows に対応しています。
 
 ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
