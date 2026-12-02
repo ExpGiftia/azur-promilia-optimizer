@@ -423,21 +423,11 @@ BOOL execute_job(const Job *j) {
     case STATUS:
         return schedule_action(j) && cache_action(j);
     case INSTALL:
-    case CLEAN_PLAY:
     case RESTORE_ALL: {
         CacheChange *changes = NULL;
-        Job cache = *j;
-        if (j->action == CLEAN_PLAY && j->previewLaunch)
-            cache.action = PREVIEW;
-        BOOL ok = cache_apply(&cache, &changes);
-        if (ok) {
-            if (j->action == INSTALL)
-                ok = schedule_action(j);
-            else if (j->action == RESTORE_ALL)
-                ok = remove_tasks_then(j);
-            else
-                ok = system_action(j);
-        }
+        BOOL ok = cache_apply(j, &changes);
+        if (ok)
+            ok = j->action == INSTALL ? schedule_action(j) : remove_tasks_then(j);
         return cache_finish(changes, ok);
     }
     case UNINSTALL:

@@ -4,17 +4,15 @@
 
 ## What changed
 
-This build carries forward the previous GUI beta’s features. The executable, diagnostic logs, and download packages now identify the build as `v1.2.1-beta.1`.
-
-### Features in this build
-
-- Confirmation, update, busy, and error dialogs follow the dashboard theme. Short messages use smaller windows. A log path stays selectable, with a button to open its folder.
-- Both the BAT tools and the GUI clean only `.spcb` files in the active shader cache. Migration works on individual game folders and attempts to roll back on failure. Restore stops if another game shares a legacy publisher junction.
-- Repair now recreates missing junction targets. The elevation helper can validate a manually selected client, and the restore preview checks all three possible logon repair tasks.
-- Defender exclusions are tracked by edition. Existing and untracked entries are preserved. An exclusion shared by both editions is removed when the last edition releases it.
+- The launch button now stands on its own, with quick actions aligned in four columns. Selecting JP locks Keep launcher open so closing the launcher cannot interrupt the game.
+- Detection now includes the JIMI installation folder and distinguishes adjacent regional installations. The standalone performance monitor in the Traditional Chinese package now uses Traditional Chinese.
+- The dashboard uses GPU rendering when available. If the graphics device is unavailable or lost, it switches to software rendering. The activity log records the adapter name or the fallback error code.
+- The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](LICENSE-Source-Han-Sans.txt)
+- Rescanning keeps a valid custom installation selected. If the selected client has disappeared, the dashboard asks you to choose again.
+- The former Clean & launch button is now a disabled placeholder labeled Reserved. Cache cleanup remains available as a separate action.
 
 ## Quick start
 
-Download the ZIP or 7z for your language, extract the whole archive to a writable folder, and open `Optimizer.exe`. The GUI requires 64-bit Windows.
+Extract the ZIP or 7z for your language to a writable folder and open `Optimizer.exe`. To report a problem, expand the menu beside the activity log and export it. Include the server, steps and any error code. Review personal paths before sharing the log.
 
-[User guide · v1.2.1-beta.1](docs/GUI-v1.2.1-beta.1.md)
+[User guide · v1.3.0-beta.1](docs/GUI-v1.3.0-beta.1.md)

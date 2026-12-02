@@ -428,7 +428,7 @@ static BOOL operate(const wchar_t *root, const wchar_t *name, void *data) {
     }
     if (!exists)
         return TRUE;
-    return walk(root, NULL, j->action == CLEAN || j->action == CLEAN_PLAY, FALSE, &ctx->s, 0, NULL, NULL,
+    return walk(root, NULL, j->action == CLEAN, FALSE, &ctx->s, 0, NULL, NULL,
                 ctx->log);
 }
 BOOL snapshot_cache(BOOL all, Stats *s) {
@@ -462,7 +462,7 @@ BOOL cache_apply(const Job *j, CacheChange **changes) {
     }
     Context c = {j, {0}, changes};
     BOOL ok = each_root(all, operate, &c);
-    if (ok && (j->action == PREVIEW || j->action == CLEAN || j->action == CLEAN_PLAY))
+    if (ok && (j->action == PREVIEW || j->action == CLEAN))
         say(L"%llu %s   ·   %.1f MiB", c.s.files, tr(L"files"), c.s.bytes / 1048576.0);
     return ok;
 }

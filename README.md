@@ -13,9 +13,13 @@ The GUI on this branch is written in C and runs as a standalone Windows applicat
 
     .\gui\Build.ps1 -Language en
 
+The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](LICENSE-Source-Han-Sans.txt)
+
+In this branch, select your game client and use the large **Optimize & launch game** button on the left. Quick actions sit to its right. Selecting JP locks **Keep launcher open** on. The dashboard uses the GPU when available and switches to software rendering if the graphics device fails. The activity log shows the graphics adapter or the fallback error code.
+
 Click the arrow in the upper-right corner of **Activity log** and choose **Export log**. File Explorer opens the folder containing the file. A failed operation also saves a log. When reporting it on GitHub, include your server, the steps you took, and the expected and actual results. Check the log for personal paths before attaching it.
 
-**[GUI beta · v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)** · [User guide · v1.2.1-beta.1](docs/GUI-v1.2.1-beta.1.md)
+**[GUI beta · v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1)** · [User guide · v1.3.0-beta.1](docs/GUI-v1.3.0-beta.1.md)
 
 Download the ZIP or 7z for your language, extract the whole archive to a writable folder, and open `Optimizer.exe`. The GUI requires 64-bit Windows.
 
@@ -83,20 +87,18 @@ docs/
 
 ```
 [1] Clean cache only (no optimize, no launch)
-[2] Clean + optimize + launch game (all-in-one, recommended)
 [3] Optimize + launch game (no clean)
 [4] Optimize only (power plan, no launch)
 [0] Exit
 ```
 
-Mode 2 cleans the cache, applies performance settings, and starts the game. Once the game window is ready, the optimizer attempts to close the verified launcher on supported clients and set the game priority to High.
+Mode 3 applies performance settings and starts the game. Once the game window is ready, the optimizer attempts to close the verified launcher on supported clients and set the game priority to High.
 
 If several clients are detected, the menu asks which one to launch.
 
 Non-interactive usage:
 
 ```powershell
-.\Start-Optimized.bat -Mode 2          # all-in-one
 .\Start-Optimized.bat -Mode 1 -DryRun  # preview the cleanup
 .\Start-Optimized.bat -DetectOnly      # print detection results only
 ```
@@ -131,7 +133,7 @@ Double-click `Performance-Monitor.bat` while playing to capture CPU, memory, and
 
 | Script | Purpose | When |
 |---|---|---|
-| Start-Optimized | Clean + optimize + launch in one go | Every session |
+| Start-Optimized | Optimize and launch the game | Every session |
 | Clean-Cache | Cache cleanup only | When you need the space |
 | Optimize-Performance | Tweaks only (no launch) | Game already running / manually started |
 | Restore-Performance | Restore power plan & priority | After gaming |
@@ -154,7 +156,7 @@ Double-click `Performance-Monitor.bat` while playing to capture CPU, memory, and
 - Windows PowerShell 5.1 (built into Windows)
 - Scripts are saved as **UTF-8 with BOM**, so PowerShell 5.1 renders all text correctly out of the box.
 - **Windows 11 note**: fully supported. On Modern Standby (S0) laptops the High performance power plan may be hidden - the scripts fall back to Ultimate performance or create the plan (admin required); if it still fails, set **Settings > System > Power > Power mode** to "Best performance".
-- Modes 2 and 3 and standalone optimization that waits for the game request administrator privileges when needed. Cache cleanup, detection, and power-plan-only mode do not request elevation.
+- Mode 3 and standalone optimization that waits for the game request administrator privileges when needed. Cache cleanup, detection, and power-plan-only mode do not request elevation.
 
 ## Restore settings and cache location
 

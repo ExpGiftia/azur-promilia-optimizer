@@ -4,6 +4,14 @@
 
 101 RCDATA "../Strings.tsv"
 102 RCDATA "dashboard.tsv"
+103 RCDATA "canvas.hlsl"
+203 RCDATA "../fonts/AzurUIJP-Regular.otf"
+204 RCDATA "../fonts/AzurUIJP-Semibold.ttf"
+205 RCDATA "../fonts/AzurUIJP-Bold.otf"
+206 RCDATA "../fonts/AzurUITW-Regular.otf"
+207 RCDATA "../fonts/AzurUITW-Semibold.ttf"
+208 RCDATA "../fonts/AzurUITW-Bold.otf"
+209 RCDATA "../../LICENSE-Source-Han-Sans.txt"
 1 24 "../app.manifest"
 1 VERSIONINFO
 FILEVERSION OPT_MAJOR,OPT_MINOR,OPT_PATCH,OPT_BETA
@@ -28,7 +36,7 @@ END
 IDD_ERROR DIALOGEX 0, 0, 312, 170
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION ""
-FONT 9, "Segoe UI"
+FONT 9, "Azur UI JP"
 BEGIN
     CONTROL "", IDC_ERROR_MARK, "STATIC", SS_OWNERDRAW, 14, 12, 18, 18
     LTEXT "", IDC_ERROR_TITLE, 38, 11, 260, 22, SS_CENTERIMAGE | SS_NOPREFIX
