@@ -20,6 +20,22 @@ ZIP ファイルを展開し、`Start-Optimized.bat` をダブルクリックし
 
 日本語で操作する場合は、起動時に `Start-Optimized-ja.bat`、復元時に `Restore-Performance-ja.bat` を実行してください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
 
+[スクリプト版（正式版） v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI 版（プレリリース） v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+
+<details>
+<summary>すべてのバージョン（バージョン番号の降順）</summary>
+
+| バージョン | 公開形式 |
+| --- | --- |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 版（プレリリース） |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 版（プレリリース） |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 版（プレリリース） |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | スクリプト版（正式版） |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | スクリプト版（正式版） |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | スクリプト版（正式版） |
+
+</details>
+
 ## 対応サーバーと検証状況（2026-11-30 時点）
 
 | サーバー | パブリッシャー | クライアント | キャッシュフォルダ（自動検出） | 検証状況 |

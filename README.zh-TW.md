@@ -20,6 +20,22 @@
 
 使用繁體中文介面時，請按兩下 `Start-Optimized-zh-TW.bat` 啟動，或開啟 `Restore-Performance-zh-TW.bat` 還原設定。選單接受半形和全形數字。部分詳細工具輸出與 Windows 系統訊息會以英文或系統顯示語言呈現。
 
+[指令碼正式版 v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI 預覽版 v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+
+<details>
+<summary>查看所有版本（依版本號由新到舊）</summary>
+
+| 版本 | 發布方式 |
+| --- | --- |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 預覽版 |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 預覽版 |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 預覽版 |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | 指令碼正式版 |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | 指令碼正式版 |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | 指令碼正式版 |
+
+</details>
+
 ## 伺服器覆蓋範圍（2026-11-30 查證）
 
 | 伺服器 | 代理商 | 用戶端檔案 | 快取目錄（自動偵測） | 覆蓋狀態 |

@@ -18,6 +18,22 @@ One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** o
 2. **Stutter** - the bottleneck is **not the GPU**: it's CPU single-thread + RAM + the engine itself. The launcher steals CPU/RAM in the background, DLSS is buggy, and the game leaks memory over time.
    - References: [technical analysis](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [why closing the launcher makes the game smoother](https://www.bilibili.com/video/BV1js11zXEBd)
 
+[Stable scripts v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) · [GUI prerelease v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+
+<details>
+<summary>All versions, newest version number first</summary>
+
+| Version | Distribution |
+| --- | --- |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI prerelease |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI prerelease |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI prerelease |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | Stable scripts |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | Stable scripts |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | Stable scripts |
+
+</details>
+
 ## Server coverage (checked 2026-11-30)
 
 | Server | Publisher | Client files | Cache directory (auto-detected) | Coverage |
