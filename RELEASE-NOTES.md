@@ -4,10 +4,14 @@
 
 ## What changed
 
-- Mode **5** in the launch menu starts the JP client with Foxo. The game launcher stays open. Foxo checks and starts under your standard user account. Before starting it again, the script checks the selected Python environment in the current session.
-- With duplicate JP installation records, the optimizer prefers one that includes both executables. With only the launcher available, it waits for `AzurPromiliaJP`. The elevated worker keeps the selected installation and interface language. The TW drive scan also handles known mainland installations correctly.
-- Cleanup removes only active `.spcb` shader files and preserves RAM-cache backups, crash logs and junctions. Migration checks for name collisions and attempts to restore moved files if a step fails.
+- Starts the selected game directly using `-start=azurpromilia_launcher`. Clicking again reuses the running game process.
+- For updates or sign-in, turn on **Settings → Compatibility mode (official launcher)**. Option **6** in the BAT mode menu changes the same setting. The JP launcher stays open in compatibility mode.
+- **Translate screen** opens Foxo v0.2.0 and guides you through installation. The optimizer remembers the folder containing `Foxo.exe`.
+- Optimization and restore identify each game by its executable path. The all-server tools recognize `AzurPromiliaTW.exe`.
+- The Traditional Chinese scripts now display the cache monitoring instructions and sampling summaries in Traditional Chinese.
 
-Extract one complete archive for your language. For screen translation, install Foxo separately and bind the JP game window in Foxo. [Setup and usage](README.md)
+## Quick start
 
-The JP launch flow was tested with isolated processes. In-game OCR accuracy, click-through and latency still need live testing.
+Extract the ZIP or 7z for your language to a writable folder and open `Optimizer.exe`. To report a problem, expand the menu beside the activity log and export it. Include the server, steps and any error code. Review personal paths before sharing the log.
+
+[User guide · v2.0.0-beta.1](docs/GUI-v2.0.0-beta.1.md)

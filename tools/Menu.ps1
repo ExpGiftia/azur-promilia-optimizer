@@ -1,4 +1,6 @@
-﻿$traditionalChinese = $env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW'
+﻿. (Join-Path $PSScriptRoot 'lib\Azur-Language.ps1')
+
+$traditionalChinese = $env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW'
 $japanese = $env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP'
 $labels = @('ゲームの起動・最適化','キャッシュ書き込みの監視','キャッシュの削除','ログオン時の自動修復','キャッシュの移行','パフォーマンスの最適化','パフォーマンス診断','設定の復元','Windows の設定')
 $traditionalLabels = @('啟動遊戲與效能最佳化','監控快取寫入量','清理快取','登入時自動修復','移轉快取','效能最佳化','效能診斷','還原設定','Windows 系統設定')
@@ -16,7 +18,7 @@ if ($args.Count) {
         $name = $args[0]
         $options = @($args | Select-Object -Skip 1)
     } elseif ($args[0] -notlike '-*') {
-        Write-Error "Unknown tool: $($args[0])"
+        Write-Error (Get-AzurText "Unknown tool: $($args[0])" "指定したツールが見つかりません：$($args[0])" "找不到這項工具：$($args[0])")
         exit 2
     }
     Start-Tool $name $options
@@ -29,12 +31,11 @@ while ($true) {
         Write-Host ("[{0}] {1}" -f ($i + 1), $label)
     }
     Write-Host $(if ($traditionalChinese) { '[0] 離開' } elseif ($japanese) { '[0] 終了' } else { '[0] Exit' })
-    $pick = Read-Host $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
-    if ($null -ne $pick -and ($traditionalChinese -or $japanese)) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
+    $pick = Read-AzurMenuNumber $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
     if ($null -eq $pick -or $pick -eq '0') { return }
     $index = 0
     if (![int]::TryParse($pick,[ref]$index) -or $index -lt 1 -or $index -gt $tools.Count) {
-        if ($traditionalChinese) { Write-Warning '選項無效，請重新輸入。' }
+        Write-Warning (Get-AzurText 'Invalid selection. Please try again.' '一覧にある番号を入力してください。' '選項無效，請重新輸入。')
         continue
     }
     $name = $tools[$index - 1]
@@ -45,9 +46,12 @@ while ($true) {
     }
     if ($name -eq 'Login-Healer') {
         Write-Host $(if ($traditionalChinese) { '[1] 查看狀態  [2] 安裝  [3] 立即修復  [4] 解除安裝  [0] 返回' } elseif ($japanese) { '[1] 状態の確認  [2] 登録  [3] 今すぐ修復  [4] 登録の解除  [0] 戻る' } else { '[1] Status  [2] Install  [3] Repair now  [4] Uninstall  [0] Back' })
-        $pick = Read-Host $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
-        if ($null -ne $pick -and ($traditionalChinese -or $japanese)) { $pick = $pick.Trim().Normalize([Text.NormalizationForm]::FormKC) }
-        if ($pick -notmatch '^[1-4]$') { continue }
+        $pick = Read-AzurMenuNumber $(if ($traditionalChinese) { '請輸入選項編號' } elseif ($japanese) { '番号を入力してください' } else { 'Select a number' })
+        if ($null -eq $pick -or $pick -eq '0') { continue }
+        if ($pick -notmatch '^[1-4]$') {
+            Write-Warning (Get-AzurText 'Invalid selection. Please try again.' '一覧にある番号を入力してください。' '選項無效，請重新輸入。')
+            continue
+        }
         $options = @(@('-Status','-Install','-Heal','-Uninstall')[[int]$pick - 1])
     }
     Start-Tool $name $options
@@ -56,8 +60,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAIiF9YTHYDYPH6
-# V7jKXW9ZtxtlQRMyVqgjQ/NMTmKjUaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCC4iWXM4bJ37oK+
+# 2U/M791Sj0beqIEdgi+XUbFE951cpqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -84,14 +88,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBqf9SENLlp0IJcPc9Z4JTs
-# EA1cdFka69XfAY4q1MZq/jANBgkqhkiG9w0BAQEFAASCAYDtJPpVDG1xVjdz7Ypc
-# WvK5mwHNwaXQUKwcCP1SBpAMNvhe1tbGRfkMYg9S3prC9ctKV6kor2omfiNTNAi0
-# 8Tlv31IYhec/N3J0mn5hNGQhYaATLy1jWGH8gPDNOvGV7rJQBZaHO7f37YbKFP8i
-# oHC3sEtzB5jebTMhTVA58lbXQBoXjId1qYvfT79c31Ed+05Ln57Vm0yxTt2YQI0r
-# uJBGcd6UCpdF4okWXcAkqSkO6ez8Unkfp507OxdlQ3HH3QQGORDNf6BzvW3KGquW
-# AWGOjn0P04ELQB6L8V2vlJL/Wm3YucJvZmy+AoDmTKB9w7S1+82wlqATmCqyn1r6
-# ICOnj8bI8IBIKp5WiCP4gkeTusKIos0b5hob+GDAeJvoffdApK5b9BZW7Bes+X0z
-# udvlY6v1GnC99uBWFemQU0jLQtakYEzaN7iZWWWg0WtjmDqxsl1i3whwukcRE78y
-# Hnf/ORSfnhhZzBw38Bd/QIVKD5U5xRX0ZbnzvjSDV10VUi0=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDvCf+EHZplLKRabHoMZ769
+# pgznq6COpd0g91E0nr/rNjANBgkqhkiG9w0BAQEFAASCAYAOTIdPE2/BJ+Q4bTZc
+# f5nqAwb0GBpJTmiowzP7dbnn1oTgTpTIhGMruIvlZzO7iDVi3rgSYK0Y0XEpXBmV
+# DyXZbiq1qKla1TF8KthagB+OjBiVfPg5DicdOErVTlJlbTAvydfrYTcmhoQeDNbn
+# HMwYv3REtZiSFworrjrQHe2FYqkbw49R3dIp1YCfUfsCyxM8tQZh92hq+QUJ2Mtk
+# fi1z42NNISwaWW2jPtH7PRe8v7fYUW2A4smUSFln01u7y6+Y7RbaRnkgiDSlY8ql
+# Iwz3hNzPZ7rniEKQyWjr/yf0aPBmbMvi4c9Xb8X4Fld/n+u2xRVCZ910aZq+noMc
+# 5lhNdWQTY6SGX1xvy9B47j8viHbok/L5VXuXlml1cRhHNVI5Vo2SM5X2IY3ndUlZ
+# eiHDCElu1rJaHn7gszN0eitcigxRBZj2xslk5a0E2p3WM+Ndl+uhz3UYaRp74urI
+# o8I3rUFfKQ+D9g46Xd+JMPJREx5SN7uPdNP5cL2V03omVYI=
 # SIG # End signature block

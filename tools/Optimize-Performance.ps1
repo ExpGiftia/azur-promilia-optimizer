@@ -17,6 +17,7 @@
 
   -WaitSeconds   how long to wait for the game process (default 180)
   -NoWait        only switch the power plan
+  -CompatibilityMode  use the official launcher for this run
   -KeepLauncher  do not close the launcher
   -Priority      game priority Normal/AboveNormal/High (default High)
   -ShutdownWsl   also shut down WSL2 (default off)
@@ -25,20 +26,34 @@
 param(
     [int]$WaitSeconds = 180,
     [switch]$NoWait,
+    [switch]$ElevatedWorker,
+    [switch]$CompatibilityMode,
     [switch]$KeepLauncher,
     [ValidateSet('Normal', 'AboveNormal', 'High')]
     [string]$Priority = 'High',
-    [switch]$ShutdownWsl
+    [switch]$ShutdownWsl,
+    [ValidateSet('en','ja-JP','zh-TW')][string]$UiLanguage
 )
 
+. (Join-Path $PSScriptRoot 'lib\Azur-Language.ps1')
+
+if ($UiLanguage) { $env:AZUR_OPTIMIZER_LANGUAGE = $UiLanguage }
+. (Join-Path $PSScriptRoot 'lib\Azur-Launch.ps1')
+if (!$ElevatedWorker -and !$PSBoundParameters.ContainsKey('CompatibilityMode')) {
+    $CompatibilityMode = Get-AzurLauncherCompatibility
+}
 $script:OptimizerEntryPath = $PSCommandPath
 if (!$NoWait) {
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     $principal = [Security.Principal.WindowsPrincipal]::new($identity)
     if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        if ($ElevatedWorker) { throw (Get-AzurText 'Administrator privileges were not granted.' '管理者権限を取得できませんでした。' '未取得系統管理員權限。') }
         Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'パフォーマンスを最適化するには、ユーザー アカウント制御（UAC）の画面で「はい」を選択してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請在 Windows 使用者帳戶控制（UAC）視窗選擇「是」，以系統管理員身分執行。' } else { 'Confirm the Windows UAC prompt to run optimization as administrator.' }) }) -ForegroundColor Yellow
         $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $script:OptimizerEntryPath),
             '-WaitSeconds', $WaitSeconds, '-Priority', $Priority)
+        if ($env:AZUR_OPTIMIZER_LANGUAGE -in 'ja-JP','zh-TW') { $arguments += @('-UiLanguage', $env:AZUR_OPTIMIZER_LANGUAGE) }
+        $arguments += '-ElevatedWorker'
+        if ($CompatibilityMode) { $arguments += '-CompatibilityMode' }
         if ($KeepLauncher) { $arguments += '-KeepLauncher' }
         if ($ShutdownWsl) { $arguments += '-ShutdownWsl' }
         $processOptions = @{
@@ -51,7 +66,7 @@ if (!$NoWait) {
         try {
             $child = Start-Process @processOptions
             $child.WaitForExit()
-            if ($child.ExitCode -ne 0) { throw "PowerShell exit code: $($child.ExitCode)" }
+            if ($child.ExitCode -ne 0) { throw (Get-AzurText "PowerShell exit code: $($child.ExitCode)" "PowerShell の終了コード：$($child.ExitCode)" "PowerShell 結束代碼：$($child.ExitCode)") }
         } catch {
             $message = if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '管理者権限での実行に失敗したか、操作が取り消されました。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '提升權限失敗或操作已取消。' } else { 'Elevated optimization failed or was cancelled.' }) }
             throw ('{0} {1}' -f $message, $_.Exception.Message)
@@ -66,106 +81,82 @@ $StateFile = Join-Path (Split-Path -Parent $PSScriptRoot) 'power-scheme-state.tx
 
 # 1) Power plan
 if (Set-AzurHighPerformancePowerPlan -StateFile $StateFile) {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "電源計畫已切換為「高效能」。" } else { "Power plan switched to High performance." }) -ForegroundColor Green
+    Write-Host (Get-AzurText 'Power plan switched to High performance.' '高パフォーマンスの電源プランに切り替えました。' '電源計畫已切換為「高效能」。') -ForegroundColor Green
 } else {
-    Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "無法切換電源計畫。" } else { "Power plan switch failed." }) -ForegroundColor DarkYellow
-    Write-Host "Windows 11 hint: on Modern Standby (S0) laptops the plan may be missing - set Settings > System > Power mode to 'Best performance', or run this script once as admin (it will create the plan)." -ForegroundColor DarkYellow
+    Write-Host (Get-AzurText 'Power plan switch failed.' '電源プランを切り替えられませんでした。' '無法切換電源計畫。') -ForegroundColor DarkYellow
+    Write-Host (Get-AzurText 'Windows 11 hint: on Modern Standby (S0) laptops the plan may be missing - set Settings > System > Power mode to ''Best performance'', or run this script once as admin (it will create the plan).' 'Windows 11 のモダン スタンバイ対応 PC では、電源プランが表示されない場合があります。「設定」で電源モードをご確認ください。' '支援新式待命（S0）的 Windows 11 筆電可能沒有此電源計畫。可在「設定」的「系統」中將電源模式設為「最佳效能」，或以系統管理員身分執行一次此指令碼來建立計畫。') -ForegroundColor DarkYellow
 }
 
 # 2) Optional: shut down WSL2
 if ($ShutdownWsl) {
-    if (Get-Command wsl.exe -ErrorAction SilentlyContinue) { wsl --shutdown; Write-Host "WSL2 shut down (vmmem memory freed)." -ForegroundColor Green }
-    else { Write-Host "WSL not found, skipped." -ForegroundColor DarkGray }
+    if (Get-Command wsl.exe -ErrorAction SilentlyContinue) { wsl --shutdown; Write-Host (Get-AzurText 'WSL2 shut down (vmmem memory freed).' 'WSL2 を終了しました。' '已關閉 WSL2，並釋放 vmmem 使用的記憶體。') -ForegroundColor Green }
+    else { Write-Host (Get-AzurText 'WSL not found, skipped.' 'WSL が見つからないため、この手順をスキップしました。' '找不到 WSL，已略過。') -ForegroundColor DarkGray }
 }
 
 if ($NoWait) {
-    Write-Host "Power plan only - done. Run .\Restore-Performance.ps1 after gaming." -ForegroundColor Yellow
+    Write-Host (Get-AzurText 'Power plan only - done. Run .\Restore-Performance.ps1 after gaming.' '電源プランを変更しました。元に戻すには「設定の復元」を選んでください。' '已套用電源計畫。遊戲結束後可執行 .\Restore-Performance.ps1 還原。') -ForegroundColor Yellow
     return
 }
 
 # 3) Wait for the game process
-Write-Host ("Waiting for the game process (up to {0} s)..." -f $WaitSeconds) -ForegroundColor Yellow
+Write-Host ((Get-AzurText 'Waiting for the game process (up to {0} s)...' 'ゲームプロセスの起動を待っています（最大 {0} 秒）。' '正在等待遊戲處理程序啟動（最多 {0} 秒）……') -f $WaitSeconds) -ForegroundColor Yellow
+$clients = @(Get-AzurClients)
 $deadline = (Get-Date).AddSeconds($WaitSeconds)
 $game = @()
 while ((Get-Date) -lt $deadline) {
-    $game = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^AzurPromilia(JP)?$' })
+    $game = @(Get-AzurProcessAtPath -Path $clients.ExePath)
     if ($game.Count -gt 0) { break }
     Start-Sleep -Seconds 2
 }
 
 if ($game.Count -eq 0) {
-    Write-Host "Timed out - game process not found. Start the game first (or use -NoWait for power plan only)." -ForegroundColor Red
+    Write-Host (Get-AzurText 'Timed out - game process not found. Start the game first (or use -NoWait for power plan only).' '待機時間内にゲームを検出できませんでした。先にゲームを起動してください。電源プランだけを変更する場合は -NoWait を指定します。' '等候逾時，找不到遊戲處理程序。請先啟動遊戲；若只要變更電源計畫，可使用 -NoWait。') -ForegroundColor Red
     return
 }
-Write-Host ("Game process found: {0} (PID {1})" -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
+Write-Host ((Get-AzurText 'Game process found: {0} (PID {1})' 'ゲームプロセス {0}（PID {1}）を検出しました。' '已偵測到遊戲處理程序 {0}（PID {1}）。') -f $game[0].ProcessName, $game[0].Id) -ForegroundColor Green
 
 # 4) Close the launcher (auto-detected paths, nothing hardcoded)
-if (-not $KeepLauncher) {
-    $readyGame = $null
-    do {
-        foreach ($process in $game) {
-            $process.Refresh()
-            if (!$process.HasExited -and $process.MainWindowHandle -ne [IntPtr]::Zero) {
-                $readyGame = $process
-                break
-            }
-        }
-        if ($readyGame -or (Get-Date) -ge $deadline) { break }
-        Start-Sleep -Milliseconds 500
-    } while ($true)
-
-    if ($readyGame) {
-        Start-Sleep -Seconds 5
-        $readyGame.Refresh()
-    }
-    if (!$readyGame -or $readyGame.HasExited -or $readyGame.MainWindowHandle -eq [IntPtr]::Zero) {
-        Write-Warning $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '遊戲主視窗尚未就緒，會保留啟動器。' } else { 'The game window is not ready. The launcher will stay open.' })
+if ($CompatibilityMode -and -not $KeepLauncher) {
+    $ready = @(Wait-AzurGameWindow -Processes $game -Deadline $deadline)
+    if (!$ready.Count) {
+        Write-Warning (Get-AzurText 'The game window is not ready. The launcher will stay open.' 'ゲーム画面の準備ができていないため、ランチャーは起動したままにします。' '遊戲主視窗尚未就緒，會保留啟動器。')
         return
     }
 
-    $clients = @(Get-AzurClients | Where-Object {
-        $client = $_
-        if (!$client.ExePath -or !$client.LauncherPath) { return $false }
-        $name = [IO.Path]::GetFileNameWithoutExtension($client.ExePath)
-        @($game | Where-Object {
-            $_.ProcessName -ieq $name -and (!$_.Path -or $_.Path -ieq $client.ExePath)
-        }).Count -gt 0
-    })
+    $clients = @($clients | Where-Object { $_.LauncherPath -and $_.ExePath -in $ready.Path })
     if (@($clients | Where-Object Key -eq 'JP').Count) {
         Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームも終了する場合があるため、日本版のランチャーは起動したままにします。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '關閉日服啟動器可能連同遊戲一起結束，因此會保留日服啟動器。' } else { 'The JP launcher will stay open because closing it can also exit the game.' }) }) -ForegroundColor DarkYellow
     }
     $launcherPaths = @($clients | Where-Object Key -ne 'JP' | ForEach-Object LauncherPath)
-    $launchers = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
-        ($_.Path -and $_.Path -in $launcherPaths)
-    })
+    $launchers = @(Get-AzurProcessAtPath -Path $launcherPaths)
     foreach ($l in $launchers) {
         try {
             Stop-Process -InputObject $l -Force -ErrorAction Stop
             if ($l.WaitForExit(5000)) {
-                Write-Host ("Launcher closed: {0} (PID {1})" -f $l.ProcessName, $l.Id) -ForegroundColor Green
-            } else { Write-Warning ("PID {0}: timeout" -f $l.Id) }
+                Write-Host ((Get-AzurText 'Launcher closed: {0} (PID {1})' 'ランチャー {0}（PID {1}）を終了しました。' '已關閉啟動器 {0}（PID {1}）。') -f $l.ProcessName, $l.Id) -ForegroundColor Green
+            } else { Write-Warning ((Get-AzurText 'PID {0}: timeout' 'PID {0} の終了待ちがタイムアウトしました。' '等候 PID {0} 結束時逾時。') -f $l.Id) }
         } catch { Write-Warning $_.Exception.Message }
     }
-    if ($launcherPaths.Count -gt 0 -and $launchers.Count -eq 0) { Write-Host "No verified launcher process found. Check whether the launcher is still running." -ForegroundColor DarkGray }
+    if ($launcherPaths.Count -gt 0 -and $launchers.Count -eq 0) { Write-Host (Get-AzurText 'No verified launcher process found. Check whether the launcher is still running.' '対象のランチャーが見つかりません。起動状態をご確認ください。' '找不到可確認身分的啟動器處理程序，請查看啟動器是否仍在執行。') -ForegroundColor DarkGray }
 }
 
 # 5) Game priority
 $pc = [System.Diagnostics.ProcessPriorityClass]::High
 try { $pc = [System.Diagnostics.ProcessPriorityClass]$Priority } catch {}
 foreach ($p in $game) {
-    try { $p.PriorityClass = $pc; Write-Host ("{0} priority set to {1}" -f $p.ProcessName, $Priority) -ForegroundColor Green }
-    catch { Write-Host ("Failed to set priority ({0}): {1}" -f $p.ProcessName, $_.Exception.Message) -ForegroundColor DarkYellow }
+    try { $p.PriorityClass = $pc; Write-Host ((Get-AzurText '{0} priority set to {1}' '{0} の優先度を {1} に設定しました。' '已將 {0} 的優先順序設為 {1}。') -f $p.ProcessName, $Priority) -ForegroundColor Green }
+    catch { Write-Host ((Get-AzurText 'Failed to set priority ({0}): {1}' '{0} の優先度を設定できませんでした。{1}' '無法設定 {0} 的優先順序：{1}') -f $p.ProcessName, $_.Exception.Message) -ForegroundColor DarkYellow }
 }
 
 Write-Host ""
-Write-Host "Performance tweaks applied. Run .\Restore-Performance.ps1 after gaming." -ForegroundColor Cyan
-Write-Host "(Getting worse over time is usually the game's memory leak - fully restarting the game helps.)" -ForegroundColor DarkGray
+Write-Host (Get-AzurText 'Performance tweaks applied. Run .\Restore-Performance.ps1 after gaming.' 'パフォーマンス設定を適用しました。元に戻すには「設定の復元」を選んでください。' '已套用效能設定。遊戲結束後可執行 .\Restore-Performance.ps1 還原。') -ForegroundColor Cyan
+Write-Host (Get-AzurText '(Getting worse over time is usually the game''s memory leak - fully restarting the game helps.)' '長時間のプレイで動作が重くなった場合は、ゲームを再起動してみてください。' '若遊玩時間越長越卡頓，可能與遊戲的記憶體流失有關，可嘗試完全關閉遊戲後再啟動。') -ForegroundColor DarkGray
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDU9+yNsm8yti4S
-# Xjy5YNCs7GCp6J6jL5ylGg4QGZuYpqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDXYtALMvPG4Tfd
+# /rEfWTMfbbl6H12SiALmatyK2bXqnKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -192,14 +183,14 @@ Write-Host "(Getting worse over time is usually the game's memory leak - fully r
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCip1Jc1edyWCJXcdzZvAp6
-# F0QbkWt3bW4MZLdMjbeBhzANBgkqhkiG9w0BAQEFAASCAYAFB5YWPFlIL3quZ2cL
-# VdV7T4tRCixjjjDjBcIvsNg1C2JR/jkffB73e1CQkpjQtjigd0ILdPaMeIEFaR+l
-# l8W87WZeNlWVWjThhA8O0EDpYtRLedqpCVx/0oe0EL5fR+dowzHc8sHOicDfeWXJ
-# PK434zf+6tCuAhfqdo2LOqYnsnnOqwSQHogaJMocCqXf750icwf2BUlrO121BAKB
-# uhI6iL7TZYF1wJR8JgFxGBxy9MRO/MmDs5IAdcO+foRi00fTglaSXXyCImUHDxfH
-# cmdaEsrrRvmsu7Gc2y4AwikldmPPJmxI/9jYgcBjkpEIOmFJFH+s00Z8UoM8NkY/
-# x4rcQP7G1TfdUGfjuhiUZH2Zek3G97hq/NTG5meRMdpbNwtQq8QTGUpqJDp/u48O
-# dqSzO/FTlPZFPbxSAsbrRZP8cDywBsIB0uMTBMDuK3KCebc2bOiHT8VxuyJVQ1Ai
-# Dyck4tBdR9/2gsl+CxDC76LjzenfzTesSkr9U6t3tZM6N8U=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDRBMO3KNKrw2jUFcsnLXRk
+# C4nOJ12d5vJPhFsP3geoBDANBgkqhkiG9w0BAQEFAASCAYAIzzW2hn0tDrRFqhyu
+# JaeMdx/wZ9yz9JMbrfdFUaq2ttv2eedgnHUkkkBpEvZCfMFIHXDJAnxacb4Enitm
+# CUEnEH8Gc9wA0GMKFysvmkm7HBaUq925M+w3Eh1C6yzMnx9Sr3ikZTiGrSM6nGdu
+# KZGzcFZ1wO8zj3SpFBvFC+0d6+NvLDuLuZB6pSpCZIYK3HpMzES6syUqGIgPDpdp
+# HYBtvk+tWOu/sS7TGD+x5KUeuM1n87bcgg/h7+bW9MLraA/jKot2xdQ+TU57xWhL
+# xv2NExltavKuWX+G5UV1tKMiVnR4AdyCno20H3ydoWORz1q+H1Qx9t/XWiZ+JYVk
+# tJdEaRh2D7bMQDP3A3uaiVYmO4ybXQdFtgTzzwAg6uTDCHeVvKD6bVpU+nYvi7Um
+# jiKq1uIJuUJMzU27wmj8y/3uxfhtldwsIW3X9QZcrmw/eSzlt0I7OuE5RIi2/msF
+# 4rFuUVGWaMHHuJ+NEaKzAAMbQ46fxkU5E/UQkfIDEsxtZDY=
 # SIG # End signature block

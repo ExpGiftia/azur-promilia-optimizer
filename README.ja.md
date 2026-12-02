@@ -5,28 +5,29 @@
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
-> **Windows の既定の設定では、発行元が信頼されていないと表示される場合があります。** 自己署名証明書は既定では信頼されません。本ツールは Windows の証明書の信頼設定を変更しません。
+> **Windows の初期設定では、発行元が信頼されていないと表示される場合があります。** 配布ファイルには自己署名証明書を使用しています。本ツールは Windows の証明書の信頼設定を変更しません。
 >
 > ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
 
-ZIP ファイルを展開し、`Start-Optimized-ja.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
+日本語版の ZIP または 7z をすべて展開し、`Optimizer.exe` を起動してください。配布版はビルド済みで、64 ビット版 Windows でご利用いただけます。クライアントのカードから起動先を、「設定」から表示言語と記録時間を選べます。キャッシュの削除対象は使用中の保存先にある `.spcb` ファイルです。RAM キャッシュのバックアップは保持します。
 
-『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本 / 韓国 / 台湾の各サーバー向け）。
+このブランチの GUI では、ゲームクライアントを選び、左側の大きな「最適化してゲームを起動」ボタンから起動できます。右側にはキャッシュの確認や削除などの操作が並びます。互換モードで日本版を選ぶと、ゲームが終了してしまうのを防ぐため、ランチャーを開いたままにします。画面の描画には GPU を優先し、利用できない場合や描画中に問題が発生した場合は、自動でソフトウェア描画に切り替えます。使用中の GPU や切り替え時のエラーコードは「実行ログ」で確認できます。
 
-1. **シェーダーキャッシュがシステムドライブの空き容量を圧迫する**：起動のたびに約 **450 MB** の `ShaderProgramCodeCache` が `%TEMP%` に書き込まれ、古いファイルは削除されません。数日で数 GB の容量を使うことがあります。
-   - 参考動画：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
-2. **カクつき**：ボトルネックは **GPU ではありません**。CPU のシングルスレッド性能とメモリ、そしてエンジン自体が原因です。ランチャーがバックグラウンドで CPU/メモリを消費し、DLSS に不具合があり、プレイ時間が長いほどメモリリークで重くなります。
-   - 参考動画：[技術解説：性能問題の本当の原因](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[ランチャーを終了すると快適になる理由](https://www.bilibili.com/video/BV1js11zXEBd)
+「実行ログ」右上の矢印をクリックし、「ログを書き出す」を選ぶと、保存先がエクスプローラーで開きます。処理に失敗した場合も、ログは自動で保存されます。GitHub でご報告の際は、ご利用のサーバー、再現手順、期待した結果と実際の結果をお知らせください。ログに含まれる個人用フォルダーのパスをご確認のうえ、ファイルを添付してください。
 
-日本語で操作する場合は、起動時に `Start-Optimized-ja.bat`、復元時に `Restore-Performance-ja.bat` を実行してください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
+初期設定では、選択したゲームを `-start=azurpromilia_launcher` で直接起動します。更新が必要な場合やログインできない場合は、「設定」で「互換モード（公式ランチャーを使用）」を有効にしてから、もう一度ゲームを起動してください。BAT のモード選択画面でも **［6］** で切り替えられます。同じエディションの GUI と BAT で設定が共有されます。
 
-[スクリプト版（正式版） v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) · [GUI 版（プレリリース） v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)
+**[GUI ベータ版 · v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1)** · [操作ガイド · v2.0.0-beta.1](docs/GUI-v2.0.0-beta.1.ja.md)
+
+[安定版スクリプト v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)
 
 <details>
 <summary>すべてのバージョン（バージョン番号の降順）</summary>
 
 | バージョン | 公開形式 |
 | --- | --- |
+| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI プレビュー版 |
+| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI プレビュー版 |
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 版（プレリリース） |
 | [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 版（プレリリース） |
 | [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 版（プレリリース） |
@@ -37,13 +38,40 @@ ZIP ファイルを展開し、`Start-Optimized-ja.bat` をダブルクリック
 
 </details>
 
+ソースから GUI をビルドする場合は、Visual Studio 2022 の「C++ によるデスクトップ開発」と Windows SDK をインストールし、リポジトリのルートで `.\gui\Build.ps1 -Language ja` を実行してください。
+
+画面、メニュー、ダイアログ、ログには、同梱の源ノ角ゴシック（Source Han Sans）を使用しています。本文は 400、強調表示は 600、見出しは 700 です。フォントは無償で商用利用でき、インストールは不要です。 [フォントのライセンス](LICENSE-Source-Han-Sans.txt)
+
+配布版の BAT メニューを使う場合は、展開先の `Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
+
+『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本 / 韓国 / 台湾の各サーバー向け）。
+
+1. **シェーダーキャッシュがシステムドライブの空き容量を圧迫する**：以前のバージョンでは、起動のたびに約 **450 MB** のキャッシュが `%TEMP%` に書き込まれ、古いファイルが残ることがありました。この問題はゲーム側で修正されました。以前のキャッシュの確認・削除や保存先の移行には、引き続き本ツールをご利用いただけます。
+   - 参考動画：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
+2. **カクつき**：ボトルネックは **GPU ではありません**。CPU のシングルスレッド性能とメモリ、そしてエンジン自体が原因です。ランチャーがバックグラウンドで CPU/メモリを消費し、DLSS に不具合があり、プレイ時間が長いほどメモリリークで重くなります。
+   - 参考動画：[技術解説：性能問題の本当の原因](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[ランチャーを終了すると快適になる理由](https://www.bilibili.com/video/BV1js11zXEBd)
+
+日本語の配布パッケージでは、起動には `Start-Optimized.bat`、復元には `Restore-Performance.bat`、性能の記録には `Performance-Monitor.bat` を使用します。ソースから直接使用する場合は、それぞれ `-ja.bat` で終わるファイルを選んでください。一部の詳細ツールや Windows のシステムメッセージは、英語またはシステムの表示言語で表示される場合があります。
+
+## Foxo で画面を翻訳する
+
+「画面翻訳」から Foxo v0.2.0 を単独で起動できます。このバージョンの翻訳方向は日本語から簡体字中国語です。
+
+1. [Foxo v0.2.0 の配布ページ](https://github.com/ExpGiftia/Foxo/releases/tag/v0.2.0) からクライアント一式（`Foxo-OCR-JP-win-x64-v0.2.0.zip`）をダウンロードし、書き込み可能なフォルダーに展開してください。
+2. 辞書ファイル `Foxo-ja-zh-CN-v1.zip` をダウンロードし、展開せずに `Foxo.exe` と同じフォルダーに置いてください。初回起動時に Foxo が辞書を検証して展開します。自動で認識されない場合は、Foxo の辞書設定画面で「选择 ZIP」をクリックし、辞書ファイルを選んでください。
+3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
+
+Foxo でアプリのウィンドウを翻訳するモードを選び、対象のゲームウィンドウを指定してください。既定では、辞書にない認識結果が MyMemory に送信されます。
+
+BAT の［5］では Foxo のソース版を使用します。セットアップは [v1.1.0 の手順](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v1.1.0/README.ja.md)をご覧ください。BAT は通常の権限で開いてください。最適化に必要な管理者権限は別途要求されます。
+
 ## 対応サーバーと検証状況（2026-11-30 時点）
 
-| サーバー | パブリッシャー | クライアント | キャッシュフォルダ（自動検出） | 検証状況 |
+| サーバー | パブリッシャー | クライアント | キャッシュフォルダー（自動検出） | 検証状況 |
 |---|---|---|---|---|
 | 日本 | Yostar | `AzurPromiliaJP.exe` / `AZUPRO_JP_Gamelauncher.exe` | `%TEMP%\YostarJP\AzurPromiliaJP\ShaderProgramCodeCache` | ✅ 実機で検証済み |
 | 台湾 | JIMI | `AzurPromilia*.exe` / `launcher*.exe` | `%TEMP%\manju\AzurPromilia\...` または `%TEMP%\manjuu\...` — **どちらのパターンにも対応** | ✅ コミュニティ報告（PTT/バハムート/NGA）に基づき対応 |
-| 韓国 | Nexon | `AzurPromilia*.exe`（公式サイトの GAME START から導入） | 正確なフォルダ名は公開されていません — **自動検出**：`%TEMP%\nexon\` 配下の `AzurPromilia*` フォルダにも対応 | ⚠️ **実機未検証**。挙動が異なる場合は GitHub の Issues からお知らせください |
+| 韓国 | Nexon | `AzurPromilia*.exe`（公式サイトの GAME START から導入） | 正確なフォルダー名は公開されていません — **自動検出**：`%TEMP%\nexon\` 配下の `AzurPromilia*` フォルダーにも対応 | ⚠️ **実機未検証**。挙動が異なる場合は GitHub の Issues からお知らせください |
 | グローバル版 | 未定 | 未定 | 未定 | ⏳ 未リリース（2027 年予定）。リリース後に要検証 |
 
 > 中国本土サーバー（簡体字版「蓝色星原：旅谣」）は可能な限り自動検出の対象から除外しています。中国本土サーバー対応版は姉妹プロジェクト `蓝色星原一键优化` をご覧ください。
@@ -53,19 +81,21 @@ ZIP ファイルを展開し、`Start-Optimized-ja.bat` をダブルクリック
 本ゲームはカーネルレベルのアンチチート **Tencent ACE** を搭載しています。このツールキットが行うのは**システムレベルの操作のみ**で、主な機能は次のとおりです。
 
 - 電源プランの切り替え（高パフォーマンス）
-- 対応するクライアントでは、ゲーム画面が表示された後に、検出できたランチャーを終了します。
+- 互換モードでは、対応するクライアントのゲーム画面が表示された後に、検出できたランチャーを終了します。
 - ゲームプロセスの優先度変更（Windows 標準 API）
 - 現在のユーザーの Game DVR キャプチャ設定をオフにし、書き込み後に値を確認
-- Windows Defender の除外設定（毎回 450 MB のキャッシュ書き込みをリアルタイムスキャンしないようにするため）
+- Windows Defender の除外設定（対象のゲームフォルダーなどへのリアルタイムスキャンの負荷を軽減）
 - シェーダーキャッシュの削除 / 別ドライブへの移行（削除してもゲームが自動で再生成するため安全です）
 
 **インジェクションやゲームファイル・メモリ・通信・セーブデータの改変は一切行いません**。アカウントに関する判断はゲーム運営元が行います。OptiScaler や ReShade などのインジェクション系ツールは、このゲーム環境では**使用しないでください**。
 
-## フォルダ構成
+## フォルダー構成
 
 ```text
-Start-Optimized-ja.bat
-Restore-Performance-ja.bat
+Optimizer.exe
+Start-Optimized.bat
+Restore-Performance.bat
+Performance-Monitor.bat
 tools/
 docs/
 ```
@@ -75,75 +105,64 @@ docs/
 **初回セットアップの手順**
 
 ```powershell
-# 1) キャッシュフォルダを別ドライブへ移行（推奨。表示された移行先を使う場合は Enter キーを押してください）
-.\Start-Optimized-ja.bat Move-Cache-to-Other-Drive
+# 1) キャッシュフォルダーを別ドライブへ移行（推奨。表示された移行先を使う場合は Enter キーを押してください）
+.\Start-Optimized.bat Move-Cache-to-Other-Drive
 
 # 2) ログオン時の自動修復を導入（クリーナーソフトがジャンクションを消しても復旧）
-.\Start-Optimized-ja.bat Login-Healer -Install
+.\Start-Optimized.bat Login-Healer -Install
 
 # 3) 初回のみのシステム設定（UAC が表示されます）
-.\Start-Optimized-ja.bat System-Setup
+.\Start-Optimized.bat System-Setup
 
 # 4) 次回からはツール一覧を開き、［1］を選んでください
-.\Start-Optimized-ja.bat
+.\Start-Optimized.bat
 ```
 
 ## Start-Optimized のメニュー
 
 ```
-[1] キャッシュのクリーンアップのみ（最適化なし・起動なし）
-[2] キャッシュ削除 + 最適化 + ゲーム起動（おすすめ）
-[3] 最適化 + ゲーム起動（キャッシュ削除なし）
-[4] 最適化のみ（電源プラン切り替え、起動なし）
-[5] 日本版を最適化して Foxo と一緒に起動
-[0] 戻る
+[1] キャッシュの削除のみ
+[3] キャッシュを削除せずに最適化してゲームを起動
+[4] パフォーマンス設定のみ適用
+[5] 日本版を Foxo と一緒に起動（ソース版を使用）
+[6] 互換モードを切り替える
+[0] ツール一覧に戻る
 ```
 
-モード 2 では、キャッシュを削除し、電源プランなどを調整してからゲームを起動します。ゲーム画面が表示されたら、対象のランチャーを終了し、ゲームプロセスの優先度を「高」に変更します。ゲーム画面が表示されない場合は、ランチャーを起動したままにします。
+モード 3 では、電源プランなどを調整してゲームを起動します。ゲームプロセスの既定の優先度は「高」です。
 
 複数のクライアントが検出された場合は、検出結果の先頭にあるクライアントを起動します。モードを指定して直接実行することもできます。
 
 ```powershell
-.\Start-Optimized-ja.bat -Mode 2          # キャッシュの削除、最適化、ゲームの起動を順に実行
-.\Start-Optimized-ja.bat -Mode 1 -DryRun  # 削除量のプレビューのみ
-.\Start-Optimized-ja.bat -DetectOnly      # 検出結果の表示のみ
+.\Start-Optimized.bat -Mode 1 -DryRun  # 削除量のプレビューのみ
+.\Start-Optimized.bat -DetectOnly      # 検出結果の表示のみ
 ```
 
 | 引数 | 説明 |
 |---|---|
-| `-Mode 1/2/3/4/5/0` | メニューをスキップして該当モードを直接実行 |
+| `-Mode 1/3/4/5/0` | メニューをスキップして該当モードを直接実行 |
 | `-DryRun` | クリーンアップをプレビューのみにする |
 | `-WaitSeconds N` | ゲームプロセスを待つ最大秒数（既定 180） |
 | `-Priority High/AboveNormal/Normal` | ゲームプロセスの優先度（既定 High） |
-| `-KeepLauncher` | ランチャーを終了しない |
+| `-ServerKey` | JP・TW・KR から選択 |
+| `-CompatibilityMode` | 今回のみ公式ランチャーを使用する |
+| `-KeepLauncher` | 互換モードでランチャーを開いたままにする |
 | `-ShutdownWsl` | WSL2 も終了してメモリを解放 |
 
-日本版では、ゲームの起動時も、最適化だけを実行する場合も、ランチャーを起動したままにします。動作確認では、ランチャーを終了するとゲームも終了しました。ほかのサーバーでもランチャーを起動したままにするには、`-KeepLauncher` を指定してください。
+互換モードを有効にすると、日本版ではゲームの起動時も、最適化だけを実行する場合も、ランチャーを起動したままにします。動作確認では、ランチャーを終了するとゲームも終了しました。ほかのサーバーでもランチャーを起動したままにするには、`-KeepLauncher` を指定してください。
 
-起動前に、検出されたクライアントと起動ファイルを確認します。ランチャーの起動とゲームプロセスの検出は、それぞれ別に表示します。起動に失敗した場合は、警告を確認してモード選択画面から再操作できます。Game DVR の確認対象は現在のユーザーのレジストリ設定値です。実行中の録画が停止したかどうかは確認しません。
-
-### 日本版で Foxo の画面翻訳を使う
-
-64 ビット版の Python 3.12 をインストールし、[Foxo のソースコード](https://github.com/miaoyu2233/Foxo#readme)をダウンロードしてください。`requirements.txt` がある Foxo のフォルダーで PowerShell を開き、次のコマンドを実行してください。
-
-~~~powershell
-py -3.12 -m venv .venv312
-.\.venv312\Scripts\python.exe -m pip install -r requirements.txt
-[Environment]::SetEnvironmentVariable('AZUR_FOXO_HOME', (Get-Location).Path, 'User')
-~~~
-
-`Start-Optimized-ja.bat` を通常の権限で開き直し、**1 → 5** の順に選択してください。最適化のための UAC を許可し、日本版ランチャーでゲームを起動してください。Foxo が開いたら、アプリウィンドウ翻訳の対象に `AzurPromiliaJP` を指定し、翻訳先の言語とサービスを選択してください。オンライン翻訳では、読み取った文字が選択したサービスに送信されます。通常どおり日本版を起動する場合は、モード **3** と `-ServerKey JP` をお使いください。
+起動前に、検出されたクライアントと起動ファイルを確認します。互換モードでは、ランチャーの起動とゲームプロセスの検出を個別に表示します。起動に失敗した場合は、警告を確認してモード選択画面から再操作できます。Game DVR の確認対象は現在のユーザーのレジストリ設定値です。実行中の録画が停止したかどうかは確認しません。
 
 ## キャッシュだけを削除する
 
 パフォーマンス設定を変更せず、ゲームも起動せずにキャッシュだけを削除するには、次のコマンドを実行してください。
 
 ```powershell
-.\Start-Optimized-ja.bat Clean-Cache          # クリーンアップを実行
-.\Start-Optimized-ja.bat Clean-Cache -DryRun  # プレビューのみ
+.\Start-Optimized.bat Clean-Cache          # クリーンアップを実行
+.\Start-Optimized.bat Clean-Cache -DryRun  # プレビューのみ
 ```
 
-キャッシュフォルダ（日本 `%TEMP%\YostarJP`、台湾 `%TEMP%\manju` / `%TEMP%\manjuu`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、使用中の `.spcb` だけを削除し、ジャンクション、RAM キャッシュのバックアップ、クラッシュログを保持します。
+キャッシュフォルダー（日本 `%TEMP%\YostarJP\AzurPromiliaJP`、台湾 `%TEMP%\manju\AzurPromilia` / `%TEMP%\manjuu\AzurPromilia`、韓国 `%TEMP%\nexon\AzurPromilia*`）、ゲーム/ランチャーの起動状態、インストール済みクライアント（レジストリとディスクの走査による検出、表示のみ）を**すべて自動検出**します。通常はパスを指定する必要はありません。キャッシュの削除は安全で、ゲームが自動で再生成します。アカウントやセーブデータには影響しません。キャッシュが別ドライブに移行済み（ジャンクション）の場合、中のファイルだけを削除し、**ジャンクションは保持**します。
 
 ## ツール一覧
 
@@ -151,7 +170,7 @@ py -3.12 -m venv .venv312
 
 | スクリプト | 用途 | 実行タイミング |
 |---|---|---|
-| Start-Optimized | キャッシュ削除 + 最適化 + 起動をまとめて実行 | プレイ前 |
+| Start-Optimized | 最適化してゲームを起動 | プレイ前 |
 | Clean-Cache | キャッシュのクリーンアップのみ | 空き容量を確保したいとき |
 | Optimize-Performance | 最適化のみ（起動しない） | ゲーム起動後 / 手動起動時 |
 | Restore-Performance | 電源プランと優先度を戻す | プレイ後 |
@@ -174,11 +193,11 @@ py -3.12 -m venv .venv312
 - Windows PowerShell 5.1（標準搭載）
 - スクリプトは **UTF-8（BOM 付き）** のため、PowerShell 5.1 でそのまま文字化けせず動作します
 - **Windows 11 について**：Modern Standby（S0）搭載のノート PC では「高パフォーマンス」プランが非表示の場合があります。その場合、スクリプトは「究極のパフォーマンス」への切り替え、またはプランの作成（要管理者権限）を自動で試みます。それでも失敗する場合は、設定 > システム > 電源 の「電源モード」を「最適なパフォーマンス」にしてください。
-- モード 2・3 と、ゲームプロセスの起動を待つ最適化ツールでは、必要に応じて管理者権限を求めます。キャッシュの削除、検出結果の表示、電源プランのみの変更では、権限の昇格は求めません。
+- モード 3 と、ゲームプロセスの起動を待つ最適化ツールでは、必要に応じて管理者権限を求めます。キャッシュの削除、検出結果の表示、電源プランのみの変更では、権限の昇格は求めません。
 
 ## 設定とキャッシュの保存先を復元する
 
-ゲームとランチャーを終了してから、`Restore-Performance-ja.bat` をダブルクリックしてください。
+ゲームとランチャーを終了してから、`Restore-Performance.bat` をダブルクリックしてください。
 
 - **1** すべて復元（既定）
 - **2** パフォーマンス設定のみ復元
@@ -195,7 +214,7 @@ py -3.12 -m venv .venv312
 
 **Q：どのサーバーに対応していますか？**
 
-日本（Yostar）、台湾（JIMI）、韓国（Nexon）です。上記の対応表をご覧ください。グローバル版は 2027 年リリース予定で、キャッシュフォルダが異なる場合は `tools/lib/Azur-Tools.psm1` の `Get-AzurCachePaths` への追記を歓迎します。
+日本（Yostar）、台湾（JIMI）、韓国（Nexon）です。上記の対応表をご覧ください。グローバル版は 2027 年リリース予定で、キャッシュフォルダーが異なる場合は `tools/lib/Azur-Tools.psm1` の `Get-AzurCachePaths` への追記を歓迎します。
 
 **Q：キャッシュを削除すると読み込みが遅くなりませんか？**
 
@@ -203,15 +222,15 @@ py -3.12 -m venv .venv312
 
 **Q：クライアントが検出されません。**
 
-レジストリのアンインストール情報と、各固定ディスクの `YostarGames` / `AzurPromilia` / `Nexon` フォルダを走査します。特殊な場所にインストールしている場合は、手動でゲームを起動してから `.\Start-Optimized-ja.bat Optimize-Performance` を実行してください。
+レジストリのアンインストール情報と、各固定ディスクの `YostarGames` / `AzurPromilia` / `Nexon` フォルダーを走査します。特殊な場所にインストールしている場合は、手動でゲームを起動してから `.\Start-Optimized.bat Optimize-Performance` を実行してください。
 
 **Q：C ドライブにキャッシュが戻ってしまいました。**
 
-クリーナーソフトがジャンクションを削除した可能性があります。`.\Start-Optimized-ja.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized-ja.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
+クリーナーソフトがジャンクションを削除した可能性があります。`.\Start-Optimized.bat Move-Cache-to-Other-Drive` を再実行するか、`.\Start-Optimized.bat Login-Healer -Install` でログオン時の自動修復を導入してください。
 
 **Q：Defender の除外設定を解除するにはどうすればよいですか？**
 
-Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized-ja.bat System-Setup -Remove` を実行してください。
+Defender の除外設定を解除するには、管理者権限で `.\Start-Optimized.bat System-Setup -Remove` を実行してください。
 
 **Q：スクリプトの署名はどのように確認できますか？**
 
@@ -221,8 +240,8 @@ PowerShell スクリプトとモジュールには、自己署名証明書を使
 
 - 動画：[BV1C714zyEs7](https://www.bilibili.com/video/BV1C714zyEs7/)、[BV1xv1Nz9Ewf](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[BV1js11zXEBd](https://www.bilibili.com/video/BV1js11zXEBd)
 - [PTT：SSD への異常な読み書きの問題](https://pttweb.tw/C_Chat/M.1795713708.A.86D)（台湾 `%TEMP%\manju\AzurPromilia`、日本 `%TEMP%\YostarJP\AzurPromiliaJP`）
-- [PTT 返信：日本/台湾のフォルダの違い](https://pttweb.tw/C_Chat/M.1795714607.A.276)
-- [AAYYY：PC 版のカクつき対処（台湾 manjuu フォルダの肥大化）](https://www.aayyy.net/藍色星原-旅謠/藍色星原-旅謠-pc-掉幀卡頓怎麼辦-配置需求-ssd-讀寫與常見問題排查一次看/)
+- [PTT 返信：日本/台湾のフォルダーの違い](https://pttweb.tw/C_Chat/M.1795714607.A.276)
+- [AAYYY：PC 版のカクつき対処（台湾 manjuu フォルダーの肥大化）](https://www.aayyy.net/藍色星原-旅謠/藍色星原-旅謠-pc-掉幀卡頓怎麼辦-配置需求-ssd-讀寫與常見問題排查一次看/)
 - [NGA：中国本土以外は起動ごとにシェーダーキャッシュ再生成](https://ngabbs.com/read.php?tid=47993201)
 - [NGA：PC 版プレイヤーは全員 C ドライブの確認を](https://ngabbs.com/read.php?tid=47997774)
 - [TapTap：ディスクを削るバグ](https://www.taptap.cn/moment/875401334814149512)
