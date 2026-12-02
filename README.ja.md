@@ -15,7 +15,7 @@
 
 「実行ログ」右上の矢印をクリックし、「ログを書き出す」を選ぶと、保存先がエクスプローラーで開きます。処理に失敗した場合も、ログは自動で保存されます。GitHub でご報告の際は、ご利用のサーバー、再現手順、期待した結果と実際の結果をお知らせください。ログに含まれる個人用フォルダーのパスをご確認のうえ、ファイルを添付してください。
 
-**[GUI ベータ版 · v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1)** · [操作ガイド · v1.2.0-beta.1](docs/GUI-v1.2.0-beta.1.ja.md)
+**[GUI ベータ版 · v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2)** · [操作ガイド · v1.2.0-beta.2](docs/GUI-v1.2.0-beta.2.ja.md)
 
 日本語版の ZIP または 7z を書き込み可能なフォルダーにすべて展開し、`Optimizer.exe` を起動してください。GUI は 64 ビット版 Windows に対応しています。
 

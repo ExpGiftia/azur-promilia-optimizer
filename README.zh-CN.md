@@ -15,7 +15,7 @@
 
 在「运行日志」右上角点击小箭头，选择「导出日志」。资源管理器会打开保存目录。操作失败时也会自动保存日志。提交 GitHub Issue 时，请写明服务器、复现步骤、预期和实际结果，检查日志里的个人路径后再附上文件。
 
-**[图形界面测试版 · v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1)** · [使用说明 · v1.2.0-beta.1](docs/GUI-v1.2.0-beta.1.zh-CN.md)
+**[图形界面测试版 · v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2)** · [使用说明 · v1.2.0-beta.2](docs/GUI-v1.2.0-beta.2.zh-CN.md)
 
 国际版提供英语、日语和繁体中文入口。任选对应语言的 ZIP 或 7z，完整解压到可写入的目录，双击 `Optimizer.exe`。图形界面适用于 64 位 Windows。
 

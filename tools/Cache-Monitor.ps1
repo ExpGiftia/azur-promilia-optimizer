@@ -32,7 +32,7 @@ function Get-DirStats {
     if (-not (Test-Path -LiteralPath $Path)) {
         return [pscustomobject]@{ Exists = $false; Count = 0; Bytes = [long]0; Newest = $null }
     }
-    $files = @(Get-ChildItem -LiteralPath $Path -File -Recurse -Force -ErrorAction SilentlyContinue)
+    $files = @(Get-AzurShaderFiles $Path)
     [pscustomobject]@{
         Exists = $true
         Count  = $files.Count
@@ -53,10 +53,10 @@ Write-Host "Monitoring started: $($start.ToString('HH:mm:ss')), $DurationMinutes
 Write-Host "Launch the game now to observe the write volume. Ctrl+C to stop early.`n"
 
 foreach ($p in $roots) {
-    $key = Split-Path -Leaf $p
+    $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
     $baseline[$key] = Get-DirStats $p
     $seen[$key] = @{}
-    Get-ChildItem -LiteralPath $p -File -Recurse -Force -ErrorAction SilentlyContinue |
+    Get-AzurShaderFiles $p |
         ForEach-Object { $seen[$key][$_.FullName] = $true }
     if (Test-IsJunction $p) {
         Write-Host ("[{0}] {1} -> {2} (junction) {3} files, {4}" -f $key, $p, (Get-JunctionTarget $p), $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
@@ -68,11 +68,11 @@ foreach ($p in $roots) {
 while ((Get-Date) -lt $end) {
     Start-Sleep -Seconds $IntervalSeconds
     foreach ($p in $roots) {
-        $key = Split-Path -Leaf $p
+        $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
         $s = Get-DirStats $p
         if (-not $s.Exists) { continue }
 
-        $new = @(Get-ChildItem -LiteralPath $p -File -Recurse -Force -ErrorAction SilentlyContinue |
+        $new = @(Get-AzurShaderFiles $p |
                  Where-Object { -not $seen[$key].ContainsKey($_.FullName) })
         foreach ($n in $new) { $seen[$key][$n.FullName] = $true }
 
@@ -104,7 +104,7 @@ if ($rows.Count -gt 0) {
 
 Write-Host "`n===== Summary =====" -ForegroundColor Yellow
 foreach ($p in $roots) {
-    $key = Split-Path -Leaf $p
+    $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
     $s = Get-DirStats $p
     $d = $s.Bytes - $baseline[$key].Bytes
     Write-Host ("[{0}] start {1} -> end {2}, new writes {3}, currently {4} files" -f `
@@ -114,8 +114,8 @@ foreach ($p in $roots) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDRsF69L5dJSjou
-# 8OjkwMt5TQaB5Y4kYxdIC2hXSCpaIqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAnE0pleFn3nuoM
+# HN2tmVtxc9uZdfrodC2O0lX2rCIa76CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -142,14 +142,14 @@ foreach ($p in $roots) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCNx4W+tbijI3Zyg5C9UuUr
-# +hC1hLMpu5g7gSGH3SfQpDANBgkqhkiG9w0BAQEFAASCAYCddw5E2TIcb/d4DQM3
-# ckoILSjxxT066hO0nmJiBsQzpaeZECyfBk79te6mDshLsoyrMIfPlz5iBWuNEREm
-# J6SQocrr6uHoEdC2SQ08hx6LR3vWNaQv9apYcG9O4Fw1zkAC9Xmo3VRkEoOFN+0s
-# nNVHrLQ4DYLK9ONHzGn/qxQ+qf49NfwiJHG02gL93NHzBXjt24LoUEIvL1lyflKS
-# kM3Lem1dK/XMnBhRZ9vmcfr5VxsC9PclrFcmbkKmAXmEKDUIjCfysgH8fEJ9SFbF
-# Dy4b1cKKlkKalWKXRG+TtdOzEHnfItMJh3odo6FSnCItDLv1L5OMvyEHCF7NU3r5
-# 66r+0rE5TMFGdvsJx7Y+YW2yW+pUjM0DAuPoH5tut9ZclZmnlEAska/ljs48IWeS
-# KuvJjPaa5/I28ypuzT/IVtQe/TkkvDiY4zqmEQCceP13mDckdd0TYc1FtwOwBzE5
-# g1/Tw6uSmEFi7W2e8VylwYuKh/+wz3O2L7iX1XmMigqURrk=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCB5I/Iu/5WpQNyzdJGPdgPB
+# t9E9cKfWMsTFkNHdRjqmpTANBgkqhkiG9w0BAQEFAASCAYAxiyKZZXCtWDIlZQYX
+# MKSc0u87208LKS0cifYL3xyVaWjDZztE0dLWT2YtQVIrL9N9M44lHVz4hjYD41XG
+# SalO5wIpTCtW+McTUsc3P5kqPe1dveEoXIIauAHWsdZEpSYVI3/KyEIACP2OcJhB
+# d3hOG3TJLHbrH67tZffafBVgWy/IaBg9iz4ooQ4pXt3E6q+NuSWd5V2gWoNcRk7H
+# g/I+0hx3c8HHnpUS5Bic4OAVmYFq4uAlvlP9MjwMdQv5eZnFDB2FFlMtmvM6HNwF
+# /kzyUvPmfOv3FFPCcmEmvImHY+AyUdUK+FXi2g7AnZaG9XaWLCmHoaGA5/ezg+86
+# SYQzFG/A7Zi8NDkAvnv6kQrCaHNr/Wy0i83uLpz2KGQgz5Mnm+pb8yRhDbbKYW7l
+# D5MEbet/yZ61yg86g00o6OAlpcEePQg9LyrxjiSV6dBKHOBEtkO4QWUMXlCwwjxb
+# jo0fnGcQvf5XGKjtrqFU4Sw9PPQd02JLq1RritutDlEBJ80=
 # SIG # End signature block

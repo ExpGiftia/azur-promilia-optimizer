@@ -4,9 +4,7 @@ param([switch]$ConfirmReset)
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -ErrorAction Stop
 
-$links = @(Get-AzurCachePaths | ForEach-Object {
-    Get-Item -LiteralPath $_ -Force -ErrorAction SilentlyContinue
-} | Where-Object { $_.LinkType -eq 'Junction' })
+$links = @(Get-AzurRestoreLinks @(Get-AzurCachePaths))
 
 $taskNames = @('AzurPromilia-CacheJunctionHeal', 'AzurPromilia-CN-CacheJunctionHeal', 'AzurPromilia-EN-CacheJunctionHeal')
 $tasks = @(Get-ScheduledTask | Where-Object { $_.TaskPath -eq '\' -and $_.TaskName -in $taskNames })
@@ -24,23 +22,43 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '移行先ドライ
 if (!$PSCmdlet.ShouldProcess('Azur Promilia', $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュの保存先を復元' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '還原快取位置' } else { 'Restore local cache paths' }) }))) { return }
 if (!$ConfirmReset -and (Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請輸入半形 YES 繼續' } else { 'Type YES to continue' })) -cne 'YES') { return }
 
-if (@(Get-RunningGameProcesses).Count) {
-    throw $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームとランチャーを終了してから、もう一度実行してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請先關閉遊戲和啟動器，再還原快取位置。' } else { 'Close Azur Promilia and its launchers before restoring cache paths.' }) })
-}
-
-foreach ($task in $tasks) {
-    Disable-ScheduledTask -InputObject $task | Out-Null
-    if ($task.State -eq 'Running') { Stop-ScheduledTask -InputObject $task }
-    Unregister-ScheduledTask -InputObject $task -Confirm:$false
-}
-
-foreach ($link in $links) {
-    $current = Get-Item -LiteralPath $link.FullName -Force
-    if ($current.LinkType -ne 'Junction') {
-        throw "Expected a junction at $($link.FullName)."
+Invoke-AzurCacheLocked {
+    if (@(Get-RunningGameProcesses).Count) {
+        throw $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'ゲームとランチャーを終了してから、もう一度実行してください。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請先關閉遊戲和啟動器，再還原快取位置。' } else { 'Close Azur Promilia and its launchers before restoring cache paths.' }) })
     }
-    [IO.Directory]::Delete($current.FullName, $false)
-    Write-Host "Removed junction: $($current.FullName)"
+
+    $currentLinks = @(Get-AzurRestoreLinks @(Get-AzurCachePaths))
+    $currentTasks = @(Get-ScheduledTask | Where-Object { $_.TaskPath -eq '\' -and $_.TaskName -in $taskNames })
+    # If a task or link changed after the preview, show the new plan before writing.
+    $before = @(@($links | ForEach-Object { "$($_.FullName)|$($_.Target)" }) + @($tasks | ForEach-Object TaskName) | Sort-Object)
+    $now = @(@($currentLinks | ForEach-Object { "$($_.FullName)|$($_.Target)" }) + @($currentTasks | ForEach-Object TaskName) | Sort-Object)
+    if (($before -join [char]0) -ne ($now -join [char]0)) { throw 'Restore plan changed. Run the preview again.' }
+    $undo = [Collections.Generic.Stack[object]]::new()
+    try {
+        foreach ($task in $currentTasks) {
+            if ($task.State -eq 'Running') { throw "Task is running: $($task.TaskName)" }
+            $xml = Export-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath -ErrorAction Stop
+            Unregister-ScheduledTask -InputObject $task -Confirm:$false -ErrorAction Stop
+            $undo.Push(@('task',$task.TaskName,$xml))
+        }
+        foreach ($link in $currentLinks) {
+            $dest = @($link.Target)[0]
+            [IO.Directory]::Delete($link.FullName,$false)
+            $undo.Push(@('junction',$link.FullName,$dest))
+        }
+    } catch {
+        while ($undo.Count) {
+            $op = $undo.Pop()
+            try {
+                if ($op[0] -eq 'task') {
+                    Register-ScheduledTask -TaskName $op[1] -TaskPath '\' -Xml $op[2] -ErrorAction Stop | Out-Null
+                } else {
+                    New-Item -ItemType Junction -Path $op[1] -Target $op[2] -ErrorAction Stop | Out-Null
+                }
+            } catch { Write-Warning "Restore rollback $($op[1]): $_" }
+        }
+        throw
+    }
 }
 
 Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム起動時に、%TEMP% にキャッシュが作成されます。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '下次啟動遊戲時，會在 %TEMP% 重新建立快取。' } else { 'The game will recreate its cache under %TEMP% on the next launch.' }) })
@@ -48,8 +66,8 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCB32IQf4ITPbtRv
-# 85y7aAM7pVSDFLefsBQ/SCH+ixg9tKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBl8qwC7fg8ieoU
+# y6UPKIKWz07olX5d1sfrOzVVPggCBKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -76,14 +94,14 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAb+rSCE5V/s7B7lti4zY6W
-# LwEc6EwkLBIYdZOIeKPZPDANBgkqhkiG9w0BAQEFAASCAYDRyeSoWoo3I72naSjG
-# v0s8vXL86u+N/OXa9DIyPrt6PUNCeqY6B9wLkzEKzXdLC8zq7wPjVo/iPt2NYo/k
-# feBQla9FnRF75kurDau4Qelg4OvoFbqIVLVBYQ98u9hwHDJ/CAy00TJS1TkaJy2J
-# gYJjQx5PEvCJWyAXPRQVkcHQq/tVeO5yCRTdfTrOqzoJHDTHzZrw6rB4TKKN2lP8
-# GLDUkyv70Oz1SoaReBA+Tz7qQlm6ggrlUi8CGTDzFEIqHMv0pOYyLXyk2m9vx8C0
-# fsxLrWjr0SIs77ZduYsThksV2Qa0iyHI1KMDZSSni3rQRnYyP5wwOkSPIgRsQGzg
-# blEpqWiNNErUYs+uMwgUoiGEPgkN1nUo986zyDmuzEmtwQwuNO7S2gktSuBHVFqF
-# KWle6liIJOe4ujsmg4mjphrXKu8TWPy6O3x75jmJZGNHY0kdmvGl+REpH05qO7Yk
-# o7X8NEsl+/nnUqL3gtwAkzsq2B/ZP2zNyaXN077Rd5QXb5M=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAlG4/b6sJmt5Fohkq9R1je
+# OXMWtc8mUyqUQSvgaOgp0zANBgkqhkiG9w0BAQEFAASCAYCfSQH6DkpYoCyCTKOf
+# /Ttu8mJJTudCicDZRT0B3eM8epWBYjxnImEESncgajGnTmJ1lzzAlOrIyQDExob3
+# QhRsXIynJ2J4U6oAsdVMv2ofZXBOo6eqGCwzLX6v98i4mJFI76fuOM3uWaXbHq/E
+# XUW91ASNzyqu0zv6bFsYUIR+fRFhmRLpv8pzFEhw1aKcJrWDUJnD2uhEKQC7HlAa
+# G1d+ig3mKp8mIEdJdbewfqeU0jJAwJiUBYAZV7Yroqm1oYs9yI8zSnQ9wX2fRk4S
+# 9NXbY3IRsxNvbalYIXOL25rVGoBuYkxPGARViVjfvwj+vJaEOj6M3Pihx3aww3yB
+# iZiiadr6qedP9pto4H304HaGBDcHBmWU2bAsIs1J7Ox+WRGDBPmnE7XPQbc9Xzb2
+# XUYJVlJ2KcfiUYRUs15gF5y7laSjkhAOqC4y7u2kFft8qSru8pRbt/s9PNmZ8Eu5
+# +9hQn1BspM6H/utth8dGazK12rBN7t9GaEiKR5+HRuNy9eE=
 # SIG # End signature block

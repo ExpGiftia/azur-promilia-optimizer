@@ -16,7 +16,7 @@
 [CmdletBinding()]
 param([switch]$Remove)
 
-$ErrorActionPreference = 'Continue'
+$ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
 # Elevate if not admin
@@ -25,39 +25,26 @@ if (-not $isAdmin) {
     Write-Host "Admin rights required - requesting elevation (UAC)..." -ForegroundColor Yellow
     $arg = '-NoProfile -ExecutionPolicy Bypass -File "' + $MyInvocation.MyCommand.Path + '"'
     if ($Remove) { $arg += ' -Remove' }
-    Start-Process powershell.exe -Verb RunAs -ArgumentList $arg
-    exit
+    exit (Start-Process powershell.exe -Verb RunAs -ArgumentList $arg -Wait -PassThru).ExitCode
 }
 
 # ---------- Collect paths (auto-detected, nothing hardcoded) ----------
 $paths = New-Object System.Collections.Generic.List[string]
 
 foreach ($c in @(Get-AzurClients)) {
-    if ($c.InstallDir)   { $paths.Add($c.InstallDir) }
     if ($c.ExePath)      { $paths.Add((Split-Path -Parent $c.ExePath)) }
     if ($c.LauncherPath) { $paths.Add((Split-Path -Parent $c.LauncherPath)) }
 }
 foreach ($p in (Get-AzurCachePaths)) {
-    $paths.Add($p)
-    if (Test-IsJunction $p) {
-        $t = Get-JunctionTarget $p
-        if ($t) { $paths.Add($t) }
-    }
+    $paths.Add((Join-Path $p 'ShaderProgramCodeCache'))
 }
 $paths = $paths | Select-Object -Unique | Where-Object { $_ -and (Test-Path -LiteralPath $_ -ErrorAction SilentlyContinue) }
 
 Write-Host "Defender exclusions to process:" -ForegroundColor Cyan
 $paths | ForEach-Object { Write-Host ("  {0}" -f $_) }
 
-foreach ($p in $paths) {
-    if ($Remove) {
-        Remove-MpPreference -ExclusionPath $p -ErrorAction SilentlyContinue
-        Write-Host "Exclusion removed: $p" -ForegroundColor DarkGray
-    } else {
-        Add-MpPreference -ExclusionPath $p -ErrorAction SilentlyContinue
-        Write-Host "Exclusion added: $p" -ForegroundColor Green
-    }
-}
+. (Join-Path $PSScriptRoot 'lib\Azur-Defender.ps1')
+Update-AzurExclusions $paths ([bool]$Remove) 2
 
 if (-not $Remove) {
     & (Join-Path $PSScriptRoot 'lib\Set-AzurGameCapture.ps1')
@@ -74,8 +61,8 @@ if (-not $Remove) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDRhYAf09l79c3D
-# LfORT/3VPbxKzry/56U4//YpuMJBh6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBEZ0JBD0vK7+KY
+# DMKHY02aRRkatmHcNOvHt26EQ/aD1qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -102,14 +89,14 @@ if (-not $Remove) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDLhVJexoTwIo2x0CWtc6gW
-# t1ElyPOTHZ5wE/Xf/qWxkzANBgkqhkiG9w0BAQEFAASCAYB9mA9Fax2JCdQVdtai
-# 0tOjcIl4aIUW3+yYXzPE2PZAFgYPGY7uYr2SIL26Xw8KaK8sZ+6aO9LKPp8XVHpc
-# WZqt9e8U5DyodBvYs7FPRK/e7z2CZ/bsCbFjl9JhgH/Ce2O0DVJ8tmRRGCgd5vjC
-# o0Sfr7vqcP0uINRCoQkvNXMnYPK+gX3LxXKYUNs2GRtynOZ0KOlC+ENQ0yUun8XE
-# ZhbpCKgF4DwIlJ19uLwK5Qk9kABy10IMu9Ar2n6pXzaLghnuKD1nFZKJcCEHt9GJ
-# 1CP1HojjcMI1SBNXgm1QI3Ph7BPpH0pL79bNNx3NRV0BhWZZQWFA6SFhs2j0he6e
-# PKfZeAEzdgF9toC0O/D1LSwB3sAUvVUdn9IN7WlOek7sbX2Zp6bGxDNlka6Iu5sb
-# LYo7qtB0mPKgI41SqI2ATjFxw4det2Y+3NcnOAbL4qav2U61Pf46PgIAj0aTMpJD
-# 5eI3Ocm0ASoHoSMR/3icek3BcXtNYe3EynX6zgDk6hpxFf4=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCA63gKc7aEFQuk2U1Y28iG8
+# V4zjbniOkNoo1RAy3hIwoTANBgkqhkiG9w0BAQEFAASCAYC6edY0QEOYHlFQg0be
+# HHXpzZSofkYLakkBt15tsYY2FzMZtk0FaMR5S5YWvhUvPCV/l8SoHw4PEWOlXCui
+# s55ghnx7dcstKyXvxSXC0XoBZTKggrfST2tUG1MOoUwwuk3EEuN97yrgQz9bQ++l
+# W8Rb0Cfct843WHrpRerKy3eULPmz/shl+COFoKfITMpVneSNa/BOzJDvv3OxLsUz
+# uPFA2ta990YJxvtOVQAifPK8YuKjTIYO4LZ4vdmJTsEnPHv2l8qqOviLYC+Uj/82
+# TFg/aqKH2P19XZS5yvyk+sgwULvARo9aMI97K2thviLHDSikduvUBoAIu/rHydh5
+# JxuEtXHmuMuMq1/h+N6L2tmViSROxgGioHuJYNsRJiN38ic0Tq1AGFyhRjkLkg8W
+# FaPo2tG19Xe14k3R5n73x61dKAGp4IvdcMHIXYO7kDzfKpiR4HuTF9bxe1IJO5zN
+# j7cdIvQVL13fdZVhEOgdmuvJzvlrbhat2mYiH0nSbSn0vJ8=
 # SIG # End signature block

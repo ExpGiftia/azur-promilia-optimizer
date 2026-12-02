@@ -66,18 +66,7 @@ foreach ($r in $rows) {
 }
 
 Write-Host ""
-foreach ($r in $rows) {
-    if ($r.State -like '*failed*' -or -not (Test-IsJunction $r.Path)) { continue }
-    $probe = Join-Path $r.Path '_link_test.txt'
-    try {
-        Set-Content -LiteralPath $probe -Value 'ok' -ErrorAction Stop
-        $ok = Test-Path -LiteralPath (Join-Path $r.Target '_link_test.txt')
-        Remove-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
-        Write-Host ("[{0}] write-through check: {1}" -f $r.Path, $(if ($ok) { 'PASSED, writes land on ' + $r.Target } else { 'FAILED' })) -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
-    } catch {
-        Write-Host ("[{0}] write-through check failed: {1}" -f $r.Path, $_.Exception.Message) -ForegroundColor Red
-    }
-}
+
 
 if ($rows | Where-Object { $_.State -like '*skipped*' }) {
     Write-Host "`nNote: parts skipped while the game was running - re-run after exiting the game." -ForegroundColor Yellow
@@ -87,8 +76,8 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCOafPUrdzqmIEI
-# UPKVYbiu/U59MP7LvvhFK5a0afC0gqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBTbCozsMz4ni1I
+# i/H7Lg3PI8TdvsnLfolT9+uTRyWBV6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -115,14 +104,14 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDEwjHNs8VhHAySkjnvlvVh
-# Rm09JXAC0f2+V++EFcoaDTANBgkqhkiG9w0BAQEFAASCAYDBZK5fMHpLyQLfGMFD
-# sniv1LL6xlEbyHUNWDfdq7REahO87samm0nhUsDio7uxCwClJHrDrh4GJ4AsDJe0
-# oFkotv0I/GLoAHKKvoNUxVm6MxQbHN1Dq0Iy0BsHbz29/3U5WlE6q8nsnAxXIofW
-# cQVPREVLDYGBCL4K9y06IO+Z4JXqtqPJv6NfCOlT1S/pm3jRUHjqTzuZVgQR5v2E
-# 2JHDpuBEAQhzMYDbp71mxZobE7xuykzn7F0DCR67xVdd4di1O2POc6sbqQD8Sz4y
-# 4/ExsBGl2HcU5ucW3ZOp8IWPigFDnlbav1PQvCVbWQ3Cn8dJw+y1bX8jB/dpCpuE
-# ADdtJDpNbFmD4T8LRUbZlFyPO+5/Nt7fpuijNxfocK3OvS3E+YzY9i3apRHEEJj0
-# 7PcQcMC6NCEaKsdbklIs34IDWF+AAfarbhAub0VcNuX7mvHBuOhveaeXoix8XWVV
-# k6SabCFnCIPZaIAnQWEhUhlugN7+ta2FNUTsXlMWRbIkDIU=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDQyzutn983SJtrlAHE08CV
+# 5kFXmpYdVhxfrTEtEKpPPjANBgkqhkiG9w0BAQEFAASCAYDaIesD3YHA8EWNvBeo
+# J3fFGK6MLaMRs9rmg23udvJfLcdYcTmJKGNQbvgGPfUzGvYPxcCwsbum5uf7EC7p
+# WUcqPoyYQqscGVSYbHrSKmiHfjfYmb/LxMTNHMpKKKrERlMWx42gm+oxX2Hv5Ne9
+# czzUgYLbdV0X41DvjiU89UjjN16SQMW60emMARAaGMxJBGWJjMbckxZ/tV1v3V1m
+# flf73EXP6IsQQNv0+M+VPvbb9sDNBcn9ZkRcJDCA6cl5a1/HyM+kZ3xAHwJu5eW7
+# ESC+4rrFjNlfBj024BejzEPo3vc7H+LQa3y1t48h4fbC5fuE61eNfXtgf12B79qR
+# lkUWKv2wqgZeg+9iYAbTDvjH8nplWrU7S7olr2to3Svm4SJMmrgJAA7oGEwNJWpV
+# X41GRtx/k2wflLigaKuo8CJe2aXwIIEV3wrpJd1lhHdU3dT7k4UVcpRdd0fPbyuY
+# ofE8VEiiUc2KCvKVhTReasgU4TWmRxeXvDpk9yykVXrhS94=
 # SIG # End signature block
