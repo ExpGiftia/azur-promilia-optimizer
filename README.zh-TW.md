@@ -15,7 +15,7 @@
 
 按一下「執行記錄」右上角的小箭頭，再選「匯出記錄」，檔案總管就會開啟記錄所在的資料夾。操作失敗時也會自動儲存記錄。到 GitHub 回報問題時，請註明伺服器、重現步驟、預期與實際結果，並先檢查記錄中是否含有私人路徑，再附上檔案。
 
-**[圖形介面測試版 · v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2)** · [操作說明 · v1.2.0-beta.2](docs/GUI-v1.2.0-beta.2.zh-TW.md)
+**[圖形介面測試版 · v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1)** · [操作說明 · v1.2.1-beta.1](docs/GUI-v1.2.1-beta.1.zh-TW.md)
 
 下載繁體中文版 ZIP 或 7z，完整解壓縮到可寫入的資料夾，再開啟 `Optimizer.exe`。圖形介面適用於 64 位元 Windows。
 

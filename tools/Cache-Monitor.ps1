@@ -49,8 +49,8 @@ $baseline = @{}
 $seen = @{}
 $rows = New-Object System.Collections.Generic.List[object]
 
-Write-Host "Monitoring started: $($start.ToString('HH:mm:ss')), $DurationMinutes min, every $IntervalSeconds s." -ForegroundColor Yellow
-Write-Host "Launch the game now to observe the write volume. Ctrl+C to stop early.`n"
+Write-Host (Get-AzurText "Monitoring started: $($start.ToString('HH:mm:ss')), $DurationMinutes min, every $IntervalSeconds s." "$($start.ToString('HH:mm:ss')) に監視を開始しました。$DurationMinutes 分間、$IntervalSeconds 秒ごとに記録します。") -ForegroundColor Yellow
+Write-Host (Get-AzurText "Launch the game now to observe the write volume. Ctrl+C to stop early.`n" "ゲームを起動するとキャッシュの書き込み量を確認できます。途中で終了するには Ctrl+C を押してください。`n")
 
 foreach ($p in $roots) {
     $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
@@ -59,9 +59,9 @@ foreach ($p in $roots) {
     Get-AzurShaderFiles $p |
         ForEach-Object { $seen[$key][$_.FullName] = $true }
     if (Test-IsJunction $p) {
-        Write-Host ("[{0}] {1} -> {2} (junction) {3} files, {4}" -f $key, $p, (Get-JunctionTarget $p), $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
+        Write-Host ((Get-AzurText '[{0}] {1} -> {2} (junction) {3} files, {4}' '[{0}] {1} → {2}（ジャンクション）{3} ファイル / {4}') -f $key, $p, (Get-JunctionTarget $p), $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
     } else {
-        Write-Host ("[{0}] {1} : {2} files, {3}" -f $key, $p, $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
+        Write-Host ((Get-AzurText '[{0}] {1} : {2} files, {3}' '[{0}] {1}：{2} ファイル / {3}') -f $key, $p, $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
     }
 }
 
@@ -89,7 +89,7 @@ while ((Get-Date) -lt $end) {
         $rows.Add($row) | Out-Null
 
         if ($new.Count -gt 0) {
-            Write-Host ("{0}  [{1}] {2} files / {3} MB, new {4} / {5} MB" -f `
+            Write-Host ((Get-AzurText '{0}  [{1}] {2} files / {3} MB, new {4} / {5} MB' '{0}  [{1}] {2} ファイル / {3} MB、新規 {4} ファイル / {5} MB') -f `
                 $row.Time, $key, $row.FileCount, $row.TotalMB, $row.NewFiles, $row.NewMB) -ForegroundColor Green
             $new | Sort-Object Length -Descending | Select-Object -First 3 |
                 ForEach-Object { Write-Host ("        + {0}  {1:N2} MB" -f $_.Name, ($_.Length / 1MB)) -ForegroundColor DarkGray }
@@ -99,23 +99,23 @@ while ((Get-Date) -lt $end) {
 
 if ($rows.Count -gt 0) {
     $rows | Export-Csv -LiteralPath $OutCsv -NoTypeInformation -Encoding UTF8
-    Write-Host "`nDetails saved to: $OutCsv" -ForegroundColor Cyan
+    Write-Host (Get-AzurText "`nDetails saved to: $OutCsv" "`n記録の保存先：$OutCsv") -ForegroundColor Cyan
 }
 
-Write-Host "`n===== Summary =====" -ForegroundColor Yellow
+Write-Host (Get-AzurText "`n===== Summary =====" "`n===== 集計結果 =====") -ForegroundColor Yellow
 foreach ($p in $roots) {
     $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
     $s = Get-DirStats $p
     $d = $s.Bytes - $baseline[$key].Bytes
-    Write-Host ("[{0}] start {1} -> end {2}, new writes {3}, currently {4} files" -f `
+    Write-Host ((Get-AzurText '[{0}] start {1} -> end {2}, new writes {3}, currently {4} files' '[{0}] 開始時 {1} → 終了時 {2}、増減 {3}、現在 {4} ファイル') -f `
         $key, (Format-MB $baseline[$key].Bytes), (Format-MB $s.Bytes), (Format-MB $d), $s.Count)
 }
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAnE0pleFn3nuoM
-# HN2tmVtxc9uZdfrodC2O0lX2rCIa76CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCbMsJfFdx4rPMA
+# NBRTJkJbQDZqAPeHGdSvHv88TNpu4qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -142,14 +142,14 @@ foreach ($p in $roots) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCB5I/Iu/5WpQNyzdJGPdgPB
-# t9E9cKfWMsTFkNHdRjqmpTANBgkqhkiG9w0BAQEFAASCAYAxiyKZZXCtWDIlZQYX
-# MKSc0u87208LKS0cifYL3xyVaWjDZztE0dLWT2YtQVIrL9N9M44lHVz4hjYD41XG
-# SalO5wIpTCtW+McTUsc3P5kqPe1dveEoXIIauAHWsdZEpSYVI3/KyEIACP2OcJhB
-# d3hOG3TJLHbrH67tZffafBVgWy/IaBg9iz4ooQ4pXt3E6q+NuSWd5V2gWoNcRk7H
-# g/I+0hx3c8HHnpUS5Bic4OAVmYFq4uAlvlP9MjwMdQv5eZnFDB2FFlMtmvM6HNwF
-# /kzyUvPmfOv3FFPCcmEmvImHY+AyUdUK+FXi2g7AnZaG9XaWLCmHoaGA5/ezg+86
-# SYQzFG/A7Zi8NDkAvnv6kQrCaHNr/Wy0i83uLpz2KGQgz5Mnm+pb8yRhDbbKYW7l
-# D5MEbet/yZ61yg86g00o6OAlpcEePQg9LyrxjiSV6dBKHOBEtkO4QWUMXlCwwjxb
-# jo0fnGcQvf5XGKjtrqFU4Sw9PPQd02JLq1RritutDlEBJ80=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBjetWMAo5jL10/T7JNJ4wJ
+# FO6VqAY/m5PafULbDaXVRDANBgkqhkiG9w0BAQEFAASCAYC4gYLol8gmaNWxD3dT
+# UbkC0j3MINcvfRNENiI7+V7XRzSCTPen7oIZ5jgw1DruHHdc2HWJRij7ZiakEvjs
+# NEzYWrrCSQ0WeWFkwygfVpWUFlDrmTnOTYai8DwKr+myHdD+hSIDT43RFnQ+7A86
+# XT9eVbWcA11ZDrgxzOBi+sd59rAOuBvAedqyqSrwU3wyLNR/ZBw7mlpZajtOjaE9
+# Rxm/t02SwnPl/qZWaPKHEmTg1z+OmEDFrhBc4OeQciLbzDsBR2MvtuifbU+J5hXw
+# 5WHzdrMd8xayACFaHBpe1zW7483V61lkXoOVeBL5hab5xiJNQTcwTm9n6VJSsvjY
+# KY6FCalkSZQT3qrHLoXdBbnBt35ffxlKo8Maj3W2XauGAPY0NUVHS47hmDb+pWfM
+# 0UEtHLODvKVjpMXbOiS7ujcL2e+3l3gq1emRBuBwogttynwmOxrcnUJwbGndkI1x
+# 0jrF3jwj9IjyZ8o/DmxGxl61cCZqRo+2zVUycEiMaqt7Opk=
 # SIG # End signature block

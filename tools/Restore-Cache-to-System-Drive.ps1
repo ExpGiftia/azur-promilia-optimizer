@@ -20,7 +20,7 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '解除するログ
 $tasks | ForEach-Object { Write-Host "  $($_.TaskName)" }
 Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '移行先ドライブのファイルはそのまま残ります。' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '移轉目的地上的既有檔案會保留。' } else { 'Existing files on the destination drive will be kept.' }) })
 if (!$PSCmdlet.ShouldProcess('Azur Promilia', $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { 'キャッシュの保存先を復元' } else { $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '還原快取位置' } else { 'Restore local cache paths' }) }))) { return }
-if (!$ConfirmReset -and (Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { '請輸入半形 YES 繼續' } else { 'Type YES to continue' })) -cne 'YES') { return }
+if (!$ConfirmReset -and (Read-Host (Get-AzurText 'Type YES to continue' '復元するには、半角で YES と入力してください' '請輸入半形 YES 繼續')) -cne 'YES') { return }
 
 Invoke-AzurCacheLocked {
     if (@(Get-RunningGameProcesses).Count) {
@@ -32,11 +32,11 @@ Invoke-AzurCacheLocked {
     # If a task or link changed after the preview, show the new plan before writing.
     $before = @(@($links | ForEach-Object { "$($_.FullName)|$($_.Target)" }) + @($tasks | ForEach-Object TaskName) | Sort-Object)
     $now = @(@($currentLinks | ForEach-Object { "$($_.FullName)|$($_.Target)" }) + @($currentTasks | ForEach-Object TaskName) | Sort-Object)
-    if (($before -join [char]0) -ne ($now -join [char]0)) { throw 'Restore plan changed. Run the preview again.' }
+    if (($before -join [char]0) -ne ($now -join [char]0)) { throw (Get-AzurText 'Restore plan changed. Run the preview again.' '復元の対象が変わりました。もう一度プレビューをご確認ください。') }
     $undo = [Collections.Generic.Stack[object]]::new()
     try {
         foreach ($task in $currentTasks) {
-            if ($task.State -eq 'Running') { throw "Task is running: $($task.TaskName)" }
+            if ($task.State -eq 'Running') { throw (Get-AzurText "Task is running: $($task.TaskName)" "実行中のタスクがあります：$($task.TaskName)") }
             $xml = Export-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath -ErrorAction Stop
             Unregister-ScheduledTask -InputObject $task -Confirm:$false -ErrorAction Stop
             $undo.Push(@('task',$task.TaskName,$xml))
@@ -55,7 +55,7 @@ Invoke-AzurCacheLocked {
                 } else {
                     New-Item -ItemType Junction -Path $op[1] -Target $op[2] -ErrorAction Stop | Out-Null
                 }
-            } catch { Write-Warning "Restore rollback $($op[1]): $_" }
+            } catch { Write-Warning (Get-AzurText "Restore rollback $($op[1]): $_" "元に戻せなかった項目があります（$($op[1])）：$_") }
         }
         throw
     }
@@ -66,8 +66,8 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBl8qwC7fg8ieoU
-# y6UPKIKWz07olX5d1sfrOzVVPggCBKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCC0fMiCQUh47Xd1
+# bm4kFlvxEEgNMR+zHAaK0HiIUNMKlKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -94,14 +94,14 @@ Write-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP') { '次回のゲーム
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAlG4/b6sJmt5Fohkq9R1je
-# OXMWtc8mUyqUQSvgaOgp0zANBgkqhkiG9w0BAQEFAASCAYCfSQH6DkpYoCyCTKOf
-# /Ttu8mJJTudCicDZRT0B3eM8epWBYjxnImEESncgajGnTmJ1lzzAlOrIyQDExob3
-# QhRsXIynJ2J4U6oAsdVMv2ofZXBOo6eqGCwzLX6v98i4mJFI76fuOM3uWaXbHq/E
-# XUW91ASNzyqu0zv6bFsYUIR+fRFhmRLpv8pzFEhw1aKcJrWDUJnD2uhEKQC7HlAa
-# G1d+ig3mKp8mIEdJdbewfqeU0jJAwJiUBYAZV7Yroqm1oYs9yI8zSnQ9wX2fRk4S
-# 9NXbY3IRsxNvbalYIXOL25rVGoBuYkxPGARViVjfvwj+vJaEOj6M3Pihx3aww3yB
-# iZiiadr6qedP9pto4H304HaGBDcHBmWU2bAsIs1J7Ox+WRGDBPmnE7XPQbc9Xzb2
-# XUYJVlJ2KcfiUYRUs15gF5y7laSjkhAOqC4y7u2kFft8qSru8pRbt/s9PNmZ8Eu5
-# +9hQn1BspM6H/utth8dGazK12rBN7t9GaEiKR5+HRuNy9eE=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDC3yeF4fThy2vLvBF9JCEK
+# Vh37PV1EXpGLVGvo4jCSXDANBgkqhkiG9w0BAQEFAASCAYCY8N/0ZxQ3DtLTSbO/
+# hqPqmnqKMW44Y1qnFukOnwi18igxijDNU1MYqCElAec16QSMaLhvbvQ8Vu8zr83/
+# KIf7+vCV5e3W8t6YpNBC8XaaloHNmDWoTzAx0hdFLBMIY4xx6GUyeym4se43n9lS
+# 3ruAyj6a1KAf5FykH9ici2KdWomWipi7oNSSOy6CQrE5b9tDI673QzDMdmi/eaq+
+# TBaL95DMONj1PXd0mLmEpEoCgJo+VxG5AwaiVx4OYXD1hJn/YNKaM5ou1gnxpzZr
+# 45gQIJc3dvY1IQ4q3kpUoiMwUMw6G7ysEp7Y+NNT3mxTWa8k60e1/PhFfeQLdYH5
+# fGwhUmcgwtkLjhHMQZ7nkFW8m7/NS2XnP4Zro25FS4Yjyl3pzfKdyPM97Skoopj/
+# u5319MD5IMZqLzM/LkNB7xhESoaPwrrqm5/R+68ju1MGEK5f8F3H6vL9yGhBKW+c
+# yY6g8s/fXIpdzHcIAGAgkwCewIhLe0ES80i/IBJMBGGajaM=
 # SIG # End signature block

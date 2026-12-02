@@ -1,4 +1,6 @@
-﻿# Internal cache operations shared by the script entry points.
+﻿. (Join-Path $PSScriptRoot 'Azur-Language.ps1')
+
+# Internal cache operations shared by the script entry points.
 function Get-AzurGameRoots([bool]$AllServers) {
     foreach ($name in 'manjuu\AzurPromilia','manju\AzurPromilia') { Join-Path $env:TEMP $name }
     if (!$AllServers) { return }
@@ -15,7 +17,7 @@ function Get-AzurRedirect($Path) {
         if ($candidate -eq $parent -and (Split-Path -Leaf $parent) -notin 'manjuu','manju','YostarJP') { continue }
         $item = Get-Item -LiteralPath $candidate -Force -ErrorAction SilentlyContinue
         if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            if ($item.LinkType -ne 'Junction' -or !$item.Target) { throw "Unsupported redirect: $candidate" }
+            if ($item.LinkType -ne 'Junction' -or !$item.Target) { throw (Get-AzurText "Unsupported redirect: $candidate" "未対応の再解析ポイントです：$candidate") }
             return $item
         }
     }
@@ -41,14 +43,14 @@ function Get-AzurRestoreLinks($Paths) {
             $target = @($link.Target)[0]
             $other = Get-ChildItem -LiteralPath $target -Force -ErrorAction Stop |
                 Where-Object Name -ne (Split-Path -Leaf $path) | Select-Object -First 1
-            if ($other) { throw "Shared publisher junction: $($other.FullName)" }
+            if ($other) { throw (Get-AzurText "Shared publisher junction: $($other.FullName)" "ほかのファイルと共有するジャンクションのため、復元を中止しました：$($other.FullName)") }
         }
         $link
     }
 }
 
 function Get-AzurShaderFiles($Directory, [bool]$Active = $false, [int]$Depth = 0) {
-    if ($Depth -gt 60) { throw "Cache directory nesting limit: $Directory" }
+    if ($Depth -gt 60) { throw (Get-AzurText "Cache directory nesting limit: $Directory" "キャッシュのフォルダー階層が深すぎます：$Directory") }
     foreach ($item in Get-ChildItem -LiteralPath $Directory -Force -ErrorAction Stop) {
         $shader = $item.PSIsContainer -and $item.Name -eq 'ShaderProgramCodeCache'
         if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -and !($shader -and $item.LinkType -eq 'Junction')) { continue }
@@ -72,14 +74,18 @@ function Invoke-AzurCleanFiles($Paths, [bool]$Preview, [bool]$Chinese) {
             foreach ($file in $files) {
                 $bytes += $file.Length
                 if ($Preview) { continue }
-                if ($file.IsReadOnly) { throw "Read-only cache file: $($file.FullName)" }
+                if ($file.IsReadOnly) { throw (Get-AzurText "Read-only cache file: $($file.FullName)" "読み取り専用のキャッシュファイルです：$($file.FullName)") }
                 $pending = $file.FullName + '.' + [guid]::NewGuid().ToString('N') + '.pending'
                 [IO.File]::Move($file.FullName,$pending)
                 $staged.Add(@($pending,$file.FullName))
             }
             $count += $files.Count
             $total += $bytes
-            $action = if ($Preview) { if ($Chinese) {'预览'} else {'Preview'} } else { if ($Chinese) {'已清理'} else {'Cleared'} }
+            $action = if ($Preview) {
+                if ($Chinese) { '预览' } else { Get-AzurText 'Preview' 'プレビュー' '預覽' }
+            } else {
+                if ($Chinese) { '已清理' } else { Get-AzurText 'Cleared' '削除済み' '已清理' }
+            }
             $rows.Add([pscustomobject]@{Path=$path;Exists=$exists;IsJunction=[bool]$redirect;Files=$files.Count;Bytes=$bytes;Action=$action})
         }
         foreach ($pair in $staged) { [IO.File]::Delete($pair[0]) }
@@ -100,7 +106,7 @@ function Assert-AzurPhysical($Path) {
     $dir = [IO.DirectoryInfo]::new($Path)
     while ($dir) {
         $item = Get-Item -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue
-        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Linked destination: $($dir.FullName)" }
+        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw (Get-AzurText "Linked destination: $($dir.FullName)" "移行先に別のリンクが含まれています：$($dir.FullName)") }
         $dir = $dir.Parent
     }
 }
@@ -108,7 +114,7 @@ function Assert-AzurPhysical($Path) {
 function New-AzurTrackedDirectory($Path,$Undo) {
     if ([IO.Directory]::Exists($Path)) { return }
     $parent = [IO.Directory]::GetParent($Path)
-    if (!$parent) { throw "Unavailable volume: $Path" }
+    if (!$parent) { throw (Get-AzurText "Unavailable volume: $Path" "ドライブを使用できません：$Path") }
     New-AzurTrackedDirectory $parent.FullName $Undo
     [void][IO.Directory]::CreateDirectory($Path)
     $Undo.Push(@('rmdir',$Path))
@@ -126,7 +132,7 @@ function Move-AzurTree($Source,$Target,$Undo) {
     Assert-AzurPhysical $Target
     New-AzurTrackedDirectory $Target $Undo
     foreach ($item in Get-ChildItem -LiteralPath $Source -Force -ErrorAction Stop) {
-        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Nested redirect: $($item.FullName)" }
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw (Get-AzurText "Nested redirect: $($item.FullName)" "移行対象に別のリンクが含まれています：$($item.FullName)") }
         $to = Join-Path $Target $item.Name
         if ($item.PSIsContainer) { Move-AzurTree $item.FullName $to $Undo }
         else {
@@ -142,7 +148,7 @@ function Invoke-AzurMoveGameRoots($Paths,$TargetDir) {
     $target = [IO.Path]::GetFullPath($TargetDir).TrimEnd('\')
     $temp = [IO.Path]::GetFullPath($env:TEMP).TrimEnd('\')
     if ($target.Length -le 3 -or $target.StartsWith('\\') -or ($target+'\').StartsWith($temp+'\',[StringComparison]::OrdinalIgnoreCase) -or
-        ($temp+'\').StartsWith($target+'\',[StringComparison]::OrdinalIgnoreCase)) { throw "Invalid cache destination: $target" }
+        ($temp+'\').StartsWith($target+'\',[StringComparison]::OrdinalIgnoreCase)) { throw (Get-AzurText "Invalid cache destination: $target" "キャッシュの移行先を使用できません：$target") }
     Assert-AzurPhysical $target
     $undo = [Collections.Generic.Stack[object]]::new()
     $rows = [Collections.Generic.List[object]]::new()
@@ -155,7 +161,7 @@ function Invoke-AzurMoveGameRoots($Paths,$TargetDir) {
             $link = Get-AzurRedirect $path
             if ($link) {
                 $expected = if ($link.FullName -eq $path) { $to } else { Split-Path -Parent $to }
-                if ((@($link.Target)[0]).TrimEnd('\') -ne $expected) { throw "Junction points elsewhere: $($link.FullName)" }
+                if ((@($link.Target)[0]).TrimEnd('\') -ne $expected) { throw (Get-AzurText "Junction points elsewhere: $($link.FullName)" "ジャンクションが別の保存先を指しています：$($link.FullName)") }
                 New-AzurTrackedDirectory $to $undo
             } else {
                 New-AzurTrackedDirectory $to $undo
@@ -164,7 +170,7 @@ function Invoke-AzurMoveGameRoots($Paths,$TargetDir) {
                 [void](New-Item -ItemType Junction -Path $path -Target $to -ErrorAction Stop)
                 $undo.Push(@('rmdir',$path))
             }
-            if (![IO.Directory]::Exists($to) -or ![IO.Directory]::Exists($path)) { throw "Redirect verification failed: $path" }
+            if (![IO.Directory]::Exists($to) -or ![IO.Directory]::Exists($path)) { throw (Get-AzurText "Redirect verification failed: $path" "移行後の保存先を確認できませんでした：$path") }
             $rows.Add([pscustomobject]@{Path=$path;Target=$to;State='OK'})
         }
     } catch {
@@ -176,7 +182,7 @@ function Invoke-AzurMoveGameRoots($Paths,$TargetDir) {
                     'mkdir' { [void][IO.Directory]::CreateDirectory($op[1]) }
                     'rmdir' { [IO.Directory]::Delete($op[1],$false) }
                 }
-            } catch { Write-Warning "Cache rollback $($op[1]): $_" }
+            } catch { Write-Warning (Get-AzurText "Cache rollback $($op[1]): $_" "キャッシュを元に戻せませんでした（$($op[1])）：$_") }
         }
         throw
     }
@@ -188,7 +194,7 @@ function Invoke-AzurCacheLocked([scriptblock]$Action) {
     $held = $false
     try {
         try { $held = $gate.WaitOne(0) } catch [Threading.AbandonedMutexException] { $held = $true }
-        if (!$held) { throw 'Another optimizer operation is running.' }
+        if (!$held) { throw (Get-AzurText 'Another optimizer operation is running.' 'ほかの操作が完了してから、もう一度お試しください。') }
         & $Action
     } finally {
         if ($held) { $gate.ReleaseMutex() }
@@ -199,8 +205,8 @@ function Invoke-AzurCacheLocked([scriptblock]$Action) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBYdCi7sVQ5vDtg
-# RuhdZ91depnjocXL5SCi5pt4a9RcoKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCJXcKsGo/JdiLG
+# zem5K4a2/XGjhSitCtEfqUtT5+ODl6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -227,14 +233,14 @@ function Invoke-AzurCacheLocked([scriptblock]$Action) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCUXqUgPIF0m7Foxd5v1pgW
-# jcIRSUFX0qIljQ+0owpe8zANBgkqhkiG9w0BAQEFAASCAYCZaJF8wyglpH8My9Dh
-# kr2rAlG8TOWW98GD4mPC1GjKVWUsUqks5Ugyv3XBpJqfg+Hs4TNVPRaTHBo583bD
-# 1zpbuuzRfagSHrGd6F31r3d7neHKX0n586gbHj8AEz3iV6Hq+YiuS4T1NsB7+DcD
-# YKq5py7MgcPzIQio6Xxtd123GDEF2WpSUvlo0U8bT+IqkVlcgchyUfiSh8PEMDGs
-# ARN3jK2XnMqSrkwjh21VhrEwbjUzQ2+vZW6oE0q7odCOlF3z+1CMqwvBJtOjnWEi
-# MKXUG02kD6fH+E9IaNNpPiHl/g8QTNmaq4Qgh4Y4I1clJr8ASsBzDEWjpxPNP9oR
-# fM//FERUoTAtDMde3FMFdWecX6wewxYnG7Kz2HWRh53QfJIYV0cGRCrGgLMgtGgQ
-# TMtgFJhhgqbnXWuwHKf9bOu1EX/jFuHwXLI9zN3+t2JKUT3km5axlwpEsH0e6rxn
-# uCFzQvHmVY6jzSjmADuu7mx+2RZ5Gh1p3bCfrRwTVe5du54=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDhYW0T7cuOjYT1pNeHrSPi
+# w1gP1IZqU4292DdIoqiqUTANBgkqhkiG9w0BAQEFAASCAYBKcpQGKAF9MvleVobS
+# Uqh79moBz44IFJAvrP0Jl36okLmjTPeX6HvnnmIEYznqWV/9ovmo9sQJZG0hwgyl
+# Jn7OaLpMJVbOuW/0A2GLIPTD8ybZF2uDLorNrDcQ20u2EyF9MYTzAPODLBeDxLzI
+# fVp+huMLqE7jhmcx0RHovwPKu/rNcjpy7JkrVPk5hw3w6D86QlAZhoihBOQwglHJ
+# bsM2z/B6i/DW25AyRO9Bwv7V8Z4+hxqjDgVrHFVUxY/mcvBuIE3AQG5FwmsjEOxr
+# 73e14ddecivD0nzGAcLqdadAhZgte2lONes2aztzmTSh3FTzb9CQHMPHpWVcuT/A
+# 4E/KxUWXt1v3uNn/A5KPP4NB4Xom4cV7o0lqphRCwjCfcxB7VuUWmtUNoWrOZgxG
+# ylc+O0CBac1yvGVB+VJpfqg9DSpQJBl4su9scOQ5fU3Rx/K4gTnawYQ1nesVKCZ4
+# 3zwhuMvIb6shwQ13Ei6w7mj/ycOTtqwaeTs3o4A9ZkdXQJs=
 # SIG # End signature block

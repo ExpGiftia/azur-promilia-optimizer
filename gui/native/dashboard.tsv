@@ -50,7 +50,7 @@ interval	Sampling interval (s)	記録間隔（秒）	取樣間隔（秒）	采�
 csvDir	CSV output folder	CSV の出力先	CSV 輸出資料夾	CSV 保存目录
 waitExit	Wait for game exit before moving cache	終了を待ってキャッシュを移行	等遊戲結束再移轉快取	等游戏退出后迁移缓存
 forceOnce	Force next cleanup or move while game runs	次回のみゲーム起動中の削除・移行を許可	僅下次允許在遊戲執行時清理或移轉	仅下次允许在游戏运行时清理或迁移
-preLaunch	Preview cleanup before launching	起動前に削除対象を確認	啟動前僅預覽快取清理	启动前仅预览缓存清理
+preLaunch	Preview cleanup before launching	起動前は削除せずに対象を確認	啟動前僅預覽快取清理	启动前仅预览缓存清理
 noWait	Power plan only	電源プランのみ変更	只切換電源計畫	仅切换电源计划
 detect	Installation and system report	インストール先・システム情報	安裝位置與系統報告	安装与系统检测报告
 restorePreview	Preview restore	復元内容を確認	預覽還原內容	预览还原内容

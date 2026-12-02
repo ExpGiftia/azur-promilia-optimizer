@@ -179,7 +179,7 @@ function Get-AzurSuggestionTarget {
 function Invoke-AzurCacheCleanup {
     param([switch]$DryRun, [switch]$Force)
     Invoke-AzurCacheLocked {
-        if (!$DryRun -and !$Force -and @(Get-RunningGameProcesses).Count) { throw 'Close the game and launcher before continuing.' }
+        if (!$DryRun -and !$Force -and @(Get-RunningGameProcesses).Count) { throw (Get-AzurText 'Close the game and launcher before continuing.' 'ゲームとランチャーを終了してから、もう一度お試しください。') }
         Invoke-AzurCleanFiles @(Get-AzurCachePaths) ([bool]$DryRun) $false
     }
 }
@@ -189,9 +189,9 @@ function Invoke-AzurCacheCleanup {
 function Invoke-AzurJunctionMigrate {
     param([string]$TargetDir, [switch]$Force)
     if (!$TargetDir) { $TargetDir = Get-AzurSuggestionTarget }
-    if (!$TargetDir) { throw 'Specify -TargetDir.' }
+    if (!$TargetDir) { throw (Get-AzurText 'Specify -TargetDir.' '-TargetDir で移行先のフォルダーを指定してください。') }
     Invoke-AzurCacheLocked {
-        if (!$Force -and @(Get-RunningGameProcesses).Count) { throw 'Close the game and launcher before continuing.' }
+        if (!$Force -and @(Get-RunningGameProcesses).Count) { throw (Get-AzurText 'Close the game and launcher before continuing.' 'ゲームとランチャーを終了してから、もう一度お試しください。') }
         Invoke-AzurMoveGameRoots @(Get-AzurCachePaths) $TargetDir
     }
 }
@@ -254,7 +254,7 @@ function Restore-AzurPowerPlan {
     if (-not $target) { $target = '381b4222-f694-41f0-9685-ff5bb260df2e' }
     $null = powercfg /setactive $target 2>&1
     $active = Get-AzurActiveScheme
-    if ($LASTEXITCODE -ne 0 -or $active -ine $target) { throw "Unable to restore power plan $target" }
+    if ($LASTEXITCODE -ne 0 -or $active -ine $target) { throw (Get-AzurText "Unable to restore power plan $target" "電源プラン $target を復元できませんでした。") }
     if ($StateFile -and (Test-Path -LiteralPath $StateFile)) { Remove-Item -LiteralPath $StateFile -ErrorAction Stop }
     return $active
 }
@@ -264,8 +264,8 @@ Export-ModuleMember -Function *
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCALQKxISI5vNhaw
-# jyabUHK3wTalaAKKbOuRevSiwpw+EaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBkM4tX6GLJJsKX
+# UE2GNSAvuHpLC2trj34Tk+BpKSZDP6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -292,14 +292,14 @@ Export-ModuleMember -Function *
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAWKn/GXytO4JOHvfQZ4kFl
-# qqLOFDh7UXTOU+cHWjTc6TANBgkqhkiG9w0BAQEFAASCAYAHFTUZI042lEkBj23+
-# AKLxmD9Ed6/fdY1WHY+QKy0o90lYYWt5HGr9jGfa87tdzzOnVwL5bt5xpEArOzfp
-# 0oVoLRvqwk9bT2c2nX/ew9aCAsqbJ14XjQfmWYpTD5VDN45X6zvnblPMNDj66pBh
-# OmEAV3VhxlaTwnvtTFwrbPWmDGtSR0rl6sZwKpT8pCsXRWqUUXIC+Rd3AalI5v+3
-# 0ipGXl4GB2/PWY2+Ca1u4wkVu8BB8IYePSDD58L2ReR2ktxMsb3GSzOD4TGUGyG0
-# 1TKCcr9unBtqMPHdt4JCtoddBh9diP2DcjLwL519oDMp429nBKAZ59DByAo1TYpl
-# FKxzm0DktYyMRqSCnH72DUR7x8qCalLhFOle22OGg0UlI0qeI1HNtDqgCjW9VgOQ
-# GgXmwPbgEuU9qVaZ+C6lB2X9dnMiL9FijMv/+sOPpbTaWENezaA65MLesJZ1c65j
-# rrBZIHE6HWGr3llPcf4EzY4TndsJ1Il3aro3KPSFFmWA914=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAP43ohtYxArWBWYYOIBXw7
+# iwTcKRsSJwVVzL0Z7navIzANBgkqhkiG9w0BAQEFAASCAYA+BgPX83FoVfWGQEh1
+# asKUV8CW245SWYx6n1rIk8QsLftaJ2TyuwDzdUuLoY5e4yOLMbKjHKDZcBbUaeLh
+# EIdrjPpR3LQuDRub+MNLMeK7GvMDZ1oBpRG4eRtT/ziKJns2nTLWRbohfNwIdibX
+# kPtqDAFwhpmCcAbP8fR9kO5wmBw8RIP5LROB6JuZ95lWSzz8OODieQ0Zx7EuWc5s
+# KDilr0NCnzCkOEFBts6vNvp8gsHPa3yex+LbUAmkvOC6pA+8fkbHrV5XAcNRUHos
+# hi6HHVOOhKtEeL3ZZSgI/lcUjPSIljnisItqNDwgLSbU/ZKm4fDG4OHAi0xU4bjP
+# p/06hfkRzA+jbSAaUaRzsfNy6MBW5+GRzBPYPuYUryxdaEz/CRXb258aFvqyAkRF
+# t8cyC7kgy4dhS8ykUSM3qVXAFf5rYhaZPUtnCbwnT5eynFxgzhvxcRJaHvMe/uCx
+# 1tGOBCNdsb6Yk2S5HTiIv/P3Trj6isCctbSwAkO7g3TSYGQ=
 # SIG # End signature block

@@ -33,19 +33,19 @@ param(
 $ErrorActionPreference = 'Continue'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
-Write-Host "===== Azur Promilia (JP / KR / TW) - Cache Cleaner =====" -ForegroundColor Cyan
+Write-Host (Get-AzurText '===== Azur Promilia (JP / KR / TW) - Cache Cleaner =====' '===== アズールプロミリア（日本・韓国・台湾版）キャッシュの削除 =====') -ForegroundColor Cyan
 
 # ---------- Detect client (display only) ----------
 $clients = @(Get-AzurClients)
 if ($clients.Count -gt 0) {
-    Write-Host "`nDetected game client:" -ForegroundColor Cyan
+    Write-Host (Get-AzurText "`nDetected game client:" "`n検出したゲームクライアント：") -ForegroundColor Cyan
     foreach ($c in $clients) {
         Write-Host ("  [{0}] {1}" -f $c.Label, $c.InstallDir)
-        if ($c.ExePath)      { Write-Host ("       game:    {0}" -f $c.ExePath) }
-        if ($c.LauncherPath) { Write-Host ("       launcher:{0}" -f $c.LauncherPath) }
+        if ($c.ExePath)      { Write-Host ((Get-AzurText '       game:    {0}' '       ゲーム：{0}') -f $c.ExePath) }
+        if ($c.LauncherPath) { Write-Host ((Get-AzurText '       launcher:{0}' '       ランチャー：{0}') -f $c.LauncherPath) }
     }
 } else {
-    Write-Host "`nClient not detected in registry/common locations (cleaning is unaffected - it only targets the %TEMP% cache dir)." -ForegroundColor DarkYellow
+    Write-Host (Get-AzurText "`nClient not detected in registry/common locations (cleaning is unaffected - it only targets the %TEMP% cache dir)." "`nクライアントは見つかりませんでした。%TEMP% 内の対象キャッシュは引き続き確認できます。") -ForegroundColor DarkYellow
 }
 
 # ---------- Running check ----------
@@ -53,18 +53,18 @@ $running = @(Get-RunningGameProcesses)
 if ($running.Count -gt 0) {
     $running | Select-Object -First 3 Id, ProcessName, Path | Format-Table -AutoSize | Out-Host
     if (-not $Force -and -not $DryRun) {
-        Write-Host "Game/launcher is still running. Exit the game first (or use -Force)." -ForegroundColor Red
+        Write-Host (Get-AzurText 'Game/launcher is still running. Exit the game first (or use -Force).' 'ゲームとランチャーを終了してください。強制的に続行する場合は -Force を指定します。') -ForegroundColor Red
         exit 1
     }
     if (-not $Force) {
-        Write-Host "Game is running - preview only, nothing will be deleted." -ForegroundColor Yellow
+        Write-Host (Get-AzurText 'Game is running - preview only, nothing will be deleted.' 'ゲームを検出しました。プレビューではファイルは削除されません。') -ForegroundColor Yellow
     } else {
-        Write-Host "Game is running and -Force was given, attempting cleanup anyway..." -ForegroundColor Yellow
+        Write-Host (Get-AzurText 'Game is running and -Force was given, attempting cleanup anyway...' '-Force が指定されたため、ゲームの起動中にキャッシュの削除を試みます。') -ForegroundColor Yellow
     }
 }
 
 # ---------- Clean ----------
-Write-Host "`nCache directory (auto-detected):" -ForegroundColor Cyan
+Write-Host (Get-AzurText "`nCache directory (auto-detected):" "`n検出したキャッシュの保存先：") -ForegroundColor Cyan
 $rows = @(Invoke-AzurCacheCleanup -DryRun:$DryRun -Force:$Force)
 $total = $rows | Where-Object { $_.Path -eq '(total)' } | Select-Object -First 1
 
@@ -72,18 +72,18 @@ foreach ($r in $rows) {
     if ($r.Path -eq '(total)') { continue }
     $mb = [math]::Round($r.Bytes / 1MB, 1)
     if (-not $r.Exists) {
-        Write-Host ("  [skip] {0} (does not exist)" -f $r.Path) -ForegroundColor DarkGray
+        Write-Host ((Get-AzurText '  [skip] {0} (does not exist)' '  [対象なし] {0}') -f $r.Path) -ForegroundColor DarkGray
     } else {
         $color = if ($r.Action -like '*junction kept*') { 'Green' } else { 'Yellow' }
-        Write-Host ("  [{0}] {1} -> {2} files / {3} MB" -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor $color
+        Write-Host ((Get-AzurText '  [{0}] {1} -> {2} files / {3} MB' '  [{0}] {1} → {2} ファイル / {3} MB') -f $r.Action, $r.Path, $r.Files, $mb) -ForegroundColor $color
     }
 }
 
 Write-Host ""
 if ($DryRun) {
-    Write-Host ("Preview total: {0} files / {1:N1} MB (nothing deleted)" -f $total.Files, ($total.Bytes / 1MB)) -ForegroundColor Yellow
+    Write-Host ((Get-AzurText 'Preview total: {0} files / {1:N1} MB (nothing deleted)' '削除対象：{0} ファイル / {1:N1} MB（プレビューのみ）') -f $total.Files, ($total.Bytes / 1MB)) -ForegroundColor Yellow
 } else {
-    Write-Host ("Cleanup finished: {0} files / {1:N1} MB processed." -f $total.Files, ($total.Bytes / 1MB)) -ForegroundColor Green
+    Write-Host ((Get-AzurText 'Cleanup finished: {0} files / {1:N1} MB processed.' '削除が完了しました：{0} ファイル / {1:N1} MB') -f $total.Files, ($total.Bytes / 1MB)) -ForegroundColor Green
 }
 
 # ---------- Free space of relevant drives ----------
@@ -101,14 +101,14 @@ foreach ($p in (Get-AzurCachePaths)) {
 }
 foreach ($d in $drives | Select-Object -Unique) {
     $ps = Get-PSDrive -Name ($d -replace ':', '') -ErrorAction SilentlyContinue
-    if ($ps) { Write-Host ("{0} drive free space: {1:N1} GB" -f $d, ($ps.Free / 1GB)) -ForegroundColor DarkGray }
+    if ($ps) { Write-Host ((Get-AzurText '{0} drive free space: {1:N1} GB' '{0} ドライブの空き容量：{1:N1} GB') -f $d, ($ps.Free / 1GB)) -ForegroundColor DarkGray }
 }
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDqXMQqexs9zuwy
-# hGQl3jZUPtcZt12gcjpBAi+BEo1X6KCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBKNZLbmvWkwip/
+# x6lFRLa2GGpIjcfl1IZ9ppG7QKNYJ6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -135,14 +135,14 @@ foreach ($d in $drives | Select-Object -Unique) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDHIgz/Bobj0zQF+AEeLdCL
-# hQ+/H1F8Ck+0RTHeITqQhjANBgkqhkiG9w0BAQEFAASCAYDL1DqVbR/5VSC9vftn
-# kNj9TzYaIQjZxG6AP3/7skknYNQ/F3h5nmnemeY1wxoSwuhEloLU7jt9ohKsBmZa
-# npIi0s+Gs/5oFEdQuOiDHa4Z/XKolvqhKCtfLXxTQavNbdjKgIbMBflbgRANnyaI
-# 5xEfWbsszO/L1/BTyMKQ9yra7xLxBOx2iwJifuYfvIQxGFu4p4O/Jsi8SyoA83Iy
-# rAYBJZyvfTocCmJbQF+3k8CoVdGVVK9FF6Dfq0U4FHoZFqb5AfrDNEIV0Giie1Cp
-# Oofo+OLMCvCp5fYXrZUhI8fDAdMeQWiNsw2GLPryaS0pkdTy4zre2nINVjMbk5xr
-# Tvd7gzRT0qlBf462qJ9Kxly8oLPDvfCGR5jfRbBG6zk17I5KSv4YBAfCHxS0ogOP
-# sQNsyS5mIIt7dK6n6EpsSam7gI2b32XXb25j8LfYdEaW2Gxmd3wLlk/P/C4MMKxl
-# ym+5Q+JwOfC7P4GQ4Zt68ZIvPNsY1xtEO9Hxg0TVGtbEOUc=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCMOC334kFQMzmOFktCdhDx
+# JhCay0YP0Hq08W0SHoqNpDANBgkqhkiG9w0BAQEFAASCAYC94y8TfRuavR0+sX0C
+# yHfTph9coKsX9Nr/jp0hXEIPj1CPwenXwtXmK4ALrgeQ1dDKrpbyD6FGapk/bLKw
+# hG5oFP4grxU5kd4HZare3KK2+3yFTE3GnCfsi7MG66mZcPbP4KF7symbsuBtlBpH
+# bqsXpUt9/2JwRiYg+2kqlP2lDud++LwKQ1d7J2O0qZMgMGpmDs8mDeZnDrCSeFem
+# dgAacDVoiub9xHiXMSu6ndm87WNswWHdF4kIdJqa6FOKx0CUwGyx7Afe1eppBI32
+# pwV0rJA2k5fS6OgD3MB2cc7Yj7mj9TrsRfciGtfuBwNyqcTapl1t7dRHsaVmA5/y
+# cjbeLBF3iPff2SElsu6EZwlgUmYlhs9EXp3PxabfevOun7Fe+sbU8ChMhmTz1pFk
+# fgact/baNQAZ2wnKXeQwzfMiRzB7u71JKm3i+Q5CO15HYDZVOVYgaOt358v1xrzo
+# zuWZY0oFE/QlIZ94zkCNsp+1IfEIo0CoGQIXkpty688dj1g=
 # SIG # End signature block

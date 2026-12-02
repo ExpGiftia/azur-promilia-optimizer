@@ -39,7 +39,7 @@ function Write-Log {
 function Do-Heal {
     param([string]$Dir)
     if (-not $Dir) { $Dir = Get-AzurSuggestionTarget }
-    if (-not $Dir) { Write-Log 'ERROR could not determine target directory'; return $false }
+    if (-not $Dir) { Write-Log (Get-AzurText 'ERROR could not determine target directory' '移行先を特定できませんでした。'); return $false }
 
     $before = @()
     $after = @()
@@ -63,27 +63,27 @@ function Do-Heal {
 
     $b = $before -join '; '; $a = $after -join '; '
     if ($a -match 'real-dir|missing') {
-        Write-Log "FIX FAILED | before: $b | after: $a"
+        Write-Log (Get-AzurText "FIX FAILED | before: $b | after: $a" "修復に失敗しました。変更前：$b / 変更後：$a")
         return $false
     }
-    $action = if ($b -eq $a) { 'no change' } else { 'repaired' }
-    Write-Log "$action | before: $b | after: $a"
+    $action = if ($b -eq $a) { (Get-AzurText 'no change' '変更なし') } else { (Get-AzurText 'repaired' '修復済み') }
+    Write-Log (Get-AzurText "$action | before: $b | after: $a" "$action / 変更前：$b / 変更後：$a")
     return $true
 }
 
 if ($Status) {
-    "Scheduled task '$TaskName':"
+    (Get-AzurText "Scheduled task '$TaskName':" "登録タスク：$TaskName")
     $t = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($t) {
         $info = Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue
         [pscustomobject]@{ State = $t.State; LastRun = $info.LastRunTime; LastResult = $info.LastTaskResult } | Format-List | Out-Host
         $t.Triggers | Select-Object -First 1 | Format-List | Out-Host
-    } else { '  not installed (run -Install)' }
-    "`nCurrent junction state:"
+    } else { (Get-AzurText '  not installed (run -Install)' '  未登録です。登録するには -Install を指定してください。') }
+    (Get-AzurText "`nCurrent junction state:" "`n現在のジャンクションの状態：")
     foreach ($p in (Get-AzurCachePaths)) {
-        if (-not (Test-Path -LiteralPath $p)) { "  [missing]  $p"; continue }
-        if (Get-AzurRedirect $p) { "  [junction] $p -> $(@((Get-AzurRedirect $p).Target)[0])" }
-        else { "  [real dir] $p" }
+        if (-not (Test-Path -LiteralPath $p)) { (Get-AzurText "  [missing]  $p" "  [対象なし] $p"); continue }
+        if (Get-AzurRedirect $p) { (Get-AzurText "  [junction] $p -> $(@((Get-AzurRedirect $p).Target)[0])" "  [ジャンクション] $p → $(@((Get-AzurRedirect $p).Target)[0])") }
+        else { (Get-AzurText "  [real dir] $p" "  [フォルダー] $p") }
     }
     return
 }
@@ -91,23 +91,23 @@ if ($Status) {
 if ($Uninstall) {
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
     if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
-        'Uninstall failed (admin rights may be needed).'
+        (Get-AzurText 'Uninstall failed (admin rights may be needed).' '登録を解除できませんでした。管理者権限が必要な場合があります。')
     } else {
-        "Task '$TaskName' removed."
+        (Get-AzurText "Task '$TaskName' removed." "タスク $TaskName の登録を解除しました。")
     }
     return
 }
 
 if ($Heal) {
-    if (!(Do-Heal -Dir $TargetDir)) { throw "Cache repair failed. $Log" }
-    'Result logged to: ' + $Log
+    if (!(Do-Heal -Dir $TargetDir)) { throw (Get-AzurText "Cache repair failed. $Log" "キャッシュを修復できませんでした。ログ：$Log") }
+    (Get-AzurText 'Result logged to: ' 'ログの保存先：') + $Log
     Get-Content -LiteralPath $Log -Tail 2 -ErrorAction SilentlyContinue
     return
 }
 
 if ($Install) {
     if (-not $TargetDir) { $TargetDir = Get-AzurSuggestionTarget }
-    if (-not $TargetDir) { 'Cannot determine a target directory - use -TargetDir.'; return }
+    if (-not $TargetDir) { (Get-AzurText 'Cannot determine a target directory - use -TargetDir.' '移行先を特定できません。-TargetDir でフォルダーを指定してください。'); return }
 
     if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
         Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
@@ -124,26 +124,26 @@ if ($Install) {
     try {
         Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings `
             -Description 'Checks and rebuilds the Azur Promilia cache junction at logon, keeping the cache off the system drive' -ErrorAction Stop | Out-Null
-        "Installed task '$TaskName': auto-check 20 s after logon, target $TargetDir"
-        'Running a test now...'
+        (Get-AzurText "Installed task '$TaskName': auto-check 20 s after logon, target $TargetDir" "タスク $TaskName を登録しました。ログオンの 20 秒後に $TargetDir を確認します。")
+        (Get-AzurText 'Running a test now...' 'テストを実行しています。')
         Start-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
         Start-Sleep -Seconds 10
         $info = Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue
-        "Test run result code: $($info.LastTaskResult) (0 = success)"
+        (Get-AzurText "Test run result code: $($info.LastTaskResult) (0 = success)" "テストの終了コード：$($info.LastTaskResult)（0 は成功）")
         Get-Content -LiteralPath $Log -Tail 1 -ErrorAction SilentlyContinue
     } catch {
-        "Install failed: $($_.Exception.Message)"
+        (Get-AzurText "Install failed: $($_.Exception.Message)" "タスクを登録できませんでした。$($_.Exception.Message)")
     }
     return
 }
 
-'No action. Usage: -Install / -Uninstall / -Status / -Heal (see script header).'
+(Get-AzurText 'No action. Usage: -Install / -Uninstall / -Status / -Heal (see script header).' '操作を指定してください：-Install / -Uninstall / -Status / -Heal')
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAM9g8CTrpo2MWB
-# qQpRyevl7JWsXgqfwMxJVYXygCAxHKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCA0H1sNReNOKau
+# EK3uAngwg5Qk0hCYe/Xvbtmxo60Iq6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -170,14 +170,14 @@ if ($Install) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBpn0HDFi5/BMvBWvz4tbm0
-# 00VciOr+R2bgTGtfImrWsTANBgkqhkiG9w0BAQEFAASCAYBFIQ2BOH4QKr/fpA6Z
-# 9lCR4PBR0JUwE+Ol/5rlDrII5yyhivRn9KYNN+ZyaDSLxjIiIZY8ojjNrSP3q4La
-# /zBEdqdAcu3WU8j2rzUE0oSAXy9MGUvRmu9nZPwhRafF98Nj3tWZMzpj1MO7+sjI
-# rVOp7yyZc+Z3VB9HaK7LeO3dYehR6NqkWTI2EBSFP3kXSVv5iNFRmXCL6MudYJC/
-# q/2XICiTNbw1rKFEI5uWFYZeNUBwGHCdB1Aoby9CXmMGW00STvrrVendfhvwtnlW
-# g2803ixwk6VFB38TrFYZBqxZTUEjrn+K9ZlLQty5iphQyf/DQlmE2tyfMuJiR7KH
-# 1+j/SajzAez6WGYHNkRkVtROMQe9kaISnGdWwW5M+qYtwAL+BGNo1v4GVaufy/tH
-# 7btX4PaIEFkOyx1ImA8eCjpY/nfWxyDX1xnUhDG7IqkkTzJP10qfk/jnFayO8Kwp
-# qS3aXH9sDsB1nbysRQfl9km4nxvJsmYNxPYxIwyJ80j32V0=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAEqQVk+ftE2zxG78Zu98Qk
+# gsXsMxSha4Bho93y+IMFrzANBgkqhkiG9w0BAQEFAASCAYBkTukaClYaxcAvmVVQ
+# LKeltzFLIShp9UBodcflwDzyvKF4tOp2GNWVRv/xOTl9/PO1YW+hFNirlMGvJn52
+# qff49i2Y6CPm2V1xm6lRspLHs2X2r1g+Tuj0T3MHjzaolTUXHKyRYYq4WKVeIXVn
+# 1I18DliBGepioRB5fdcwsBA4PgUH2cHHFQzAdaQAsJqI3AaBxg0s1BKTn9zYSKuQ
+# MUL1P6+3aaJwlsCC/guMT36WEukDKHGYmhLyLhuBb6VgLi3hi735k5+h6UjD9vrD
+# /Ndfxm2JA42SGZabTc1e9tbfEk9+XAgmWCkXIdnqA5thf7v5+kMQ7N9p4wcPPTtq
+# N8c1+2vwQf8AHbfDGDY8AOgp1Vw8tpUsh6fzjoxq+Wj7LlHoX2eG/Yihi4aqjPcg
+# FvodJVdgH9TUdjvd0EdmmswWYwUR32CWo5gJlJ4J0nDdMYm/ujaZMqe1FWyQDTaD
+# j4STQL2aDOUAdBylwqXdqpxZSz+0LDSwOaQ/9uVrS8gbt64=
 # SIG # End signature block

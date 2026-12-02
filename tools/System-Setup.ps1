@@ -14,16 +14,21 @@
   -Remove  remove the exclusions added by this script (undo)
 #>
 [CmdletBinding()]
-param([switch]$Remove)
+param(
+    [switch]$Remove,
+    [ValidateSet('en','ja-JP','zh-TW')][string]$UiLanguage
+)
 
+if ($UiLanguage) { $env:AZUR_OPTIMIZER_LANGUAGE = $UiLanguage }
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
 # Elevate if not admin
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
-    Write-Host "Admin rights required - requesting elevation (UAC)..." -ForegroundColor Yellow
+    Write-Host (Get-AzurText 'Admin rights required - requesting elevation (UAC)...' 'Windows の設定を変更するには、ユーザー アカウント制御の画面で「はい」を選択してください。') -ForegroundColor Yellow
     $arg = '-NoProfile -ExecutionPolicy Bypass -File "' + $MyInvocation.MyCommand.Path + '"'
+    if ($env:AZUR_OPTIMIZER_LANGUAGE -in 'ja-JP','zh-TW') { $arg += ' -UiLanguage ' + $env:AZUR_OPTIMIZER_LANGUAGE }
     if ($Remove) { $arg += ' -Remove' }
     exit (Start-Process powershell.exe -Verb RunAs -ArgumentList $arg -Wait -PassThru).ExitCode
 }
@@ -40,7 +45,7 @@ foreach ($p in (Get-AzurCachePaths)) {
 }
 $paths = $paths | Select-Object -Unique | Where-Object { $_ -and (Test-Path -LiteralPath $_ -ErrorAction SilentlyContinue) }
 
-Write-Host "Defender exclusions to process:" -ForegroundColor Cyan
+Write-Host (Get-AzurText 'Defender exclusions to process:' 'Defender の除外設定の対象：') -ForegroundColor Cyan
 $paths | ForEach-Object { Write-Host ("  {0}" -f $_) }
 
 . (Join-Path $PSScriptRoot 'lib\Azur-Defender.ps1')
@@ -52,17 +57,17 @@ if (-not $Remove) {
 
 Write-Host ""
 if (-not $Remove) {
-    Write-Host "Done. Current Defender exclusion paths:" -ForegroundColor Cyan
+    Write-Host (Get-AzurText 'Done. Current Defender exclusion paths:' '設定が完了しました。現在の Defender の除外パス：') -ForegroundColor Cyan
     (Get-MpPreference -ErrorAction SilentlyContinue).ExclusionPath
 } else {
-    Write-Host "Restored." -ForegroundColor Cyan
+    Write-Host (Get-AzurText 'Restored.' '除外設定を復元しました。') -ForegroundColor Cyan
 }
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBEZ0JBD0vK7+KY
-# DMKHY02aRRkatmHcNOvHt26EQ/aD1qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAHC9r0yzv3nDx6
+# L3xoc2Tvmzzpa1lJIQnX3BAw0VY5p6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -89,14 +94,14 @@ if (-not $Remove) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCA63gKc7aEFQuk2U1Y28iG8
-# V4zjbniOkNoo1RAy3hIwoTANBgkqhkiG9w0BAQEFAASCAYC6edY0QEOYHlFQg0be
-# HHXpzZSofkYLakkBt15tsYY2FzMZtk0FaMR5S5YWvhUvPCV/l8SoHw4PEWOlXCui
-# s55ghnx7dcstKyXvxSXC0XoBZTKggrfST2tUG1MOoUwwuk3EEuN97yrgQz9bQ++l
-# W8Rb0Cfct843WHrpRerKy3eULPmz/shl+COFoKfITMpVneSNa/BOzJDvv3OxLsUz
-# uPFA2ta990YJxvtOVQAifPK8YuKjTIYO4LZ4vdmJTsEnPHv2l8qqOviLYC+Uj/82
-# TFg/aqKH2P19XZS5yvyk+sgwULvARo9aMI97K2thviLHDSikduvUBoAIu/rHydh5
-# JxuEtXHmuMuMq1/h+N6L2tmViSROxgGioHuJYNsRJiN38ic0Tq1AGFyhRjkLkg8W
-# FaPo2tG19Xe14k3R5n73x61dKAGp4IvdcMHIXYO7kDzfKpiR4HuTF9bxe1IJO5zN
-# j7cdIvQVL13fdZVhEOgdmuvJzvlrbhat2mYiH0nSbSn0vJ8=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAkqLYCEwHcOBwh3/IoF0J6
+# n9XZuHMJRq5sn9USTo38gjANBgkqhkiG9w0BAQEFAASCAYBNQi8dQYT+qhDsubzQ
+# xyHr1SLKOypO7Hxg5rBiCndoZGzVwZAQPHwXEslD/5DkvVCEIQm7gRnLlrFXAdas
+# PIcZfd8cxzdVTVyZWjjBA68jmsW1tktB+DtsqN9Fc15EgV/uQ9Tmj4Fbp6cvtURO
+# mUhyVNBu72ciL9XJfIrciGlKQzWzwSpXLJFOi3ymMncla5PbnpjV4HbhEP5hubdg
+# 2gqIgU1Jjm+9x327BQBiB08aEgjAHFEBKGWwH/+i8HrXPpJ8CmgFkBooFEOrcLAj
+# kpGWYQJkKQMaUKsgCBExvNKqQGJNHk25uo/OMhbv7XxRe4sU3MqN1bj0C2Mef1iR
+# hjRFn/wmKEdr0oabvB6e9XCStp0TSOxjcwCO9DM9X3/H1HMbWw13oATx9X9yGsYZ
+# xPurWapcEI4bqFzy5IGH6FP0jT3wSxNpqlEUT8EcuYY88sGpMEeuvuaEogp+ymcC
+# 9vlLzR0OkJVE2PDKYWoPIE9KdMcU1/ovv3GrpU/F2z8xShQ=
 # SIG # End signature block

@@ -35,15 +35,15 @@ Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
 if ($WaitForExit) {
     $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
-    Write-Host "Waiting for the game to exit (up to $TimeoutMinutes min)..." -ForegroundColor Yellow
+    Write-Host (Get-AzurText "Waiting for the game to exit (up to $TimeoutMinutes min)..." "ゲームの終了を待っています（最大 $TimeoutMinutes 分）。") -ForegroundColor Yellow
     $idle = 0
     while ((Get-Date) -lt $deadline -and $idle -lt 3) {
         $running = @(Get-RunningGameProcesses)
         if ($running.Count -gt 0) { $idle = 0 } else { $idle++ }
         if ($idle -lt 3) { Start-Sleep -Seconds 20 }
     }
-    if ($idle -lt 3) { Write-Host "Timed out, proceeding with the current state." -ForegroundColor Yellow }
-    else { Write-Host "Game exited - starting the migration." -ForegroundColor Green }
+    if ($idle -lt 3) { Write-Host (Get-AzurText 'Timed out, proceeding with the current state.' '待機時間を過ぎたため、現在の起動状態を再確認します。') -ForegroundColor Yellow }
+    else { Write-Host (Get-AzurText 'Game exited - starting the migration.' 'ゲームの終了を確認しました。移行を開始します。') -ForegroundColor Green }
 }
 
 if (-not $TargetDir) {
@@ -51,14 +51,14 @@ if (-not $TargetDir) {
     if ($Quiet) {
         $TargetDir = $suggest
     } else {
-        $answer = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "請輸入快取的移轉目的地（建議：$suggest）。按 Enter 使用建議路徑，或輸入 0 取消" } else { "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel" })
-        if ($null -eq $answer -or $answer -eq '0') { return }
+        $answer = Read-Host (Get-AzurText "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel" "キャッシュの移行先を入力してください。Enter キーで候補（$suggest）を使用し、0 で中止します" "請輸入快取的移轉目的地（建議：$suggest）。按 Enter 使用建議路徑，或輸入 0 取消")
+        if ($null -eq $answer -or ($answer.Trim() -eq '0' -or ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP' -and $answer.Trim() -ceq '０'))) { return }
         $TargetDir = if ($answer.Trim()) { $answer.Trim() } else { $suggest }
     }
 }
-if (-not $TargetDir) { Write-Host "No usable target directory." -ForegroundColor Red; return }
+if (-not $TargetDir) { Write-Host (Get-AzurText 'No usable target directory.' '使用できる移行先が見つかりませんでした。') -ForegroundColor Red; return }
 
-Write-Host ("Migration target: {0}" -f $TargetDir) -ForegroundColor Cyan
+Write-Host ((Get-AzurText 'Migration target: {0}' '移行先：{0}') -f $TargetDir) -ForegroundColor Cyan
 $rows = @(Invoke-AzurJunctionMigrate -TargetDir $TargetDir -Force:$Force)
 
 foreach ($r in $rows) {
@@ -69,15 +69,15 @@ Write-Host ""
 
 
 if ($rows | Where-Object { $_.State -like '*skipped*' }) {
-    Write-Host "`nNote: parts skipped while the game was running - re-run after exiting the game." -ForegroundColor Yellow
+    Write-Host (Get-AzurText "`nNote: parts skipped while the game was running - re-run after exiting the game." "`nゲームの起動中にスキップした項目があります。ゲームを終了してからもう一度お試しください。") -ForegroundColor Yellow
 }
-Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the junction at every logon." -ForegroundColor DarkGray
+Write-Host (Get-AzurText "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the junction at every logon." "`nログオン時に自動でジャンクションを修復するには、ツール一覧の「ログオン時の自動修復」で「登録」を選んでください。") -ForegroundColor DarkGray
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBTbCozsMz4ni1I
-# i/H7Lg3PI8TdvsnLfolT9+uTRyWBV6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAx6TuRaMkN4Pbg
+# jMrJsa791Weiz2jHdK9Yv3Cn5dsO9aCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -104,14 +104,14 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDQyzutn983SJtrlAHE08CV
-# 5kFXmpYdVhxfrTEtEKpPPjANBgkqhkiG9w0BAQEFAASCAYDaIesD3YHA8EWNvBeo
-# J3fFGK6MLaMRs9rmg23udvJfLcdYcTmJKGNQbvgGPfUzGvYPxcCwsbum5uf7EC7p
-# WUcqPoyYQqscGVSYbHrSKmiHfjfYmb/LxMTNHMpKKKrERlMWx42gm+oxX2Hv5Ne9
-# czzUgYLbdV0X41DvjiU89UjjN16SQMW60emMARAaGMxJBGWJjMbckxZ/tV1v3V1m
-# flf73EXP6IsQQNv0+M+VPvbb9sDNBcn9ZkRcJDCA6cl5a1/HyM+kZ3xAHwJu5eW7
-# ESC+4rrFjNlfBj024BejzEPo3vc7H+LQa3y1t48h4fbC5fuE61eNfXtgf12B79qR
-# lkUWKv2wqgZeg+9iYAbTDvjH8nplWrU7S7olr2to3Svm4SJMmrgJAA7oGEwNJWpV
-# X41GRtx/k2wflLigaKuo8CJe2aXwIIEV3wrpJd1lhHdU3dT7k4UVcpRdd0fPbyuY
-# ofE8VEiiUc2KCvKVhTReasgU4TWmRxeXvDpk9yykVXrhS94=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCA6/vw1rrGhbVF5493nSkdu
+# AuQVTjidOv5cnyZTUNIyCDANBgkqhkiG9w0BAQEFAASCAYCgaZbEqorBIcPqYZ8I
+# VN9be62QjTdWKU/fcV+tuxxe0zxOdlfddVdjdPSkHU2CcqRQ7Qvfh1PZUHv6F7uF
+# Fx8nzKZCBStQLx94gBTgG+Py0NjwdN01hFRvkx9vqvvhs8CQp9tnEW2oEGReJrXr
+# QQVf9ZhZ1mI3Gt+lyNRysmFue2AhPLUEzeHIduYRncNOP7dkx1Ntj0ZVEIYvObok
+# zIHsc8Zbn6nmTrj2xISZ6LDFzviCPb332Qp0okXDU0ITxhgL0FgSFC7kz5NtVA+o
+# W4/5ZBNzLDX0k8R1kT8IJJj+2LIG/Au15/3VRM42aajrBo3zxygMk82O27h1X1bR
+# DoeaHIFhfrSaBrFZVJxV0O9/tS49XSmli9ShI2RqxO0RqVMJlpnkQ8I514mCQFrC
+# 8KoWGfciKHm7etna+P8wnZju5r21Fpo365rTRtJvDdc3S13PuOp0sw0bB7rLoDxt
+# Cu5m1V1bQGM9RQsRM9w+/AZV2fQ7OcKRuDGKo3Mx26fyPv4=
 # SIG # End signature block

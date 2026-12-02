@@ -22,6 +22,8 @@ param(
     [string]$OutCsv
 )
 
+. (Join-Path $PSScriptRoot 'lib\Azur-Language.ps1')
+
 $ErrorActionPreference = 'Stop'
 if (!$OutCsv) {
     $fileName = 'performance-diagnostics-{0}.csv' -f (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
@@ -30,8 +32,8 @@ if (!$OutCsv) {
 $OutCsv = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutCsv)
 $clock = [Diagnostics.Stopwatch]::StartNew()
 
-Write-Host ('Sampling for {0} seconds at {1}-second intervals.' -f $Seconds, $Interval) -ForegroundColor Yellow
-Write-Host ('Writing samples to {0}. Press Ctrl+C to stop early.' -f $OutCsv) -ForegroundColor Cyan
+Write-Host ((Get-AzurText 'Sampling for {0} seconds at {1}-second intervals.' '{0} 秒間、{1} 秒ごとに使用状況を記録します。') -f $Seconds, $Interval) -ForegroundColor Yellow
+Write-Host ((Get-AzurText 'Writing samples to {0}. Press Ctrl+C to stop early.' '保存先：{0}。途中で終了するには Ctrl+C を押してください。') -f $OutCsv) -ForegroundColor Cyan
 
 do {
     $sampleTime = Get-Date
@@ -46,22 +48,22 @@ do {
         GPUbusiest_Pct = ($gpu | Measure-Object UtilizationPercentage -Maximum).Maximum
     }
     $row | Export-Csv -LiteralPath $OutCsv -NoTypeInformation -Encoding UTF8 -Append
-    Write-Host ('{0}  CPU {1}%  free RAM {2} MB  committed {3}%  busiest GPU engine {4}%' -f $row.Time, $row.CPU_Pct, $row.RAMFree_MB, $row.RAMCommit_Pct, $row.GPUbusiest_Pct)
+    Write-Host ((Get-AzurText '{0}  CPU {1}%  free RAM {2} MB  committed {3}%  busiest GPU engine {4}%' '{0}  CPU {1}%  空きメモリ {2} MB  コミット済み {3}%  GPU エンジンの最大使用率 {4}%') -f $row.Time, $row.CPU_Pct, $row.RAMFree_MB, $row.RAMCommit_Pct, $row.GPUbusiest_Pct)
     if ($null -eq $row.CPU_Pct -and $null -eq $row.RAMFree_MB -and $null -eq $row.GPUbusiest_Pct) {
-        throw 'Windows returned no performance counter data.'
+        throw (Get-AzurText 'Windows returned no performance counter data.' 'Windows からパフォーマンス カウンターのデータを取得できませんでした。')
     }
 
     $remaining = $Seconds - $clock.Elapsed.TotalSeconds
     if ($remaining -gt 0) { Start-Sleep -Milliseconds ([int](1000 * [Math]::Min($Interval, $remaining))) }
 } while ($clock.Elapsed.TotalSeconds -lt $Seconds)
 
-Write-Host ('Sampling finished. CSV saved to {0}.' -f $OutCsv) -ForegroundColor Cyan
+Write-Host ((Get-AzurText 'Sampling finished. CSV saved to {0}.' '記録が完了しました。CSV の保存先：{0}') -f $OutCsv) -ForegroundColor Cyan
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAgCWsdlO+2waH1
-# 2uqxy4HxkxIujYLFard34DN3REdZnaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCATG0grM9qvPO7F
+# nTQWxW/d9FIvDKHIc/hXZagTmjJZmqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -88,14 +90,14 @@ Write-Host ('Sampling finished. CSV saved to {0}.' -f $OutCsv) -ForegroundColor 
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBON4xppHewJsjQXkJwRfxo
-# n8LKby+lSa6qOfNZpiLBODANBgkqhkiG9w0BAQEFAASCAYCFk5SvHmoaqOuP8hp1
-# bDcDTMAUKsR2gBw1RdZWT2QAQy9yfcwMwJBT2Y8THieZDxW42a0VZmjR6uon/Ztj
-# mY3NNi/CD3GX22l/HKcas6LvcHL+Vo3RqwRvLu2fp3DnSg/nKjES/8BpfIhY7LLY
-# 8eAgMdj30xnQE60KHWK5tlaBOUMEFYXfTiPbPgzBUd590oE4URaNhhkxhPRTjVOC
-# qeF0WYnl1WPLl1GG4MuQIbdmwYZvCYVbir1HghaYsOFgN2if4iGv6W8JWhOoQG7P
-# Ufk3Y5FrDl6BGBBI1koU54JZmmbL3ajxxGnhHhSDG0Nzvwgri+NhWtco4vc75q7I
-# m2/jlWm5wX0bwjxEaH8Jz21+T+R9v3Sf4XQuMm7ouW5aMYNqyzqgLpm0Ah3QjNMl
-# Vxk+k5e0+hETYVEKcfpdbDdMxsI53oFbeheJ4oSfbHclPv3rpy71y23vJDeGeouA
-# Ha18kCX+x8zjYVjQiM7GLfiusjW/paDrmiMNkbu4mhbc95c=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDOCflTCn6XZzyC+yLJxe2L
+# MsHXAM89qXcifajPpQjm2jANBgkqhkiG9w0BAQEFAASCAYBuL2yI3GjpY0qs2pza
+# 46lt9ohotNMrJ5cnYXtwl8+eGeYyiTkSPcrY3vqqc2GvzEP+xvMWTvYR0QHM2lOS
+# XY8F5YDmOi4EQccgCkpuOYx9zfqZYi4Ucd0eXHlb2rdJyJr+kjVb6+mKkJaFoumC
+# pNcXW24iL5Io/Is+cXT+vb9xxs5l2/GoPTMw4oSqHDmRB4w5eKLWz8A679t4OXEa
+# lRzPtV4R0NobBUSZK4H203TATjkjesiqjo67iSCqyLiHx3oT2iM40Gzwc5NSiBz4
+# rnaKp6Nmj74kll5MdFis3kgXGMb1xGOvrtreTAdeHO2sFOOGLyPnehCA8RTR9xmi
+# AudjksliJPi/9S9ohVkK74pZ76k75+owUOWzEO/7hZEyD35ZJFpWAVQ98Pc/MZ2w
+# MwCKgj56PSHOUU8THzrIEe4XzaX5kFAWy4BEu4FlPJJHSPAmpHBR3rYos6z8cCu7
+# urbZ3Ag9X+im9LHHsPholtbCzlH1DJ50YyU4JCWB4DV1a0o=
 # SIG # End signature block
