@@ -4,10 +4,16 @@
 
 ## What changed
 
-- Mode **5** in the launch menu starts the JP client with Foxo. The game launcher stays open. Foxo checks and starts under your standard user account. Before starting it again, the script checks the selected Python environment in the current session.
-- With duplicate JP installation records, the optimizer prefers one that includes both executables. With only the launcher available, it waits for `AzurPromiliaJP`. The elevated worker keeps the selected installation and interface language. The TW drive scan also handles known mainland installations correctly.
-- Cleanup removes only active `.spcb` shader files and preserves RAM-cache backups, crash logs and junctions. Migration checks for name collisions and attempts to restore moved files if a step fails.
+- Performance CSVs now include the selected game’s PID, memory usage and read activity alongside its installation drive’s read latency. You can record for up to eight hours. Unavailable readings are left blank.
+- You can run maintenance in a second optimizer window while recording performance. Each recording gets a separate timestamped CSV.
+- The GUI uses the official launcher by default. JP always keeps its launcher open in compatibility mode. Other supported servers each have their own toggle.
+- Turning off compatibility mode shows a warning for players who launch through platforms such as TapTap or WeGame. After 15 seconds, you can confirm direct launch or cancel.
+- **Translate screen** opens Foxo v0.2.0 and guides you through installation. The optimizer remembers the folder containing `Foxo.exe`.
+- Optimization and restore identify each game by its executable path. The all-server tools recognize `AzurPromiliaTW.exe`.
+- The Traditional Chinese scripts now display the cache monitoring instructions and sampling summaries in Traditional Chinese.
 
-Extract one complete archive for your language. For screen translation, install Foxo separately and bind the JP game window in Foxo. [Setup and usage](README.md)
+## Quick start
 
-The JP launch flow was tested with isolated processes. In-game OCR accuracy, click-through and latency still need live testing.
+Extract the ZIP for your language to a writable folder and open `Optimizer.exe`. To report a problem, expand the menu beside the activity log and export it. Include the server, steps and any error code. Review personal paths before sharing the log.
+
+[User guide · v2.0.0](docs/GUI-v2.0.0.md)

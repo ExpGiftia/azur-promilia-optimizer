@@ -35,15 +35,15 @@ Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
 if ($WaitForExit) {
     $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
-    Write-Host "Waiting for the game to exit (up to $TimeoutMinutes min)..." -ForegroundColor Yellow
+    Write-Host (Get-AzurText "Waiting for the game to exit (up to $TimeoutMinutes min)..." "ゲームの終了を待っています（最大 $TimeoutMinutes 分）。" "正在等待遊戲結束，最多等候 $TimeoutMinutes 分鐘……") -ForegroundColor Yellow
     $idle = 0
     while ((Get-Date) -lt $deadline -and $idle -lt 3) {
         $running = @(Get-RunningGameProcesses)
         if ($running.Count -gt 0) { $idle = 0 } else { $idle++ }
         if ($idle -lt 3) { Start-Sleep -Seconds 20 }
     }
-    if ($idle -lt 3) { Write-Host "Timed out, proceeding with the current state." -ForegroundColor Yellow }
-    else { Write-Host "Game exited - starting the migration." -ForegroundColor Green }
+    if ($idle -lt 3) { Write-Host (Get-AzurText 'Timed out, proceeding with the current state.' '待機時間を過ぎたため、現在の起動状態を再確認します。' '等候逾時，將依目前狀態繼續。') -ForegroundColor Yellow }
+    else { Write-Host (Get-AzurText 'Game exited - starting the migration.' 'ゲームの終了を確認しました。移行を開始します。' '遊戲已結束，開始移轉快取。') -ForegroundColor Green }
 }
 
 if (-not $TargetDir) {
@@ -51,14 +51,14 @@ if (-not $TargetDir) {
     if ($Quiet) {
         $TargetDir = $suggest
     } else {
-        $answer = Read-Host $(if ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'zh-TW') { "請輸入快取的移轉目的地（建議：$suggest）。按 Enter 使用建議路徑，或輸入 0 取消" } else { "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel" })
-        if ($null -eq $answer -or $answer -eq '0') { return }
+        $answer = Read-Host (Get-AzurText "Where should the cache live? (suggestion: $suggest) - press Enter for the suggestion, or enter 0 to cancel" "キャッシュの移行先を入力してください。Enter キーで候補（$suggest）を使用し、0 で中止します" "請輸入快取的移轉目的地（建議：$suggest）。按 Enter 使用建議路徑，或輸入 0 取消")
+        if ($null -eq $answer -or ($answer.Trim() -eq '0' -or ($env:AZUR_OPTIMIZER_LANGUAGE -eq 'ja-JP' -and $answer.Trim() -ceq '０'))) { return }
         $TargetDir = if ($answer.Trim()) { $answer.Trim() } else { $suggest }
     }
 }
-if (-not $TargetDir) { Write-Host "No usable target directory." -ForegroundColor Red; return }
+if (-not $TargetDir) { Write-Host (Get-AzurText 'No usable target directory.' '使用できる移行先が見つかりませんでした。' '找不到可用的目的資料夾。') -ForegroundColor Red; return }
 
-Write-Host ("Migration target: {0}" -f $TargetDir) -ForegroundColor Cyan
+Write-Host ((Get-AzurText 'Migration target: {0}' '移行先：{0}' '移轉目的地：{0}') -f $TargetDir) -ForegroundColor Cyan
 $rows = @(Invoke-AzurJunctionMigrate -TargetDir $TargetDir -Force:$Force)
 
 foreach ($r in $rows) {
@@ -66,29 +66,18 @@ foreach ($r in $rows) {
 }
 
 Write-Host ""
-foreach ($r in $rows) {
-    if ($r.State -like '*failed*' -or -not (Test-IsJunction $r.Path)) { continue }
-    $probe = Join-Path $r.Path '_link_test.txt'
-    try {
-        Set-Content -LiteralPath $probe -Value 'ok' -ErrorAction Stop
-        $ok = Test-Path -LiteralPath (Join-Path $r.Target '_link_test.txt')
-        Remove-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
-        Write-Host ("[{0}] write-through check: {1}" -f $r.Path, $(if ($ok) { 'PASSED, writes land on ' + $r.Target } else { 'FAILED' })) -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
-    } catch {
-        Write-Host ("[{0}] write-through check failed: {1}" -f $r.Path, $_.Exception.Message) -ForegroundColor Red
-    }
-}
+
 
 if ($rows | Where-Object { $_.State -like '*skipped*' }) {
-    Write-Host "`nNote: parts skipped while the game was running - re-run after exiting the game." -ForegroundColor Yellow
+    Write-Host (Get-AzurText "`nNote: parts skipped while the game was running - re-run after exiting the game." "`nゲームの起動中にスキップした項目があります。ゲームを終了してからもう一度お試しください。" "`n遊戲執行期間已略過部分項目。請關閉遊戲後再執行一次。") -ForegroundColor Yellow
 }
-Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the junction at every logon." -ForegroundColor DarkGray
+Write-Host (Get-AzurText "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the junction at every logon." "`nログオン時に自動でジャンクションを修復するには、ツール一覧の「ログオン時の自動修復」で「登録」を選んでください。" "`n提示：執行 .\Login-Healer.ps1 -Install，即可在每次登入時自動檢查並修復目錄連接點。") -ForegroundColor DarkGray
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCOafPUrdzqmIEI
-# UPKVYbiu/U59MP7LvvhFK5a0afC0gqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCA0RGU0nPFlofzb
+# RcsLrkAJxn7Izhj18BtPvpJdoUjYVaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -115,14 +104,14 @@ Write-Host "`nTip: run .\Login-Healer.ps1 -Install to auto-check/rebuild the jun
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDEwjHNs8VhHAySkjnvlvVh
-# Rm09JXAC0f2+V++EFcoaDTANBgkqhkiG9w0BAQEFAASCAYDBZK5fMHpLyQLfGMFD
-# sniv1LL6xlEbyHUNWDfdq7REahO87samm0nhUsDio7uxCwClJHrDrh4GJ4AsDJe0
-# oFkotv0I/GLoAHKKvoNUxVm6MxQbHN1Dq0Iy0BsHbz29/3U5WlE6q8nsnAxXIofW
-# cQVPREVLDYGBCL4K9y06IO+Z4JXqtqPJv6NfCOlT1S/pm3jRUHjqTzuZVgQR5v2E
-# 2JHDpuBEAQhzMYDbp71mxZobE7xuykzn7F0DCR67xVdd4di1O2POc6sbqQD8Sz4y
-# 4/ExsBGl2HcU5ucW3ZOp8IWPigFDnlbav1PQvCVbWQ3Cn8dJw+y1bX8jB/dpCpuE
-# ADdtJDpNbFmD4T8LRUbZlFyPO+5/Nt7fpuijNxfocK3OvS3E+YzY9i3apRHEEJj0
-# 7PcQcMC6NCEaKsdbklIs34IDWF+AAfarbhAub0VcNuX7mvHBuOhveaeXoix8XWVV
-# k6SabCFnCIPZaIAnQWEhUhlugN7+ta2FNUTsXlMWRbIkDIU=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAjKXsDahTnZr7hwMQTM9CM
+# 8VSGyw75b1eiv0ewVi1HJjANBgkqhkiG9w0BAQEFAASCAYCBOoNwEFfOfM3NyD7C
+# OZ/2Ixvo1OuTT0Aabq7uTeOMPuI8M7mucZdFhCMnITCKBsBQF6Y8TyX8xuDX//py
+# 6Nixb6rIMS/PYcEC3K1dti0rnCYlwcUQNARGINr6OyrrFwrO6Stl8Mno+t/aD7ma
+# 7MPrxCdllRJuUcA+3Wl6k9vduZZBb44txND+HEz/vJzpCIKP8WA72oFLw4RtBLb3
+# ixvI2vKy1j9UKXHwQOFjkmtdfycaIWzxNOisdRTBR0v6ifZzwgy5iMgg4Oll7A4P
+# HV4aMfYtcQ0qdD8BsT8jUIIyqh65RXKB8zrKPVDinCWaZFGtmeModeLILqfh76od
+# 2Z0bbE3Cxb/RrbSxxmL5+zPxapYAA//x2b+FkTxAErX0//AKt7RhObd9kRSCiqfW
+# oSSWzzYY+ZK74aNP6S1K/jnKKpwfchPmnXCIrQMsSqNsQCylgom9FCchL30oq9zY
+# MhIcVZHFckt4EEPJhK5KyYbt6280QdGmWQJjLy1H9c3R8nQ=
 # SIG # End signature block

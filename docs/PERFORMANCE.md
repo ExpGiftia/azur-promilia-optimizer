@@ -53,7 +53,7 @@ The tool applies Windows performance settings and manages the shader cache. When
 
 | Script | Purpose | When |
 |---|---|---|
-| Start-Optimized.ps1 | Clean + optimize + launch, one click | Every session |
+| Start-Optimized.ps1 | Optimize and launch the game | Every session |
 | Clean-Cache.ps1 | Cache cleanup only | When you need space |
 | Optimize-Performance.ps1 | High performance power plan + verified launcher handling + high priority (optional WSL2 shutdown) | After the game is running |
 | Restore-Performance.ps1 | Restore power plan / priority | After gaming |
@@ -85,8 +85,8 @@ Note: **don't clean the cache before every session** - cleaning gains no perform
 ## 4. Usage examples
 
 ```powershell
-# All-in-one: clean + optimize + launch
-.\Start-Optimized.bat
+# Optimize and launch the game
+.\Start-Optimized.bat -Mode 3
 
 # Clean only (auto-detected paths)
 .\Start-Optimized.bat Clean-Cache -DryRun

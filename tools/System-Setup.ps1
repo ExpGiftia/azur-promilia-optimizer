@@ -14,50 +14,42 @@
   -Remove  remove the exclusions added by this script (undo)
 #>
 [CmdletBinding()]
-param([switch]$Remove)
+param(
+    [switch]$Remove,
+    [ValidateSet('en','ja-JP','zh-TW')][string]$UiLanguage
+)
 
-$ErrorActionPreference = 'Continue'
+if ($UiLanguage) { $env:AZUR_OPTIMIZER_LANGUAGE = $UiLanguage }
+$ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'lib\Azur-Tools.psm1') -Force
 
 # Elevate if not admin
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
-    Write-Host "Admin rights required - requesting elevation (UAC)..." -ForegroundColor Yellow
+    Write-Host (Get-AzurText 'Admin rights required - requesting elevation (UAC)...' 'Windows の設定を変更するには、ユーザー アカウント制御の画面で「はい」を選択してください。' '此操作需要系統管理員權限，即將顯示使用者帳戶控制（UAC）提示……') -ForegroundColor Yellow
     $arg = '-NoProfile -ExecutionPolicy Bypass -File "' + $MyInvocation.MyCommand.Path + '"'
+    if ($env:AZUR_OPTIMIZER_LANGUAGE -in 'ja-JP','zh-TW') { $arg += ' -UiLanguage ' + $env:AZUR_OPTIMIZER_LANGUAGE }
     if ($Remove) { $arg += ' -Remove' }
-    Start-Process powershell.exe -Verb RunAs -ArgumentList $arg
-    exit
+    exit (Start-Process powershell.exe -Verb RunAs -ArgumentList $arg -Wait -PassThru).ExitCode
 }
 
 # ---------- Collect paths (auto-detected, nothing hardcoded) ----------
 $paths = New-Object System.Collections.Generic.List[string]
 
 foreach ($c in @(Get-AzurClients)) {
-    if ($c.InstallDir)   { $paths.Add($c.InstallDir) }
     if ($c.ExePath)      { $paths.Add((Split-Path -Parent $c.ExePath)) }
     if ($c.LauncherPath) { $paths.Add((Split-Path -Parent $c.LauncherPath)) }
 }
 foreach ($p in (Get-AzurCachePaths)) {
-    $paths.Add($p)
-    if (Test-IsJunction $p) {
-        $t = Get-JunctionTarget $p
-        if ($t) { $paths.Add($t) }
-    }
+    $paths.Add((Join-Path $p 'ShaderProgramCodeCache'))
 }
 $paths = $paths | Select-Object -Unique | Where-Object { $_ -and (Test-Path -LiteralPath $_ -ErrorAction SilentlyContinue) }
 
-Write-Host "Defender exclusions to process:" -ForegroundColor Cyan
+Write-Host (Get-AzurText 'Defender exclusions to process:' 'Defender の除外設定の対象：' '要處理的 Microsoft Defender 排除項目：') -ForegroundColor Cyan
 $paths | ForEach-Object { Write-Host ("  {0}" -f $_) }
 
-foreach ($p in $paths) {
-    if ($Remove) {
-        Remove-MpPreference -ExclusionPath $p -ErrorAction SilentlyContinue
-        Write-Host "Exclusion removed: $p" -ForegroundColor DarkGray
-    } else {
-        Add-MpPreference -ExclusionPath $p -ErrorAction SilentlyContinue
-        Write-Host "Exclusion added: $p" -ForegroundColor Green
-    }
-}
+. (Join-Path $PSScriptRoot 'lib\Azur-Defender.ps1')
+Update-AzurExclusions $paths ([bool]$Remove) 2
 
 if (-not $Remove) {
     & (Join-Path $PSScriptRoot 'lib\Set-AzurGameCapture.ps1')
@@ -65,17 +57,17 @@ if (-not $Remove) {
 
 Write-Host ""
 if (-not $Remove) {
-    Write-Host "Done. Current Defender exclusion paths:" -ForegroundColor Cyan
+    Write-Host (Get-AzurText 'Done. Current Defender exclusion paths:' '設定が完了しました。現在の Defender の除外パス：' '已完成。目前的 Microsoft Defender 排除路徑：') -ForegroundColor Cyan
     (Get-MpPreference -ErrorAction SilentlyContinue).ExclusionPath
 } else {
-    Write-Host "Restored." -ForegroundColor Cyan
+    Write-Host (Get-AzurText 'Restored.' '除外設定を復元しました。' '已還原。') -ForegroundColor Cyan
 }
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDRhYAf09l79c3D
-# LfORT/3VPbxKzry/56U4//YpuMJBh6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAchKfkvXmA4MA7
+# rwNdwQDK7wGnmRVxlWSgcVP2Dh0G9qCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -102,14 +94,14 @@ if (-not $Remove) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDLhVJexoTwIo2x0CWtc6gW
-# t1ElyPOTHZ5wE/Xf/qWxkzANBgkqhkiG9w0BAQEFAASCAYB9mA9Fax2JCdQVdtai
-# 0tOjcIl4aIUW3+yYXzPE2PZAFgYPGY7uYr2SIL26Xw8KaK8sZ+6aO9LKPp8XVHpc
-# WZqt9e8U5DyodBvYs7FPRK/e7z2CZ/bsCbFjl9JhgH/Ce2O0DVJ8tmRRGCgd5vjC
-# o0Sfr7vqcP0uINRCoQkvNXMnYPK+gX3LxXKYUNs2GRtynOZ0KOlC+ENQ0yUun8XE
-# ZhbpCKgF4DwIlJ19uLwK5Qk9kABy10IMu9Ar2n6pXzaLghnuKD1nFZKJcCEHt9GJ
-# 1CP1HojjcMI1SBNXgm1QI3Ph7BPpH0pL79bNNx3NRV0BhWZZQWFA6SFhs2j0he6e
-# PKfZeAEzdgF9toC0O/D1LSwB3sAUvVUdn9IN7WlOek7sbX2Zp6bGxDNlka6Iu5sb
-# LYo7qtB0mPKgI41SqI2ATjFxw4det2Y+3NcnOAbL4qav2U61Pf46PgIAj0aTMpJD
-# 5eI3Ocm0ASoHoSMR/3icek3BcXtNYe3EynX6zgDk6hpxFf4=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCSC+Z4ebfcc6Nn6GK2SGOb
+# 6pAFFXcNBF+k1o5B8RJxSzANBgkqhkiG9w0BAQEFAASCAYC9wC7mztGdW3CZa8CS
+# n9Yhq3HbtjnMkcNyh2ZFkWr/QITO9n+36Mdo/R7bxC3VXIWvwN+iLTgslomWzc/v
+# q9xd0fX8E+4PaXAEeuypFQ1xY6Q16FhLWIqXz52i9KblbwUNvgPtxxFr5Fm1jrPF
+# hDrdp8Co0mVYhWasrXzjtnXeYunt1D/gK/j7roOBQP69mP9vrv6mmRzWMhwG7Lrz
+# Nh8WK4zwKdNv1TJ34By4ITGPWsDL2uWrwYwxJjxD86e0LH2B7JvrihO7VRAr+dfk
+# 89cBB4CjgSmgMpcL9UOtyNetK3uXXBaSNB142EfrG/LwkksMT18mIq2Rtmlr2M8w
+# pm9kCZ8UKkX1YrIux+wuURNjzBMjBv7fSm16AtUpH88VZ/rnaOqILZq+HL5elYbs
+# 7sdaiVDhvnuMPxJejhK/QoaHC8a7EJtDYBs6RbBHxjmqPxyRluA49lnxp49YrFng
+# GcYz8fEJAL9IsZaQ+lDoc/J2TqhgHwHS51TDN69+xr6ONyY=
 # SIG # End signature block

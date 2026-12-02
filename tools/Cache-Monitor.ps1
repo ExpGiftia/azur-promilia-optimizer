@@ -32,7 +32,7 @@ function Get-DirStats {
     if (-not (Test-Path -LiteralPath $Path)) {
         return [pscustomobject]@{ Exists = $false; Count = 0; Bytes = [long]0; Newest = $null }
     }
-    $files = @(Get-ChildItem -LiteralPath $Path -File -Recurse -Force -ErrorAction SilentlyContinue)
+    $files = @(Get-AzurShaderFiles $Path)
     [pscustomobject]@{
         Exists = $true
         Count  = $files.Count
@@ -49,30 +49,30 @@ $baseline = @{}
 $seen = @{}
 $rows = New-Object System.Collections.Generic.List[object]
 
-Write-Host "Monitoring started: $($start.ToString('HH:mm:ss')), $DurationMinutes min, every $IntervalSeconds s." -ForegroundColor Yellow
-Write-Host "Launch the game now to observe the write volume. Ctrl+C to stop early.`n"
+Write-Host (Get-AzurText "Monitoring started: $($start.ToString('HH:mm:ss')), $DurationMinutes min, every $IntervalSeconds s." "$($start.ToString('HH:mm:ss')) に監視を開始しました。$DurationMinutes 分間、$IntervalSeconds 秒ごとに記録します。" "開始監控：$($start.ToString('HH:mm:ss'))，共 $DurationMinutes 分鐘，每 $IntervalSeconds 秒記錄一次。") -ForegroundColor Yellow
+Write-Host (Get-AzurText "Launch the game now to observe the write volume. Ctrl+C to stop early.`n" "ゲームを起動するとキャッシュの書き込み量を確認できます。途中で終了するには Ctrl+C を押してください。`n" "現在可以啟動遊戲，觀察快取寫入量。按 Ctrl+C 可提前結束。`n")
 
 foreach ($p in $roots) {
-    $key = Split-Path -Leaf $p
+    $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
     $baseline[$key] = Get-DirStats $p
     $seen[$key] = @{}
-    Get-ChildItem -LiteralPath $p -File -Recurse -Force -ErrorAction SilentlyContinue |
+    Get-AzurShaderFiles $p |
         ForEach-Object { $seen[$key][$_.FullName] = $true }
     if (Test-IsJunction $p) {
-        Write-Host ("[{0}] {1} -> {2} (junction) {3} files, {4}" -f $key, $p, (Get-JunctionTarget $p), $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
+        Write-Host ((Get-AzurText '[{0}] {1} -> {2} (junction) {3} files, {4}' '[{0}] {1} → {2}（ジャンクション）{3} ファイル / {4}' '[{0}] {1} → {2}（目錄連接點），共 {3} 個檔案，{4}') -f $key, $p, (Get-JunctionTarget $p), $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
     } else {
-        Write-Host ("[{0}] {1} : {2} files, {3}" -f $key, $p, $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
+        Write-Host ((Get-AzurText '[{0}] {1} : {2} files, {3}' '[{0}] {1}：{2} ファイル / {3}' '[{0}] {1}：{2} 個檔案，{3}') -f $key, $p, $baseline[$key].Count, (Format-MB $baseline[$key].Bytes)) -ForegroundColor Cyan
     }
 }
 
 while ((Get-Date) -lt $end) {
     Start-Sleep -Seconds $IntervalSeconds
     foreach ($p in $roots) {
-        $key = Split-Path -Leaf $p
+        $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
         $s = Get-DirStats $p
         if (-not $s.Exists) { continue }
 
-        $new = @(Get-ChildItem -LiteralPath $p -File -Recurse -Force -ErrorAction SilentlyContinue |
+        $new = @(Get-AzurShaderFiles $p |
                  Where-Object { -not $seen[$key].ContainsKey($_.FullName) })
         foreach ($n in $new) { $seen[$key][$n.FullName] = $true }
 
@@ -89,7 +89,7 @@ while ((Get-Date) -lt $end) {
         $rows.Add($row) | Out-Null
 
         if ($new.Count -gt 0) {
-            Write-Host ("{0}  [{1}] {2} files / {3} MB, new {4} / {5} MB" -f `
+            Write-Host ((Get-AzurText '{0}  [{1}] {2} files / {3} MB, new {4} / {5} MB' '{0}  [{1}] {2} ファイル / {3} MB、新規 {4} ファイル / {5} MB' '{0}  [{1}] 共 {2} 個檔案／{3} MB，新增 {4} 個／{5} MB') -f `
                 $row.Time, $key, $row.FileCount, $row.TotalMB, $row.NewFiles, $row.NewMB) -ForegroundColor Green
             $new | Sort-Object Length -Descending | Select-Object -First 3 |
                 ForEach-Object { Write-Host ("        + {0}  {1:N2} MB" -f $_.Name, ($_.Length / 1MB)) -ForegroundColor DarkGray }
@@ -99,23 +99,23 @@ while ((Get-Date) -lt $end) {
 
 if ($rows.Count -gt 0) {
     $rows | Export-Csv -LiteralPath $OutCsv -NoTypeInformation -Encoding UTF8
-    Write-Host "`nDetails saved to: $OutCsv" -ForegroundColor Cyan
+    Write-Host (Get-AzurText "`nDetails saved to: $OutCsv" "`n記録の保存先：$OutCsv" "`n詳細記錄已儲存至 $OutCsv") -ForegroundColor Cyan
 }
 
-Write-Host "`n===== Summary =====" -ForegroundColor Yellow
+Write-Host (Get-AzurText "`n===== Summary =====" "`n===== 集計結果 =====" "`n===== 監控摘要 =====") -ForegroundColor Yellow
 foreach ($p in $roots) {
-    $key = Split-Path -Leaf $p
+    $key = $p.Substring($env:TEMP.TrimEnd('\').Length+1)
     $s = Get-DirStats $p
     $d = $s.Bytes - $baseline[$key].Bytes
-    Write-Host ("[{0}] start {1} -> end {2}, new writes {3}, currently {4} files" -f `
+    Write-Host ((Get-AzurText '[{0}] start {1} -> end {2}, new writes {3}, currently {4} files' '[{0}] 開始時 {1} → 終了時 {2}、増減 {3}、現在 {4} ファイル' '[{0}] 開始時 {1}，結束時 {2}，新增寫入量 {3}，目前有 {4} 個檔案') -f `
         $key, (Format-MB $baseline[$key].Bytes), (Format-MB $s.Bytes), (Format-MB $d), $s.Count)
 }
 
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDRsF69L5dJSjou
-# 8OjkwMt5TQaB5Y4kYxdIC2hXSCpaIqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCByNbE6bEflCZtr
+# 5sZSfDv1xcVfK6+nipRUspi/7YyNlaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -142,14 +142,14 @@ foreach ($p in $roots) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCNx4W+tbijI3Zyg5C9UuUr
-# +hC1hLMpu5g7gSGH3SfQpDANBgkqhkiG9w0BAQEFAASCAYCddw5E2TIcb/d4DQM3
-# ckoILSjxxT066hO0nmJiBsQzpaeZECyfBk79te6mDshLsoyrMIfPlz5iBWuNEREm
-# J6SQocrr6uHoEdC2SQ08hx6LR3vWNaQv9apYcG9O4Fw1zkAC9Xmo3VRkEoOFN+0s
-# nNVHrLQ4DYLK9ONHzGn/qxQ+qf49NfwiJHG02gL93NHzBXjt24LoUEIvL1lyflKS
-# kM3Lem1dK/XMnBhRZ9vmcfr5VxsC9PclrFcmbkKmAXmEKDUIjCfysgH8fEJ9SFbF
-# Dy4b1cKKlkKalWKXRG+TtdOzEHnfItMJh3odo6FSnCItDLv1L5OMvyEHCF7NU3r5
-# 66r+0rE5TMFGdvsJx7Y+YW2yW+pUjM0DAuPoH5tut9ZclZmnlEAska/ljs48IWeS
-# KuvJjPaa5/I28ypuzT/IVtQe/TkkvDiY4zqmEQCceP13mDckdd0TYc1FtwOwBzE5
-# g1/Tw6uSmEFi7W2e8VylwYuKh/+wz3O2L7iX1XmMigqURrk=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAAKbu2ls3daEm6Z9yFQHJa
+# HLeOXvVwhEbjGs/FVV1X2TANBgkqhkiG9w0BAQEFAASCAYC4UNwnKHHF2X7UU1Lf
+# 3sjPJQg1d8Aseel0lPZ8+TodfJSbifpNW8fFJWESynZltXUnnOx/oikiRy5P2+Qb
+# TYO22S7l3PpVksyMNIVC/Eo8mtlmLMY2agKefB/maq30ajxKKRBo9I2ifcahxuRY
+# mq5GB0bW5YBGMvy+p6Ni8CB17uNHXjc+TSbgIkf1IwmbiluVR0O/7RPksTy2yYxi
+# qdTYXPEP3r18ZfcCWxTGNZe3kgMfHtgTc69efmHbaQcmUxvtM8XMfPfm4RCK7zgP
+# W2STLN2fASDcXJFDh2CFOPPb0f1Yxl46OuFpNiy3hrzIC6tD4hdcpMWfLAdGu308
+# 8vNktNM0gz9+DvovMHTo22mDstyHNSfp8JbB97UdY+xEekpBrBFfMtdWAGfNBhqt
+# MfPCUfKUM2+/hLyUyB5Q/QrdWiCIfEQYTyvhM2fELc4Co/stvZOrKV141GNbePhg
+# nI5tNw10g/LmesucXBU6y542akSTQCaYA4hSKtQaNJ/YLg8=
 # SIG # End signature block
