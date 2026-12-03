@@ -668,15 +668,20 @@ static void begin_action(Action a) {
         export_log(TRUE);
     }
 }
+static BOOL manualCheckRequested;
 static void update(BOOL manual) {
+    manualCheckRequested |= manual;
     if (updating)
         return;
     updating = TRUE;
     uintptr_t th = _beginthreadex(NULL, 0, update_worker, (void *)(INT_PTR)manual, 0, NULL);
     if (th)
         CloseHandle((HANDLE)th);
-    else
+    else {
         updating = FALSE;
+        manualCheckRequested = FALSE;
+        if (manual) say(L"%s · GitHub", tr(L"failed"));
+    }
 }
 typedef struct MenuLabel {
     struct MenuLabel *next;
@@ -1619,6 +1624,9 @@ static LRESULT CALLBACK proc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_VERSION:
         updating = FALSE;
+        if (!manualCheckRequested && wp != 1)
+            return 0;
+        manualCheckRequested = FALSE;
         if (wp == 3)
             prompt(tr(L"update"), tr(L"currentRelease"), NULL, L"GitHub Releases", OPT_VER, NULL, FALSE);
         if ((wp == 1 || wp == 2) && prompt(tr(L"update"), tr(wp == 1 ? L"new" : L"failed"),

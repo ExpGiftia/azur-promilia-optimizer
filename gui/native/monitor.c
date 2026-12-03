@@ -205,13 +205,33 @@ unsigned __stdcall update_worker(void *manual) {
                                  MAINLAND ? L"/repos/ExpGiftia/azur-promilia-optimizer-cn/releases/latest"
                                           : L"/repos/ExpGiftia/azur-promilia-optimizer/releases/latest",
                                  NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
-    if (req && WinHttpSendRequest(req, NULL, 0, NULL, 0, 0, 0) && WinHttpReceiveResponse(req, NULL)) {
-        while (used < sizeof(buf) - 1 &&
-               WinHttpReadData(req, buf + used, (DWORD)sizeof(buf) - 1 - used, &count) && count)
+    DWORD status = 0, size = sizeof(status);
+    ULONGLONG deadline = GetTickCount64() + 20000;
+    if (req && WinHttpSendRequest(req, NULL, 0, NULL, 0, 0, 0) && WinHttpReceiveResponse(req, NULL) &&
+        WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                            NULL, &status, &size, NULL) && status == 200) {
+        while (used < sizeof(buf) - 1 && GetTickCount64() < deadline &&
+               WinHttpReadData(req, buf + used, (DWORD)sizeof(buf) - 1 - used, &count) && count) {
             used += count;
-        char *p = strstr(buf, "\"tag_name\"");
-        if (p && (p = strchr(p, ':')) && (p = strchr(p, '"')))
-            sscanf_s(p + 1, "v%d.%d.%d", &major, &minor, &patch);
+            const char *p = strstr(buf, "\"tag_name\"");
+            if (!p) continue;
+            p += strlen("\"tag_name\"");
+            p += strspn(p, " \r\n\t");
+            if (*p++ != ':') continue;
+            p += strspn(p, " \r\n\t");
+            if (*p != '"' || p[1] != 'v') continue;
+            p += 2;
+            size_t length = strspn(p, "0123456789.");
+            if (p[length] != '"') continue;
+            int a, b, c;
+            char end;
+            if (sscanf_s(p, "%7d.%7d.%7d%c", &a, &b, &c, &end, 1u) == 4 && end == '"') {
+                major = a;
+                minor = b;
+                patch = c;
+            }
+            break;
+        }
     }
     if (req)
         WinHttpCloseHandle(req);
@@ -224,11 +244,11 @@ unsigned __stdcall update_worker(void *manual) {
                      (major == OPT_MAJOR && (minor > OPT_MINOR || (minor == OPT_MINOR && (patch > OPT_PATCH || (patch == OPT_PATCH && OPT_BETA != 0)))));
         if (manual || newer)
             say(L"%s   ·   v%d.%d.%d", tr(L"stable"), major, minor, patch);
-        PostMessageW(mainwin, WM_VERSION, newer ? 1 : (manual ? 3 : 0), 0);
+        PostMessageW(mainwin, WM_VERSION, newer ? 1 : 3, 0);
     } else {
         if (manual)
             say(L"%s · GitHub", tr(L"failed"));
-        PostMessageW(mainwin, WM_VERSION, manual ? 2 : 0, 0);
+        PostMessageW(mainwin, WM_VERSION, 2, 0);
     }
     return 0;
 }
