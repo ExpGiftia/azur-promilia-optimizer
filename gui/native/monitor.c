@@ -224,11 +224,11 @@ unsigned __stdcall update_worker(void *manual) {
                      (major == OPT_MAJOR && (minor > OPT_MINOR || (minor == OPT_MINOR && (patch > OPT_PATCH || (patch == OPT_PATCH && OPT_BETA != 0)))));
         if (manual || newer)
             say(L"%s   ·   v%d.%d.%d", tr(L"stable"), major, minor, patch);
-        PostMessageW(mainwin, WM_VERSION, newer, 0);
+        PostMessageW(mainwin, WM_VERSION, newer ? 1 : (manual ? 3 : 0), 0);
     } else {
         if (manual)
             say(L"%s · GitHub", tr(L"failed"));
-        PostMessageW(mainwin, WM_VERSION, 0, 0);
+        PostMessageW(mainwin, WM_VERSION, manual ? 2 : 0, 0);
     }
     return 0;
 }

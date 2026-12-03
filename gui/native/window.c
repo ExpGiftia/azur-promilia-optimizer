@@ -1240,7 +1240,10 @@ static void command(int id) {
         break;
     case B_PREF: {
         HMENU m = CreatePopupMenu();
-        add_menu(m, 1, tr(L"update"), FALSE);
+        HMENU releases = CreatePopupMenu();
+        add_menu(releases, 1, tr(L"update"), FALSE);
+        add_menu(releases, 80, L"GitHub Releases", FALSE);
+        AppendMenuW(m, MF_POPUP, (UINT_PTR)releases, tr(L"softwareUpdates"));
         HMENU lang = CreatePopupMenu();
         const wchar_t *ls[] = {L"English", L"日本語", L"繁體中文", L"简体中文"};
         for (int i = 0; i < 4; i++)
@@ -1279,6 +1282,11 @@ static void command(int id) {
         int k = popup(m, id);
         if (k == 1)
             update(TRUE);
+        else if (k == 80) {
+            const wchar_t *url = L"https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest";
+            if ((INT_PTR)ShellExecuteW(mainwin, L"open", url, NULL, NULL, SW_SHOWNORMAL) <= 32)
+                show_error(tr(L"browserError"), L"GitHub", url, NULL, FALSE);
+        }
         else if (k == 2) {
             SendMessageW(logview, EM_SETSEL, 0, -1);
             SendMessageW(logview, WM_COPY, 0, 0);
@@ -1611,7 +1619,10 @@ static LRESULT CALLBACK proc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_VERSION:
         updating = FALSE;
-        if (wp && prompt(tr(L"update"), tr(L"new"), tr(L"viewRelease"), NULL, NULL, NULL, FALSE)) {
+        if (wp == 3)
+            prompt(tr(L"update"), tr(L"currentRelease"), NULL, L"GitHub Releases", OPT_VER, NULL, FALSE);
+        if ((wp == 1 || wp == 2) && prompt(tr(L"update"), tr(wp == 1 ? L"new" : L"failed"),
+                                           tr(L"viewRelease"), NULL, NULL, NULL, FALSE)) {
             const wchar_t *url = MAINLAND
                 ? L"https://github.com/ExpGiftia/azur-promilia-optimizer-cn/releases/latest"
                 : L"https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest";

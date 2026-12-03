@@ -15,6 +15,8 @@
 
 本分支的图形界面使用 C 编写，可在 Windows 上独立运行。安装 Visual Studio 2022 的“使用 C++ 的桌面开发”工作负载和 Windows SDK 后，可用下方命令编译，再打开 `Optimizer.exe`。点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
 
+在「设置 → 软件更新」可以检查最新版本，也可以选择 GitHub Releases 打开下载页。
+
     .\gui\Build.ps1 -Language zh-TW
 
 界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](LICENSE-Source-Han-Sans.txt)

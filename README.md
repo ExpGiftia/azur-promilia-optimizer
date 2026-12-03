@@ -15,6 +15,8 @@
 
 The release includes a standalone Windows GUI. Download the ZIP for your language, extract it and open `Optimizer.exe`. To build it from source, use Visual Studio 2022 with Desktop development with C++ and the Windows SDK. The client card selects the installation. Options contains the language and recording duration. Cache cleanup targets active `.spcb` shader files and keeps RAM-cache backups.
 
+Open **Options → Software updates** to check the installed version against GitHub Releases or open the release page.
+
     .\gui\Build.ps1 -Language en
 
 The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](LICENSE-Source-Han-Sans.txt)
