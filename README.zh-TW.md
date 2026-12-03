@@ -1,8 +1,8 @@
 # Azur Promilia PC 最佳化工具（國際服：日服 / 韓服 / 台服）
 
-[v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) · 若無法變更電源計畫或 Game DVR 設定，仍可選擇啟動遊戲。系統設定只會要求一次系統管理員權限，外部程式的等候時間也有上限。
+[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 現在可以在「設定」→「軟體更新」檢查版本，或直接開啟 GitHub 發布頁面。
 
-> GUI 的後續維護、下載與問題回報已移至獨立存放庫。這個存放庫繼續提供 BAT 指令碼工具。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
+> 本存放庫的正式版 ZIP 包含 GUI 與 BAT 工具，也可另外下載獨立 GUI 版。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
@@ -38,6 +38,8 @@
 
 | 版本 | 發布方式 |
 | --- | --- |
+| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | 圖形介面正式版 |
+| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | 圖形介面正式版 |
 | [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | 圖形介面正式版 |
 | [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI 預覽版 |
 | [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI 預覽版 |
@@ -66,10 +68,10 @@
 
 ## 使用 Foxo 翻譯遊戲畫面
 
-點選主畫面的「螢幕翻譯」即可單獨開啟 Foxo v0.2.0。這個版本會將日文翻譯成簡體中文。
+點選主畫面的「螢幕翻譯」即可單獨開啟 Foxo v0.4.0。這個版本會將日文翻譯成簡體中文。
 
-1. 前往 [Foxo v0.2.0 下載頁](https://github.com/ExpGiftia/Foxo/releases/tag/v0.2.0)，下載完整用戶端 `Foxo-OCR-JP-win-x64-v0.2.0.zip`，並解壓縮到可寫入的資料夾。
-2. 可以略過詞庫設定，再選擇翻譯服務。
+1. 前往 [Foxo v0.4.0 下載頁](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0)，下載完整用戶端 `Foxo-OCR-JP-win-x64-v0.4.0.zip`，並解壓縮到可寫入的資料夾。
+2. 可攜版已包含日中詞庫與兩款日文 OCR 模型。
 3. 點選「螢幕翻譯」。若顯示安裝說明，請點選「選擇資料夾並啟動」，選取存放 `Foxo.exe` 的資料夾。之後即可直接啟動。若移動程式，可到設定裡的「Foxo 安裝與位置」重新選取。
 
 在 Foxo 中選擇應用程式視窗翻譯，再選取要翻譯的遊戲視窗。預設會將詞庫未收錄的辨識文字傳送至 MyMemory。

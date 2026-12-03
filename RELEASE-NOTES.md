@@ -1,6 +1,6 @@
-## v2.1.0
+## v2.2.0
 
-If the power plan or Game DVR cannot be changed, you can still launch the game. System setup requests elevation once. External helpers have bounded wait times.
+Open **Options → Software updates** to check for a new version or go directly to GitHub Releases.
 
 > **Windows may show an untrusted publisher by default.** This release uses a self-signed certificate and does not change Windows trust settings. Verify the certificate before importing it manually. [Certificate instructions](docs/SIGNING.en.md)
 
@@ -8,13 +8,9 @@ If the power plan or Game DVR cannot be changed, you can still launch the game. 
 
 ## What changed
 
-- Performance CSVs now include the selected game’s PID, memory usage and read activity alongside its installation drive’s read latency. You can record for up to eight hours. Unavailable readings are left blank.
-- You can run maintenance in a second optimizer window while recording performance. Each recording gets a separate timestamped CSV.
-- The GUI uses the official launcher by default. JP always keeps its launcher open in compatibility mode. Other supported servers each have their own toggle.
-- Turning off compatibility mode shows a warning for players who launch through platforms such as TapTap or WeGame. After 15 seconds, you can confirm direct launch or cancel.
-- **Translate screen** opens Foxo v0.2.0 and guides you through installation. The optimizer remembers the folder containing `Foxo.exe`.
-- Optimization and restore identify each game by its executable path. The all-server tools recognize `AzurPromiliaTW.exe`.
-- The Traditional Chinese scripts now display the cache monitoring instructions and sampling summaries in Traditional Chinese.
+- A manual check now tells you whether you are up to date, an update is available, or GitHub could not be reached. If a check is already running, your request still shows the result.
+- Version checks have a time limit. If a check fails, you can still open the release page and download the ZIP for your language.
+- The screen translation guide opens the current Foxo release. Extract the Windows x64 portable ZIP and select the folder containing `Foxo.exe`. The glossary is included.
 
 ## Quick start
 

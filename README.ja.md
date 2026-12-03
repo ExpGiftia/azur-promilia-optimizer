@@ -1,8 +1,8 @@
 # Azur Promilia PC 最適化ツール（国際サーバー版：日本 / 韓国 / 台湾）
 
-[v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) · 電源プランまたは Game DVR の設定を変更できなかった場合も、ゲームの起動を選べるようになりました。システム設定時の管理者権限の要求は1回までです。外部プログラムの応答待ちには制限時間を設けました。
+[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 「設定」→「ソフトウェア更新」から、最新版の確認と GitHub の配布ページへの移動ができるようになりました。
 
-> GUI の開発、配布、不具合報告は専用リポジトリに移行しました。このリポジトリでは引き続き BAT 版を配布します。 [独立 GUI 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
+> このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [独立 GUI 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
@@ -17,7 +17,7 @@
 
 「設定」→「ソフトウェア更新」で最新版を確認できます。「GitHub Releases」を選ぶと配布ページが開きます。
 
-このブランチの GUI では、ゲームクライアントを選び、左側の大きな「最適化してゲームを起動」ボタンから起動できます。右側にはキャッシュの確認や削除などの操作が並びます。互換モードで日本版を選ぶと、ゲームが終了してしまうのを防ぐため、ランチャーを開いたままにします。画面の描画には GPU を優先し、利用できない場合や描画中に問題が発生した場合は、自動でソフトウェア描画に切り替えます。使用中の GPU や切り替え時のエラーコードは「実行ログ」で確認できます。
+ゲームクライアントを選んだら、左側の「最適化してゲームを起動」をクリックしてください。右側にはキャッシュの確認や削除などの操作が並びます。互換モードで日本版を選ぶと、ゲームが終了してしまうのを防ぐため、ランチャーを開いたままにします。画面の描画には GPU を優先し、利用できない場合や描画中に問題が発生した場合は、自動でソフトウェア描画に切り替えます。使用中の GPU や切り替え時のエラーコードは「実行ログ」で確認できます。
 
 「実行ログ」右上の矢印をクリックし、「ログを書き出す」を選ぶと、保存先がエクスプローラーで開きます。処理に失敗した場合も、ログは自動で保存されます。GitHub でご報告の際は、ご利用のサーバー、再現手順、期待した結果と実際の結果をお知らせください。ログに含まれる個人用フォルダーのパスをご確認のうえ、ファイルを添付してください。
 
@@ -34,6 +34,8 @@
 
 | バージョン | 公開形式 |
 | --- | --- |
+| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 |
+| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 |
 | [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 |
 | [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI プレビュー版 |
 | [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI プレビュー版 |
@@ -64,10 +66,10 @@
 
 ## Foxo で画面を翻訳する
 
-「画面翻訳」から Foxo v0.2.0 を単独で起動できます。このバージョンの翻訳方向は日本語から簡体字中国語です。
+「画面翻訳」から Foxo v0.4.0 を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
 
-1. [Foxo v0.2.0 の配布ページ](https://github.com/ExpGiftia/Foxo/releases/tag/v0.2.0) からクライアント一式（`Foxo-OCR-JP-win-x64-v0.2.0.zip`）をダウンロードし、書き込み可能なフォルダーに展開してください。
-2. 辞書の設定はスキップできます。必要に応じて翻訳サービスを設定してください。
+1. [Foxo v0.4.0 の配布ページ](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0) からクライアント一式（`Foxo-OCR-JP-win-x64-v0.4.0.zip`）をダウンロードし、書き込み可能なフォルダーに展開してください。
+2. ポータブル版には、日本語から簡体字中国語への翻訳に使う辞書と、2 種類の日本語 OCR モデルが含まれています。
 3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
 
 Foxo でアプリのウィンドウを翻訳するモードを選び、対象のゲームウィンドウを指定してください。既定では、辞書にない認識結果が MyMemory に送信されます。
