@@ -1,5 +1,7 @@
 # Azur Promilia PC 最佳化工具（國際服：日服 / 韓服 / 台服）
 
+[v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) · 若無法變更電源計畫或 Game DVR 設定，仍可選擇啟動遊戲。系統設定只會要求一次系統管理員權限，外部程式的等候時間也有上限。
+
 > GUI 的後續維護、下載與問題回報已移至獨立存放庫。這個存放庫繼續提供 BAT 指令碼工具。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)

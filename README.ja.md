@@ -1,5 +1,7 @@
 # Azur Promilia PC 最適化ツール（国際サーバー版：日本 / 韓国 / 台湾）
 
+[v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) · 電源プランまたは Game DVR の設定を変更できなかった場合も、ゲームの起動を選べるようになりました。システム設定時の管理者権限の要求は1回までです。外部プログラムの応答待ちには制限時間を設けました。
+
 > GUI の開発、配布、不具合報告は専用リポジトリに移行しました。このリポジトリでは引き続き BAT 版を配布します。 [独立 GUI 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)

@@ -1,5 +1,7 @@
 # Azur Promilia PC 优化工具（国际服：日服 / 韩服 / 台服）
 
+[v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) · 电源计划或 Game DVR 设置失败时，可以选择继续启动游戏。系统设置只请求一次管理员权限，外部程序的等待时间也有上限。
+
 > GUI 的后续维护、下载和反馈已迁至独立仓库。本仓库继续提供 BAT 脚本工具。 [下载独立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 [![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)

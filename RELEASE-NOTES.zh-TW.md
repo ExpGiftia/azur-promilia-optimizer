@@ -1,3 +1,7 @@
+## v2.1.0
+
+若無法變更電源計畫或 Game DVR 設定，仍可選擇啟動遊戲。系統設定只會要求一次系統管理員權限，外部程式的等候時間也有上限。
+
 > **Windows 預設仍可能顯示發行者不受信任。** 此版本使用自我簽署憑證，不會變更 Windows 信任設定。請先驗證憑證，再自行匯入。 [憑證驗證說明](docs/SIGNING.tw.md)
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
