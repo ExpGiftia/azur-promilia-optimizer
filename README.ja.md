@@ -8,7 +8,9 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a>
 
-<a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a>
+<a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
+
+<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">コード · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">ドキュメント · CC BY-SA 4.0</a>
 
 </div>
 
@@ -16,8 +18,6 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 > このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
-
-[![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
