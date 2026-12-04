@@ -14,7 +14,7 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 </div>
 
-[v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) · The official launcher starts the game even when compatibility mode is off. The optimizer leaves the launcher open and passes no arguments to the game. [What changed](RELEASE-NOTES.md)
+[v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) · Choose between the official launcher and direct game launch in Options. [What changed](RELEASE-NOTES.md)
 
 > The release ZIPs in this repository include the GUI and BAT tools. The standalone GUI is also available. [Download the standalone GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -37,7 +37,7 @@ Select your game client and use the large **Optimize & launch game** button on t
 
 Click the arrow in the upper-right corner of **Activity log** and choose **Export log**. File Explorer opens the folder containing the file. A failed operation also saves a log. When reporting it on GitHub, include your server, the steps you took, and the expected and actual results. Check the log for personal paths before attaching it.
 
-Compatibility mode (official launcher) is on by default. With compatibility mode off, the optimizer opens the official launcher without arguments and leaves it running. The launcher starts the game in both modes. In compatibility mode, CN, TW, and KR each have a Keep launcher open setting for the current session. The switch is locked on for JP to prevent the game from closing with the launcher.
+Compatibility mode is on by default and opens the official launcher. Turn it off to start the selected game executable directly with `-start=azurpromilia_launcher`. Keep launcher open is unavailable during direct launch. Turn compatibility mode back on if you need to update or sign in through the launcher, or if direct launch fails. In compatibility mode, CN, TW, and KR each have a Keep launcher open setting for the current session. The switch is locked on for JP to prevent the game from closing with the launcher.
 
 When turning off compatibility mode, wait 15 seconds in the confirmation dialog, then confirm or cancel.
 
@@ -50,7 +50,8 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 
 | Version | Distribution |
 | --- | --- |
-| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) | GUI version tag |
+| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI release |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI release |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | Stable GUI |
 | [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | Stable GUI |
 | [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | Stable GUI |

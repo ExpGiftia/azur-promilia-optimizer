@@ -222,6 +222,7 @@ function Invoke-SelectedMode {
         $launch = Get-AzurGameStartInfo $client $CompatibilityMode
         $startPath = $launch.FileName
         if ((!$startPath -or !(Test-Path -LiteralPath $startPath -PathType Leaf)) -and !(Get-AzurProcessAtPath -Path $client.ExePath)) {
+            if (!$CompatibilityMode) { throw (Get-AzurText 'Game executable not found. Check the selected installation folder.' 'ゲームの実行ファイルが見つかりません。選択したインストール先をご確認ください。' '找不到遊戲主程式，請確認所選的安裝資料夾。') }
             throw (Get-AzurText 'Official launcher not found. Check the selected installation folder.' '公式ランチャーが見つかりません。選択したインストール先をご確認ください。' '找不到官方啟動器，請確認所選的安裝資料夾。')
         }
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -298,10 +299,10 @@ function Invoke-SelectedMode {
 
     Write-Host ((Get-AzurText "`n[Launch] Client: {0} ({1})" "`n【起動】対象のクライアント：{0}（{1}）" "`n[啟動] 目標客戶端：{0}（{1}）") -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
 
-    $programLabel = Get-AzurText 'official launcher' '公式ランチャー' '官方啟動器'
+    $programLabel = if ($CompatibilityMode) { Get-AzurText 'official launcher' '公式ランチャー' '官方啟動器' } else { Get-AzurText 'game' 'ゲーム' '遊戲' }
     if (@(Get-AzurProcessAtPath -Path $client.ExePath).Count) {
         Write-Host (Get-AzurText 'The game is already running.' 'ゲームはすでに起動しています。' '遊戲已在執行中。') -ForegroundColor DarkGray
-    } elseif (@(Get-AzurProcessAtPath -Path $startPath).Count) {
+    } elseif ($CompatibilityMode -and @(Get-AzurProcessAtPath -Path $startPath).Count) {
         Write-Host (Get-AzurText 'The official launcher is already running.' '公式ランチャーはすでに起動しています。' '官方啟動器已在執行中。') -ForegroundColor DarkGray
     } else {
         $started = [System.Diagnostics.Process]::Start($launch)
@@ -416,8 +417,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCI7gl2pEturqEm
-# x5YbVjMflqo5boDK9M7dXqjNw/UAVKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAK/rnD6HUMMc6n
+# Wkxevyn3Ztk5U/bV+204KtGQ+BOcZaCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -444,14 +445,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAQYUgW9EbiNSuI4eVKPr+j
-# vFLBbNysRUIT91lfMasLCzANBgkqhkiG9w0BAQEFAASCAYB4wttFlWTjm4UXMuul
-# pMLvNl6y4orYMwqpWYU85tb+GSkSRF9bBI88+uxTp9VvsBHaUXZY05IQggdwHAFW
-# Z+Kzq654ttnd5Puxy7RpfvAJh3Z9ukLLM8h825L2Z1AVzI32KQhR4pXyDDmRPGJg
-# NFGYXIMVL+NFNkX7+7iCAU9EbIqrpDWSWkCmvZkOfOjVfYKfNTsnOQuSc1nZrBnT
-# xAO6/3sL/PNjMacYbZrsBGwa9Blqf2uomH34DP8e8pCq5dw7uEFygS01LEHjaGMn
-# 3GnXLt7hR7aH04ABYq1fBybQBeZDAmYX3FIMB4JSWKFBj/Z2pTT/O0NM4AfJdclZ
-# t1LAdCTGjIqrd+xq2fwOid3XbuxcJiS+QvAPL94aK4hquH5TWdLhQPOfqfd59Eg9
-# TIys3Xa1Ena+aKLX5SbLFB/m0xn2kuYjvxZzIqkVtk+33GmE0K0GOXBbqfk83P+H
-# Da4evakkHtOCBaisH5PNrhSIIpCqPj8J2o70TduPwpCvJBk=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCChG50CsRX18a/j3hosD7jX
+# RUgs+iwu2G1QAJ1mn0Ax/TANBgkqhkiG9w0BAQEFAASCAYCAhBPGbnniBPUWLghJ
+# 3GUal3yh5IdPiK/7y3hS6vcFEhV/0seOZfzoAL2TMlPvZ7qURzUiLIPTpjHX1wS9
+# OQcT7jafCOkqggKNNTHuUseuLmbK5W7Aw5e3PmFktJTBq5+IoQ7hJgx6GEzbaYZ+
+# YicM5QlAU9KL5wZ6wtR/AD2tBhFLtYX0jBjL/12iyrNgm24Kd7nAYw5lpJjjuEak
+# ADcrlScX8u7zbt9Hg7mxuysz/nM56MvK2U4M2+ogcgsOoExCcxMHcE4F1ZS6Ii8I
+# 9J6uwpXEgm9aJRr0z2prdFjQm7+YaT9ZwwD5hm3NtWWSsPL6c9NXEv5A59YzPalT
+# YO9v9Lh3mq4D0aEF4i85BocYuyPCiafBS13hCC7goJQMejIYm20Z0IKUi5dlXsT7
+# JfuZMXAAbfIFtCDnYocMgiSWOq/LSH8Yh0XMFZ5N7xUOyio3l0xS6Pnm6XdS89PH
+# Fx+fo8NepRHBDhqA6NOsF4VQkiGZGpBn+gkiQ9UiwnOKTyg=
 # SIG # End signature block
