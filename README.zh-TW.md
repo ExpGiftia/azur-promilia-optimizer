@@ -14,7 +14,7 @@
 
 </div>
 
-[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 現在可以在「設定」→「軟體更新」檢查版本，或直接開啟 GitHub 發布頁面。
+[v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) · 關閉相容模式後，遊戲仍由官方啟動器啟動。最佳化工具會保留啟動器，也不會將參數傳給遊戲。 [本版變更](RELEASE-NOTES.zh-TW.md)
 
 > 本存放庫的正式版 ZIP 包含 GUI 與 BAT 工具，也可另外下載獨立 GUI 版。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -37,9 +37,9 @@
 
 按一下「執行記錄」右上角的小箭頭，再選「匯出記錄」，檔案總管就會開啟記錄所在的資料夾。操作失敗時也會自動儲存記錄。到 GitHub 回報問題時，請註明伺服器、重現步驟、預期與實際結果，並先檢查記錄中是否含有私人路徑，再附上檔案。
 
-預設會開啟「相容模式（使用官方啟動器）」。在「設定」手動關閉相容模式後，工具才會加上直接啟動參數來啟動遊戲。相容模式下，陸服、台服與韓服可個別切換「保留啟動器」，設定會保留到這次程式關閉為止。日服固定保留啟動器，開關會維持開啟且鎖定，避免遊戲一併結束。
+預設會開啟「相容模式（使用官方啟動器）」。關閉後，最佳化工具會以無參數方式開啟官方啟動器，並讓它保持執行。兩種模式都由啟動器啟動遊戲。相容模式下，陸服、台服與韓服可個別切換「保留啟動器」，設定會保留到這次程式關閉為止。日服固定保留啟動器，開關會維持開啟且鎖定，避免遊戲一併結束。
 
-關閉相容模式時，會提醒 TapTap、WeGame 等平台的玩家優先使用官方啟動器。等待 15 秒後可確認切換為直接啟動或取消。
+關閉相容模式時會顯示確認視窗。等待 15 秒後，即可確認或取消。
 
 **[國際服歷史 GUI v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [操作說明 · v2.0.0](docs/GUI-v2.0.0.zh-TW.md)
 
@@ -50,6 +50,7 @@
 
 | 版本 | 發布方式 |
 | --- | --- |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) | GUI 版本標籤 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | 圖形介面正式版 |
 | [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | 圖形介面正式版 |
 | [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | 圖形介面正式版 |

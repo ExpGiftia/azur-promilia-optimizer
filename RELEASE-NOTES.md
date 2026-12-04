@@ -1,6 +1,6 @@
-## v2.2.0
+## v2.2.1
 
-Open **Options → Software updates** to check for a new version or go directly to GitHub Releases.
+The official launcher starts the game even when compatibility mode is off. The optimizer leaves the launcher open and passes no arguments to the game.
 
 > **Windows may show an untrusted publisher by default.** This release uses a self-signed certificate and does not change Windows trust settings. Verify the certificate before importing it manually. [Certificate instructions](docs/SIGNING.en.md)
 
@@ -8,9 +8,9 @@ Open **Options → Software updates** to check for a new version or go directly 
 
 ## What changed
 
-- A manual check now tells you whether you are up to date, an update is available, or GitHub could not be reached. If a check is already running, your request still shows the result.
-- Version checks have a time limit. If a check fails, you can still open the release page and download the ZIP for your language.
-- The screen translation guide opens the current Foxo release. Extract the Windows x64 portable ZIP and select the folder containing `Foxo.exe`. The glossary is included.
+- With compatibility mode off, the optimizer opens the official launcher without arguments.
+- If the official launcher cannot be found, the optimizer asks you to check the installation folder. Clicking launch while the game is running does not start a second copy.
+- File Explorer and the optimizer window now show the same project icon.
 
 ## Quick start
 

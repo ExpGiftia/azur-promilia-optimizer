@@ -14,7 +14,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 </div>
 
-[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 「設定」→「ソフトウェア更新」から、最新版を確認したり、GitHub の配布ページを開いたりできます。
+[v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) · 互換モードを無効にしても、ゲームは公式ランチャーから起動します。最適化ツールはランチャーを開いたままにし、ゲームに引数を渡しません。 [主な変更点](RELEASE-NOTES.ja.md)
 
 > このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -33,9 +33,9 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 「実行ログ」右上の矢印をクリックし、「ログを書き出す」を選ぶと、保存先がエクスプローラーで開きます。処理に失敗した場合も、ログは自動で保存されます。GitHub でご報告の際は、ご利用のサーバー、再現手順、期待した結果と実際の結果をお知らせください。ログに含まれる個人用フォルダーのパスをご確認のうえ、ファイルを添付してください。
 
-初期設定では「互換モード（公式ランチャーを使用）」が有効です。起動引数を付けてゲームを直接起動するには、「設定」で互換モードを無効にしてください。互換モードでは、中国本土版、台湾版、韓国版の「ランチャーを保持」を個別に設定できます。設定はツールを終了するまで保持されます。日本版ではゲームが終了するのを防ぐため、「ランチャーを保持」は常に有効です。
+初期設定では「互換モード（公式ランチャーを使用）」が有効です。互換モードを無効にすると、最適化ツールは引数を付けずに公式ランチャーを開き、ゲームの起動後もランチャーを開いたままにします。どちらのモードでも、ゲームは公式ランチャーから起動します。互換モードでは、中国本土版、台湾版、韓国版の「ランチャーを保持」を個別に設定できます。設定はツールを終了するまで保持されます。日本版ではゲームが終了するのを防ぐため、「ランチャーを保持」は常に有効です。
 
-互換モードを無効にしようとすると、確認画面が表示されます。TapTap や WeGame などをご利用の場合は、各サービスの公式ランチャーから起動してください。15 秒後に、直接起動に切り替えるか、変更をキャンセルするかを選択できます。
+互換モードを無効にしようとすると、確認画面が表示されます。15 秒後に、設定を変更するかキャンセルするかを選べます。
 
 **[国際版 GUI v2.0.0（旧版）](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [操作ガイド · v2.0.0](docs/GUI-v2.0.0.ja.md)
 
@@ -46,6 +46,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 | バージョン | 公開形式 |
 | --- | --- |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/tree/v2.2.1) | GUI のバージョンタグ |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 |
 | [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 |
 | [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 |

@@ -221,8 +221,8 @@ function Invoke-SelectedMode {
         if (-not $client) { throw (Get-AzurText 'Game client not detected. Please check the installation.' 'クライアントが見つかりません。インストール先をご確認ください。' '找不到遊戲用戶端，請確認安裝位置。') }
         $launch = Get-AzurGameStartInfo $client $CompatibilityMode
         $startPath = $launch.FileName
-        if (-not $startPath -or -not (Test-Path -LiteralPath $startPath -PathType Leaf)) {
-            throw (Get-AzurText 'Launcher or game executable not found. Please check the installation.' '起動ファイルが見つかりません。インストール先をご確認ください。' '找不到啟動程式，請確認安裝位置。')
+        if ((!$startPath -or !(Test-Path -LiteralPath $startPath -PathType Leaf)) -and !(Get-AzurProcessAtPath -Path $client.ExePath)) {
+            throw (Get-AzurText 'Official launcher not found. Check the selected installation folder.' '公式ランチャーが見つかりません。選択したインストール先をご確認ください。' '找不到官方啟動器，請確認所選的安裝資料夾。')
         }
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = [Security.Principal.WindowsPrincipal]::new($identity)
@@ -298,11 +298,12 @@ function Invoke-SelectedMode {
 
     Write-Host ((Get-AzurText "`n[Launch] Client: {0} ({1})" "`n【起動】対象のクライアント：{0}（{1}）" "`n[啟動] 目標客戶端：{0}（{1}）") -f $client.Label, $client.InstallDir) -ForegroundColor Yellow
 
-    $programLabel = if ($CompatibilityMode -and $client.LauncherPath) { (Get-AzurText 'launcher' 'ランチャー' '啟動器') } else { (Get-AzurText 'game executable' 'ゲーム' '遊戲主程式') }
-    if (!$CompatibilityMode -and @(Get-AzurProcessAtPath -Path $client.ExePath).Count) {
+    $programLabel = Get-AzurText 'official launcher' '公式ランチャー' '官方啟動器'
+    if (@(Get-AzurProcessAtPath -Path $client.ExePath).Count) {
         Write-Host (Get-AzurText 'The game is already running.' 'ゲームはすでに起動しています。' '遊戲已在執行中。') -ForegroundColor DarkGray
+    } elseif (@(Get-AzurProcessAtPath -Path $startPath).Count) {
+        Write-Host (Get-AzurText 'The official launcher is already running.' '公式ランチャーはすでに起動しています。' '官方啟動器已在執行中。') -ForegroundColor DarkGray
     } else {
-        if (!$CompatibilityMode) { Write-Host (Get-AzurText 'Starting the game directly. For updates or sign-in issues, enable compatibility mode.' 'ゲームを直接起動します。更新が必要な場合やログインできない場合は、互換モードを有効にしてください。' '正在直接啟動遊戲。如需更新或無法登入，請開啟相容模式。') -ForegroundColor DarkGray }
         $started = [System.Diagnostics.Process]::Start($launch)
         if ($started) { $started.Dispose() }
         Write-Host ((Get-AzurText '  Started {0}: {1}' '  {0}を起動しました：{1}' '  已啟動{0}：{1}') -f $programLabel, $startPath) -ForegroundColor Green
@@ -415,8 +416,8 @@ while ($true) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBqYe3/QBYGD6xa
-# ifKNC0tAIAYc6SpbJ7U4a6GZeqjesqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCI7gl2pEturqEm
+# x5YbVjMflqo5boDK9M7dXqjNw/UAVKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -443,14 +444,14 @@ while ($true) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAUhpvL01UD+CJe4jVu/GJB
-# XoPsIMQf6yHQtweZtjNHtjANBgkqhkiG9w0BAQEFAASCAYAFLpHvtv6K8Hsl229r
-# EbkcP6eaX63LZGVQIiSe3C+yQpYnqpbJw+qguif6HcUOJJTE6T33orZ+kjkZSZmn
-# bts9swBEMmtfcKNbvqA4rjl4BIYd+0qpoTq/b1/RIHY6iMwJvYkbtqEAZH+EzgS1
-# cbouaJE769YNv3W3JC9ZxAN0Iblr11I8D1wAelQ9k/HJvD2TJHKdJfLBNGNR8Ene
-# EoHjNN+2kAWy5/STdY4Ex+5ZyIiKvISJ0sYIKN7iRo6di1GiS/14p77o6Wf3SIfY
-# ifsGaBsDmZb7/WNL7iamSXdAAg1oK5E9qnsjj/Gb0wR7g0z4h7Mn2MoC1SBE1lvH
-# 6/f72iL5I+prC5hy9NpVN5MsWwIoY8SSm6B6qspaTt3EXZFowKR0JRyTWsn7dBGJ
-# pL8n+1U9+tm5oo52ULm6t06N8dmY1nO9HP630MP4sFoPSnn+296/nv6EpEF2WMRA
-# MCZ7qkbQZ9Dbs8eD55kDiSaVfjvJ3X96wFj7xQfpuWGypa0=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAQYUgW9EbiNSuI4eVKPr+j
+# vFLBbNysRUIT91lfMasLCzANBgkqhkiG9w0BAQEFAASCAYB4wttFlWTjm4UXMuul
+# pMLvNl6y4orYMwqpWYU85tb+GSkSRF9bBI88+uxTp9VvsBHaUXZY05IQggdwHAFW
+# Z+Kzq654ttnd5Puxy7RpfvAJh3Z9ukLLM8h825L2Z1AVzI32KQhR4pXyDDmRPGJg
+# NFGYXIMVL+NFNkX7+7iCAU9EbIqrpDWSWkCmvZkOfOjVfYKfNTsnOQuSc1nZrBnT
+# xAO6/3sL/PNjMacYbZrsBGwa9Blqf2uomH34DP8e8pCq5dw7uEFygS01LEHjaGMn
+# 3GnXLt7hR7aH04ABYq1fBybQBeZDAmYX3FIMB4JSWKFBj/Z2pTT/O0NM4AfJdclZ
+# t1LAdCTGjIqrd+xq2fwOid3XbuxcJiS+QvAPL94aK4hquH5TWdLhQPOfqfd59Eg9
+# TIys3Xa1Ena+aKLX5SbLFB/m0xn2kuYjvxZzIqkVtk+33GmE0K0GOXBbqfk83P+H
+# Da4evakkHtOCBaisH5PNrhSIIpCqPj8J2o70TduPwpCvJBk=
 # SIG # End signature block

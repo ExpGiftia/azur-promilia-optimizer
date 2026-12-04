@@ -2,8 +2,8 @@
 $script:AzurLaunchSettingsKey = 'HKEY_CURRENT_USER\Software\ExpGiftia\AzurPromiliaOptimizer\International'
 
 function Get-AzurLauncherCompatibility {
-    $value = [Microsoft.Win32.Registry]::GetValue($script:AzurLaunchSettingsKey, 'LauncherCompatibility', 0)
-    return ($value -is [int] -and $value -eq 1)
+    $value = [Microsoft.Win32.Registry]::GetValue($script:AzurLaunchSettingsKey, 'LauncherCompatibility', 1)
+    return ($null -eq $value -or $value -ne 0)
 }
 
 function Set-AzurLauncherCompatibility([bool]$Enabled) {
@@ -19,31 +19,24 @@ function Select-AzurLaunchClient {
     $launcherOnly = $null
     foreach ($client in $candidates) {
         $hasGame = $client.ExePath -and (Test-Path -LiteralPath $client.ExePath -PathType Leaf)
-        if (!$CompatibilityMode) {
-            if ($hasGame) { return $client }
-            continue
-        }
         $hasLauncher = $client.LauncherPath -and (Test-Path -LiteralPath $client.LauncherPath -PathType Leaf)
         if ($hasGame -and $hasLauncher) { return $client }
         if ($hasGame -and !$gameOnly) { $gameOnly = $client }
         if ($hasLauncher -and !$launcherOnly) { $launcherOnly = $client }
     }
-    if ($gameOnly) { return $gameOnly }
-    return $launcherOnly
+    if ($launcherOnly) { return $launcherOnly }
+    return $gameOnly
 }
 
 function Get-AzurGameStartInfo($Client, [bool]$CompatibilityMode) {
-    $useLauncher = $CompatibilityMode -and $Client.LauncherPath
-    $path = if ($useLauncher) { $Client.LauncherPath } else { $Client.ExePath }
-    if (!$path) { return }
+    $path = $Client.LauncherPath
+    if (!$path -or $path -ieq $Client.ExePath) { return }
     # Windows PowerShell 5.1 Start-Process adds a trailing space to the raw argument string.
     $launch = New-Object System.Diagnostics.ProcessStartInfo
     $launch.FileName = $path
     $launch.WorkingDirectory = [IO.Path]::GetDirectoryName($path)
     $launch.UseShellExecute = $true
-    if (!$CompatibilityMode) {
-        $launch.Arguments = '-start=azurpromilia_launcher'
-    } elseif ($useLauncher -and $Client.Key -eq 'CN' -and [IO.Path]::GetFileName($path) -ieq 'launcher.exe') {
+    if ($CompatibilityMode -and $Client.Key -eq 'CN' -and [IO.Path]::GetFileName($path) -ieq 'launcher.exe') {
         $launch.Arguments = 'source=2'
     }
     return $launch
@@ -52,8 +45,8 @@ function Get-AzurGameStartInfo($Client, [bool]$CompatibilityMode) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCC9TSpZWQo5Jl2J
-# HiO06C4CKKIpyLryJnWDzsmtbBYE8KCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAN0Myegi9I+aBW
+# 66Ir1b/KBUFfVSBp1s3hpvrgrWHjc6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -80,14 +73,14 @@ function Get-AzurGameStartInfo($Client, [bool]$CompatibilityMode) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBldfp9mIPzZo3Xe6Szik+u
-# G6ErhMf5CqyDYV0JT5R7STANBgkqhkiG9w0BAQEFAASCAYDFwHSCDDcpKIITg477
-# hAFfIU7MQXOcKnUAhCHR0tzDQKHS8LlUPQh7n/HgdsoxiZ5dSs40TpzbSMP6E2Ej
-# JYPXXn2ZIz73C24hY1zRK8BX2sCp0sSeOOiVrb89QTIMIM/EcGczRWCn0OxvxwmP
-# ViOKF6PNGQfaKXUsSz+rn2Z6BWWH+4atoRQYJ3X/RmGiYOeeIjOl5Gl1vgHxxAQV
-# 0FQ+d2mqg36KcfRpLMgIN1buiaux/nS7TTdqY7Z/BEo0lLshpRh5XXGJR9JVRTdI
-# xW32cf6TwoMxuwpoRfMKPIntf+xq6v3dqKO5d9TtBNxRbdY27+SAvD+oS1CT6shh
-# djncPD3Ncc1sLpBsmDSJbjfxVIwlufcDy1+cW8/qWwRyRgZcQum/tiTJVX7Lj35x
-# P/6EVzDz7+jK6t3OeuKEqtuVFHNVzTYIFzXWGAbZy33ggaLVdoonC8irhnYmpsp0
-# FPi8/abCeAqoCMT45sBzEADoSA8W3cKE263SfJ5pkUEqpcw=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCB5x46uuk5Fks7Bba1WtIAu
+# 7eMvDBg7gKa4a0bK60b9fjANBgkqhkiG9w0BAQEFAASCAYBCRIETef+mpwh69iSq
+# kcRHUoqiP45ZWQIUylw4FWcjZ4iD8gbX7gZwte/izx+0oXs6vA/367bTe0+jQXuS
+# 21kvddVxQBCPhz6J8SbJB8eObCJx7bFqtRGdtFSxiNm987dGtK5aFSiacXAk/Bsa
+# 70c0WU6EjSKvngRU9B2rmQOgxTjxnRJvvZYweH3hx5lXvanNZcPakt32CrckW2a7
+# mW0f2N8dX8xefZbofps0QNyafluKGxsGs8D4cx+xH2Rj8Qi9GlTw/hbFZk9c2OHI
+# h7QlD5H4gKZvp4PpNl7qQfVE/V6p7fj+AljggdVdCRstKh3XsIDUAZ2uW/7k5Vqj
+# ykuNywL31eDBmKGNtdBfE9RqylP53bn7cx97hfhjYLFm+xAGWVnKWEHiJiu6pcMn
+# 15hZDfctOKqHHt1S+ddey0FanD7HVxDo8DWJbS0lPzXx1nueFLFLr2KrEktoSYzn
+# /thvB8BIiNMOdojjcEFGdER3N3UHn5E6g9BD1+cXMhpPBl0=
 # SIG # End signature block
