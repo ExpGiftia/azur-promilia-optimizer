@@ -1,0 +1,74 @@
+# Mac support — status and test request
+
+**Status: the PC client does not run on Apple Silicon. The only Mac path we can test is an Intel Mac running Windows 10 through Boot Camp. We need Intel Mac testers.**
+
+This page is part of the `test/mac-support` branch and the matching prerelease. The optimizer itself is a Windows application and is unchanged; inside Boot Camp it runs as a normal Windows program.
+
+## Short version
+
+| Mac | Result |
+|---|---|
+| Apple Silicon (M1–M5), macOS + CrossOver / FineWine | **Blocked by ACE.** The anti-cheat refuses the ARM host with error `1-1811-0`: “the security system does not support the current processor architecture; use an x86 device.” |
+| Apple Silicon, CrossOver with Rosetta 2 | Gets further (ACE sees x86-64), but dies in Rosetta’s signal handling (`rosetta error: unexpectedly need to EmulateForward on a synchronous exception`) and still needs Wine patches for the ACE kernel driver. |
+| Apple Silicon + Boot Camp | **Impossible.** Boot Camp does not exist on Apple Silicon. |
+| **Intel Mac + Boot Camp Windows 10** | **The route to test.** Native x86-64 Windows: no Rosetta, no Wine, no architecture check. |
+
+## Why Apple Silicon is blocked
+
+The PC client is an x86-64 Windows build protected by ACE (Anti-Cheat Expert). On Apple Silicon:
+
+1. **Native ARM Wine (FineWine):** ACE reads the ARM64 host and refuses with `1-1811-0`. No graphics backend (DXMT, D3DMetal, MoltenVK) changes this.
+2. **Wine under Rosetta 2 (CrossOver):** ACE accepts the x86-64 process, but Rosetta cannot deliver some faults the protector/ACE relies on. The observed failure is:
+   ```
+   rosetta error: unexpectedly need to EmulateForward on a synchronous exception
+   x86_rip=... x86 instruction bytes: ... (function prologue)
+   ```
+   The patched CrossOver Wine used by the Endfield project fixes two known Rosetta bugs and the new `ACE-CORE` driver, but it is tested for one game only and is not a guaranteed fix for this client.
+3. **The client also ships `ACE-BASE.sys` and `ACE-CORE*.sys`** (the JP build we inspected has `ACE-CORE 27.6.2606.411`). Those are kernel drivers; Wine needs explicit support for every export they call.
+
+## What we need from testers
+
+An **Intel Mac** that officially supports macOS 26 (Tahoe), the last macOS release for Intel:
+
+- MacBook Pro 16-inch 2019 (Radeon Pro 5500M / 5600M)
+- MacBook Pro 13-inch 2020, four Thunderbolt ports
+- iMac 27-inch 2020 (Radeon Pro 5700 / 5700 XT)
+- Mac Pro 2019
+
+Please report:
+
+1. Exact Mac model, CPU, GPU, VRAM, RAM.
+2. macOS version and Boot Camp Windows build (`winver`).
+3. GPU driver version (AMD / Boot Camp).
+4. Whether the official launcher reaches the login screen, and the first error text if it does not.
+5. Launcher log `AppData\logs\main.log` from the same session.
+6. ACE versions and hashes from `C:\Program Files\AntiCheatExpert`.
+7. A screenshot of the login screen (or the error dialog) with the system clock visible.
+
+## Test procedure (summary)
+
+1. Boot Camp Assistant → Windows 10 22H2 x64 ISO → **≥ 200 GB** partition.
+2. Install Boot Camp drivers, then update the AMD GPU driver.
+3. Turn **off** Core Isolation / Memory Integrity, Hyper-V, Virtual Machine Platform, WSL and Windows Sandbox.
+4. Install the official client (or copy the existing ~80 GB install through an exFAT drive).
+5. Run the launcher **as administrator**, allow the ACE driver/service prompts, click Start.
+6. Capture evidence with [`bootcamp-capture.ps1`](bootcamp-capture.ps1):
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\bootcamp-capture.ps1 -WatchMinutes 10 -Screenshot
+   ```
+
+## What this branch adds
+
+- This status page and the test procedure.
+- `bootcamp-capture.ps1`: a read-only Windows collector for system/GPU/driver/ACE/game-log evidence, with optional 5-second process samples and screenshots.
+
+It does **not** modify the optimizer or the game. No Mac-native optimizer is planned while ACE blocks the client on Apple Silicon.
+
+## Reporting
+
+Open an issue on this repository with the model, macOS/Windows versions, GPU driver, and the captured files. Remove personal paths from logs before attaching them.
+
+## Scope and risk
+
+This is compatibility testing on hardware the game vendor does not officially list. Running the client in an unsupported configuration may violate the game’s terms of service. No bypass of ACE is involved: the goal is stock Windows on stock hardware.
