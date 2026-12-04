@@ -14,7 +14,7 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 </div>
 
-[v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) · Choose between the official launcher and direct game launch in Options. [What changed](RELEASE-NOTES.md)
+[v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · This release fixes cases where the optimizer could find the Japanese game but could not find or start its official launcher. [What changed](RELEASE-NOTES.md)
 
 > The release ZIPs in this repository include the GUI and BAT tools. The standalone GUI is also available. [Download the standalone GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -50,6 +50,7 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 
 | Version | Distribution |
 | --- | --- |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | Stable GUI release |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI release |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI release |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | Stable GUI |

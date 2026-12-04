@@ -11,6 +11,19 @@ function Set-AzurLauncherCompatibility([bool]$Enabled) {
         [Microsoft.Win32.RegistryValueKind]::DWord)
 }
 
+
+function Get-AzurRegisteredJpGameDir([string]$DisplayIcon) {
+    if (!$DisplayIcon) { return }
+    $path = ($DisplayIcon -replace ',\s*-?\d+\s*$','').Trim().Trim('"')
+    if ($path -notmatch '^[A-Za-z]:[\\/]' -or [IO.Path]::GetFileName($path) -ine 'AZUPRO_JP_Gamelauncher.exe' -or
+        !(Test-Path -LiteralPath $path -PathType Leaf)) { return }
+    $launcherDir = [IO.Path]::GetDirectoryName($path)
+    if ([IO.Path]::GetFileName($launcherDir) -ine 'AZUPRO_JP_Gamelauncher') { return }
+    $gameDir = Join-Path ([IO.Path]::GetDirectoryName($launcherDir)) 'AZUPRO_JP'
+    if ((Test-Path -LiteralPath (Join-Path $gameDir 'AzurPromiliaJP.exe') -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-Path $gameDir 'AzurPromiliaJP_Data') -PathType Container)) { return $gameDir }
+}
+
 function Select-AzurLaunchClient {
     param($Clients, [string]$Key, [bool]$CompatibilityMode)
     if (!$Key -and $Clients.Count) { $Key = $Clients[0].Key }
@@ -52,8 +65,8 @@ function Get-AzurGameStartInfo($Client, [bool]$CompatibilityMode) {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCWXVPYhJ2eK12N
-# 1cNmJkJPvWu8iZtee89rNaKEkI8H86CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBZfVnsnZLY6NnX
+# h0994VfM8kimvWMTEgek26nk5veGJqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -80,14 +93,14 @@ function Get-AzurGameStartInfo($Client, [bool]$CompatibilityMode) {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAuTN0214se09jKvlsv26Ds
-# pqLZUfLMnPtwCOTijgB3azANBgkqhkiG9w0BAQEFAASCAYDPjRRZau3jl0yVoQHB
-# dox/s03gr4xyPky/Q6bf4y8hKzi811Irqamj8zaDgXI5d81lnsU6+Ie11N/UN29H
-# PLqZVSwGRgXIA/eaHIcAep2vvMSSalc5UbK+qWObOUI9kt1vxWoTv6cchAsOVXsw
-# i0UxRnLvIdL7u2Tfn9cuQ8UP5aCitdSF95GMIIoj+U5m4W6AC+L3Dw2bbvO4zoOC
-# NCJzUUu97+B0OOPCF37eKFjYKhGJHmwiMmjwsHF/l0QWIgScSij2Ko3rXlCrFZYe
-# zx53Zk6Pk/CbT7y84mpeae+J8zOiRIXXUW6/8dKA84fl4f1s8tIXw+6SlM/6xEti
-# BMuQQkvi3D50f6b7o/kLUZLhF9hUsopkps9N6ObiYqTzYFJguc5XeseOHaNGMCD/
-# kewU5FA2aizoz9wK1q78XLcKAm9Jlp2PRiEgj5sCZmB/2VFoaaDSYnmyXvEzU06/
-# DMzhdyVW1pwe9Jjstkj1jNPpo0bv8sqLtpFkkNyeZITbyAQ=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCCGYIGjvnvsY52Ml9ELe+M9
+# RdFvtgj2fdFj1UPdq6DFIzANBgkqhkiG9w0BAQEFAASCAYCv7wH/k7fWFp6vPnxe
+# +a/SfXO/doKERqt+sFTaZb+xTfZ1i1n+cD3M6m1eY3FXuXYUL2dqmy3ChVMclibR
+# nScGnpFjqy+q/Yt0MVKyepnK5hUNoddaB0xAE1JVE2BOOBrtv1tW6G+J3qOmVvtY
+# jTh4lfl6rXfGDWxMglByxdq7F8RUg++FULs3VU6BHevaZNCl/UPlegVctrn1lcTX
+# /Uq7kzGcHq4MyPKVaZve4g/2jiIF7MBLQ9rn5l3jW3UCdZ245yE8E9RDxapnli74
+# lGUCnK3alP4+3GzzX2GcfeSEuE4PYRkzW8ElkapYtXecdcRgKNj79/HuB7Z7xMUf
+# rxNyVjyQU8o5WjPHxh1jcIuibIRyc+YApy8treqmZmNh9pi4HoBsIR8tocFm1xg1
+# 67B8qWT9ui37QTu3N2lv/o8aWMI6D8KXpEMPqS1SuttGqCR3bpNqwceMVgkOKgYA
+# V/+ZEBvRsTeQYMG1QrcWQa7etn1KKvwPXMadQT45uHuXAbo=
 # SIG # End signature block

@@ -14,7 +14,7 @@
 
 </div>
 
-[v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) · 可以在「设置」中切换官方启动器和游戏直启两种方式。 [本版变化](RELEASE-NOTES.zh-CN.md)
+[v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 修复了已找到日服游戏，却找不到或无法打开官方启动器的问题。 [本版变化](RELEASE-NOTES.zh-CN.md)
 
 > 本仓库的正式版 ZIP 包含 GUI 和 BAT 工具。也可下载独立 GUI 版。 [下载独立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -50,6 +50,7 @@
 
 | 版本 | 发布方式 |
 | --- | --- |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | 图形界面正式版 |

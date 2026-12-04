@@ -15,6 +15,8 @@ $ErrorActionPreference = 'SilentlyContinue'
 
 # ---------- Generic helpers ----------
 
+. (Join-Path $PSScriptRoot 'Azur-Launch.ps1')
+
 function Find-ExeUnder {
     <# Find an exe under a directory (depth-limited), skipping anti-cheat/uninstaller files #>
     param([string]$Root, [string]$Name, [int]$MaxDepth = 4)
@@ -66,6 +68,10 @@ function Get-AzurClients {
 
     function Add-Client {
         param([string]$Key, [string]$Label, [string]$Dir, [string]$Exe, [string]$Launcher)
+        if ($Key -eq 'KR' -and $Exe -and !$Launcher) {
+            $candidate = Join-Path ([IO.Path]::GetDirectoryName($Exe)) 'NexonLauncher.exe'
+            if (Test-Path -LiteralPath $candidate -PathType Leaf) { $Launcher = $candidate }
+        }
         if (-not $Exe -and -not $Launcher) { return }
         $id = "$Key|$Exe|$Launcher"
         if ($seen.ContainsKey($id)) { return }
@@ -137,6 +143,11 @@ function Get-AzurClients {
         ForEach-Object {
             $dir = [string]$_.InstallLocation
             if ($_.DisplayName -match 'アズールプロミリア|AZUPRO' -or $dir -match 'Yostar') {
+                $registeredGame = Get-AzurRegisteredJpGameDir $_.DisplayIcon
+                if ($registeredGame) {
+                    $publisherRoot = [IO.Path]::GetDirectoryName($registeredGame)
+                    Add-Client 'JP' 'Azur Promilia JP (Yostar)' $registeredGame (Join-Path $registeredGame 'AzurPromiliaJP.exe') (Join-Path $publisherRoot 'AZUPRO_JP_Gamelauncher\AZUPRO_JP_Gamelauncher.exe')
+                }
                 Add-Client 'JP' 'Azur Promilia JP (Yostar)' $dir `
                     (Find-ExeUnder $dir 'AzurPromiliaJP.exe') `
                     (Find-ExeUnder $dir 'AZUPRO_JP_Gamelauncher.exe')
@@ -298,8 +309,8 @@ Export-ModuleMember -Function *
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDwGpl7pv0d8oAx
-# 2oKwThnmlzpdZPBwo9O88lhsHW51eqCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDg++8B4MLM5YaU
+# sSBxEppOXLrDF+NJcN0/hV/hDY3cuKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -326,14 +337,14 @@ Export-ModuleMember -Function *
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCAVijww1B5S3rjcldZPJZhi
-# q+6zT/edhVNJVbUhcA3l+TANBgkqhkiG9w0BAQEFAASCAYAl4jCeNCanSj5oPgXy
-# zunRkJ9R9OBFwuC9zxzLj4UgIMAxxaIUhCecqhaZeVNga4gy/7NutFcJCACnIme0
-# vObedcH7NDGVLkAdDAKTqxW/9VEHt45p6d+6TQGOpyo0FKulq/0cA5QVfOLsvjrh
-# PaUfzPRs3bKKCvLfyVKIQw868sbVGLpFy7h9I9bXARfrTptGhYleYWh2pK1FqNfM
-# alJLmmXmvgXRKWRSbf5W0Quo92VZYt12E2TrY0Iu+0WvQfzFY15Y0riDuTXfgydp
-# RicH0eA0u4mfBLcbfrrX/HG19GmDCyIOPvRe0MnYkiS8JQjJ3+wLg2MCmPViCZqo
-# Rw5o2BT98alp95bEc8l0bMoft2QISoCLuYJonq9QVs6DzQUvHLTnTSsJtymYQfcH
-# ZwRJ5ulHR7WtKIj/aTn1+6rNt17zuhOUPPNh8O6VGaEEzh4GF1+hTZaG64Hqh81w
-# f6I1lZfgddiGVhBi+U8MbYbjDPTA3qojQ/1f06p4rp1V4bw=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCDrIqgNfiWuoqSeJTXe2Oe2
+# DeWFlv+FtPQK5bQ5Xlh+kjANBgkqhkiG9w0BAQEFAASCAYDs9SoWBVARrOvwWMFt
+# zTBMA6LUbzqn24X5p8oP0uXTenv6bVqDCA6tLoAeuR35g0c4SHqYmRvBEaKIe7Qu
+# RG9rTbVQTo3I1YYMJgBcsiNIMoXXo45SJhGAnSBYwsugEfon4geTr6hW0/1H2Lm0
+# uKXIoNpw9KgjBR0nNnzJoGXQthI/1cQl1k78rE3mPHJOd27dOm/5Cm/XWtfIHN6U
+# AuFPyxqqRp9ky6WAy5rFAUCYDOzpEZ/qAUADAj0jVoojNW1w0LfhRgdSvJvsDDB7
+# 5XUWaACHzVWIPMhp23NRmfRSas6LMJZ8TXzQOIzJV2HA5zg23yRgYqiyZpjxe95Y
+# KFDoYl+2LUcRuaZek3kV+0WIl8n67aHZbR521gidvzGatrFLktO5HE+69IeYNg+5
+# eu/M5eTMRoh6bMBMdeBvyViC9uBVi9OQjxecXCWaMdvxhFC89CpEBe8kUGMdfC+z
+# Wich/kg4HTvcI4uPUT71s1GLxxD8Arown70+8aY3B3iUmD0=
 # SIG # End signature block

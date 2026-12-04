@@ -1,6 +1,6 @@
-## v2.2.2
+## v2.2.3
 
-Choose between the official launcher and direct game launch in Options.
+This release fixes cases where the optimizer could find the Japanese game but could not find or start its official launcher.
 
 > **Windows may show an untrusted publisher by default.** This release uses a self-signed certificate and does not change Windows trust settings. Verify the certificate before importing it manually. [Certificate instructions](docs/SIGNING.en.md)
 
@@ -8,9 +8,9 @@ Choose between the official launcher and direct game launch in Options.
 
 ## What changed
 
-- Compatibility mode is on by default and opens the official launcher. Turn it off to start the selected game executable directly with `-start=azurpromilia_launcher`.
-- Keep launcher open is unavailable during direct launch. Turn compatibility mode back on if you need to update or sign in through the launcher, or if direct launch fails.
-- Changing modes while the game is running does not restart it. The change takes effect the next time you start the game.
+- The optimizer can locate the Japanese launcher when it is installed beside the game or when the installer left the installation path blank in Windows.
+- If the official launcher requires administrator approval, Windows now shows the permission prompt. Cancelling returns you to the optimizer. Direct launch can still detect a Japanese installation that contains only the game.
+- The launch scripts now also look for NexonLauncher.exe beside the selected Korean game executable.
 
 ## Quick start
 

@@ -14,7 +14,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 </div>
 
-[v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) · 「設定」で、公式ランチャーを使う起動方法と、ゲームを直接起動する方法を切り替えられます。 [主な変更点](RELEASE-NOTES.ja.md)
+[v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 日本版のゲームが見つかっても、公式ランチャーを検出または起動できない場合がある問題を修正しました。 [主な変更点](RELEASE-NOTES.ja.md)
 
 > このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -46,6 +46,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 | バージョン | 公開形式 |
 | --- | --- |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 |
