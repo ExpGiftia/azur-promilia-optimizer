@@ -1,10 +1,22 @@
-# Azur Promilia PC 最適化ツール（国際サーバー版：日本 / 韓国 / 台湾）
+<div align="center">
 
-[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 「設定」→「ソフトウェア更新」から、最新版の確認と GitHub の配布ページへの移動ができるようになりました。
+<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
-> このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [独立 GUI 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
+# Azur Promilia PC 最適化ツール（国際サーバー版：日本・韓国・台湾）
 
-[![English](https://img.shields.io/badge/Language-English-2ea44f)](README.md) [![日本語](https://img.shields.io/badge/Language-日本語-e36209)](README.ja.md) [![繁體中文](https://img.shields.io/badge/Language-繁體中文-ea4aaa)](README.zh-TW.md) [![简体中文](https://img.shields.io/badge/Language-简体中文-b07219)](README.zh-CN.md)
+Windows でゲームの起動設定を調整し、シェーダーキャッシュを管理できます。カクつきが気になるときは、CPU、メモリ、GPU の使用状況を記録して原因を調べられます。
+
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a>
+
+<a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a>
+
+</div>
+
+[v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) · 「設定」→「ソフトウェア更新」から、最新版を確認したり、GitHub の配布ページを開いたりできます。
+
+> このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
+
+
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)](LICENSE) [![Code: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/Code-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE-PolyForm-Noncommercial-1.0.0.md)
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
@@ -55,7 +67,7 @@
 
 配布版の BAT メニューを使う場合は、展開先の `Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
-『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本 / 韓国 / 台湾の各サーバー向け）。
+『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本・韓国・台湾の各サーバー向け）。
 
 1. **シェーダーキャッシュがシステムドライブの空き容量を圧迫する**：以前のバージョンでは、起動のたびに約 **450 MB** のキャッシュが `%TEMP%` に書き込まれ、古いファイルが残ることがありました。この問題はゲーム側で修正されました。以前のキャッシュの確認・削除や保存先の移行には、引き続き本ツールをご利用いただけます。
    - 参考動画：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
@@ -70,7 +82,7 @@
 
 1. [Foxo v0.4.0 の配布ページ](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0) からクライアント一式（`Foxo-OCR-JP-win-x64-v0.4.0.zip`）をダウンロードし、書き込み可能なフォルダーに展開してください。
 2. ポータブル版には、日本語から簡体字中国語への翻訳に使う辞書と、2 種類の日本語 OCR モデルが含まれています。
-3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
+3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。Foxo のフォルダーを移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
 
 Foxo でアプリのウィンドウを翻訳するモードを選び、対象のゲームウィンドウを指定してください。既定では、辞書にない認識結果が MyMemory に送信されます。
 
@@ -196,7 +208,7 @@ docs/
 - **DLSS をオフ**（本作の DLSS はフレームレートの低下・断続的なカクつきの原因になります）。FSR またはネイティブ + TAA を使用してください。
 - 適応解像度（動的解像度）をオフにしてください。
 - フレームレート上限をモニターのリフレッシュレートに合わせて、ゲーム内の垂直同期をオフにし、ドライバ/G-Sync を使ってください。
-- プレイ時間とともに重くなるのはメモリリークです。**ゲームを完全に再起動**するのが最も効果的です。
+- 長時間プレイして動作が重くなった場合は、ゲームをいったん終了してから再起動し、改善するかご確認ください。
 
 ## 動作環境
 
