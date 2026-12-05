@@ -8,7 +8,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a>
 
-<a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
+<a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
 
 <a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">コード · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">ドキュメント · CC BY-SA 4.0</a>
 
@@ -16,7 +16,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 > **Mac：** Apple シリコンは未対応です。ACE が ARM 上の PC クライアントを拒否します。唯一の検証ルートは Intel Mac + Boot Camp の Windows 10 です。[対応状況とテスター募集](docs/MAC-SUPPORT.md) · **Intel x86 Mac のテスターを募集しています。**
 
-[v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 日本版のゲームが見つかっても、公式ランチャーを検出または起動できない場合がある問題を修正しました。 [主な変更点](RELEASE-NOTES.ja.md)
+[v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) · 国際版 GUI とランチャー検出を更新しました。 [主な変更点](RELEASE-NOTES.ja.md)
 
 > このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -48,7 +48,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 | バージョン | 公開形式 |
 | --- | --- |
-| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 |
+| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 |

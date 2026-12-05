@@ -1,13 +1,14 @@
-## v2.2.3
+## v2.2.5
 
-This release fixes cases where the optimizer could find the Japanese game but could not find or start its official launcher.
+This release updates the international GUI and launcher detection.
 
 > **Windows may show an untrusted publisher by default.** This release uses a self-signed certificate and does not change Windows trust settings. Verify the certificate before importing it manually. [Certificate instructions](docs/SIGNING.en.md)
 
-[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md)
 
 ## What changed
 
+- The international GUI supports English, Japanese and Traditional Chinese.
 - The optimizer can locate the Japanese launcher when it is installed beside the game or when the installer left the installation path blank in Windows.
 - If the official launcher requires administrator approval, Windows now shows the permission prompt. Cancelling returns you to the optimizer. Direct launch can still detect a Japanese installation that contains only the game.
 - The launch scripts now also look for NexonLauncher.exe beside the selected Korean game executable.

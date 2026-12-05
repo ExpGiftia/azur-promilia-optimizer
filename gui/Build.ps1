@@ -1,10 +1,10 @@
 ﻿[CmdletBinding()]
-param([ValidateSet('en','ja','zh-TW','zh-CN')][string]$Language, [string]$OutputDir)
+param([ValidateSet('en','ja','zh-TW')][string]$Language, [string]$OutputDir)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $cn=Test-Path -LiteralPath (Join-Path $root 'tools\一键启动.ps1')
 if (!$Language) { $Language=if ($cn) {'zh-CN'} else {'en'} }
-if (($cn -and $Language -notin 'en','zh-CN') -or (!$cn -and $Language -eq 'zh-CN')) { throw 'Unsupported package language' }
+if ($cn -and $Language -ne 'zh-CN' -or !$cn -and $Language -eq 'zh-CN') { throw 'Unsupported package language' }
 if (!$OutputDir) { $OutputDir=$root }
 $outputFile=Join-Path ([IO.Directory]::CreateDirectory($OutputDir).FullName) 'Optimizer.exe'
 $locator=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -13,7 +13,7 @@ if (!$vs) { throw 'Install the Visual Studio Desktop development with C++ worklo
 & (Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1') -Arch amd64 -HostArch amd64 -SkipAutomaticLocation | Out-Null
 $dir=Join-Path $PSScriptRoot 'native'
 $tempDir=[IO.Directory]::CreateDirectory((Join-Path ([IO.Path]::GetTempPath()) ('optimizer-build-'+[guid]::NewGuid().ToString('N')))).FullName
-$languageId=@{'en'=0;'ja'=1;'zh-TW'=2;'zh-CN'=3}[$Language]
+$languageId=@{'en'=0;'ja'=1;'zh-TW'=2}[$Language]
 Push-Location -LiteralPath $dir
 try {
     & rc.exe /nologo /fo "$tempDir\ui.res" resources.rc

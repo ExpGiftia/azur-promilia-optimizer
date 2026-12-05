@@ -8,7 +8,7 @@
 
 <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下載</a> · <a href="#快速開始">快速開始</a>
 
-<a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <strong>繁體中文</strong> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
+<strong>繁體中文</strong> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
 <a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">程式碼 · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">文件 · CC BY-SA 4.0</a>
 
@@ -16,7 +16,7 @@
 
 > **Mac：** Apple 晶片暫不支援——ACE 會在 ARM 上攔截 PC 客戶端。唯一可測路線是 Intel Mac 用 Boot Camp 裝 Windows 10。[支援現況與測試招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 測試者。**
 
-[v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 修正了已找到日服遊戲，卻找不到或無法啟動官方啟動器的問題。 [本版變更](RELEASE-NOTES.zh-TW.md)
+[v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) · 更新國際版 GUI 與啟動器偵測。 [本版變更](RELEASE-NOTES.zh-TW.md)
 
 > 本存放庫的正式版 ZIP 包含 GUI 與 BAT 工具，也可另外下載獨立 GUI 版。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -52,7 +52,7 @@
 
 | 版本 | 發布方式 |
 | --- | --- |
-| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 |
+| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | 圖形介面正式版 |

@@ -1,10 +1,10 @@
-## v2.2.3
+## v2.2.5
 
 日本版のゲームが見つかっても、公式ランチャーを検出または起動できない場合がある問題を修正しました。
 
 > **Windows の既定設定では、発行元が信頼されていないと表示される場合があります。** このリリースは自己署名証明書を使用し、Windows の信頼設定を変更しません。手動でインポートする前に証明書をご確認ください。 [証明書の確認方法](docs/SIGNING.ja.md)
 
-[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md)
 
 ## 主な変更点
 

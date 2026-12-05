@@ -1,10 +1,10 @@
-## v2.2.3
+## v2.2.5
 
 修正了已找到日服遊戲，卻找不到或無法啟動官方啟動器的問題。
 
 > **Windows 預設仍可能顯示發行者不受信任。** 此版本使用自我簽署憑證，不會變更 Windows 信任設定。請先驗證憑證，再自行匯入。 [憑證驗證說明](docs/SIGNING.tw.md)
 
-[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md)
 
 ## 本版變更
 
