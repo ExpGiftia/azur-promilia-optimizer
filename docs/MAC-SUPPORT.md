@@ -11,9 +11,11 @@ This page is part of the `test/mac-support` branch and the matching prerelease. 
 | Mac | Result |
 |---|---|
 | Apple Silicon (M1–M5), macOS + CrossOver / FineWine | **Blocked by ACE.** The anti-cheat refuses the ARM host with error `1-1811-0`: “the security system does not support the current processor architecture; use an x86 device.” |
-| Apple Silicon, CrossOver with Rosetta 2 | Gets further (ACE sees x86-64), but dies in Rosetta’s signal handling (`rosetta error: unexpectedly need to EmulateForward on a synchronous exception`) and still needs Wine patches for the ACE kernel driver. |
+| Apple Silicon, CrossOver with Rosetta 2 | Gets further (ACE sees x86-64). Earlier runs died in Rosetta’s signal handling (`rosetta error: unexpectedly need to EmulateForward on a synchronous exception`); with the third-party Endfield patch (tested 2026-12-05) the game starts and no `1-1811-0` appears, but it never presents a frame. **Not usable.** |
 | Apple Silicon + Boot Camp | **Impossible.** Boot Camp does not exist on Apple Silicon. |
 | **Intel Mac + Boot Camp Windows 10** | **The route to test.** Native x86-64 Windows: no Rosetta, no Wine, no architecture check. |
+
+**Update 2026-12-05.** The patched CrossOver runtime does pass the ACE architecture check: the game process starts, Unity initialises, the SDK reaches `SDK Init`, and no `1-1811-0` dialog appears. It then stays on a black screen for 20+ minutes with the process at 30–34 % CPU while the Vulkan instance is destroyed. No login screen. The configuration is unstable and is not recommended — see [the 2026-12-05 experiment](MAC-WINE-2026-12-05.md) for the values involved, why they are suspect, and the risk of a ban.
 
 ## Why Apple Silicon is blocked
 
