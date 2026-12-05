@@ -8,7 +8,7 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download</a> · <a href="#quick-start">Quick start</a>
 
-<a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
+<a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
 <a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">Code · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">Documentation · CC BY-SA 4.0</a>
 
