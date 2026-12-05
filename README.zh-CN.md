@@ -14,7 +14,7 @@
 
 </div>
 
-> **Mac：** Apple 芯片暂不支持——ACE 会在 ARM 上拦截 PC 客户端。唯一可测路线是 Intel Mac 用 Boot Camp 装 Windows 10。[支持现状与测试招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 测试者。**
+> **Mac：** Apple 芯片暂不支持——ACE 会在 ARM 上拦截 PC 客户端。唯一可测路线是 Intel Mac 用 Boot Camp 装 Windows 10。[支持现状与测试招募](docs/MAC-SUPPORT.zh-CN.md) · **急需 Intel x86 Mac 测试者。**
 
 [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 修复了已找到日服游戏，却找不到或无法打开官方启动器的问题。 [本版变化](RELEASE-NOTES.zh-CN.md)
 

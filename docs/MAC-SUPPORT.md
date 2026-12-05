@@ -1,5 +1,7 @@
 # Mac support — status and test request
 
+[English](MAC-SUPPORT.md) · [日本語](MAC-SUPPORT.ja.md) · [繁體中文](MAC-SUPPORT.zh-TW.md) · [简体中文](MAC-SUPPORT.zh-CN.md)
+
 **Status: the PC client does not run on Apple Silicon. The only Mac path we can test is an Intel Mac running Windows 10 through Boot Camp. We need Intel Mac testers.**
 
 This page is part of the `test/mac-support` branch and the matching prerelease. The optimizer itself is a Windows application and is unchanged; inside Boot Camp it runs as a normal Windows program.
