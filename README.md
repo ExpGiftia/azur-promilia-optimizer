@@ -16,6 +16,8 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 > **Mac:** Apple Silicon is not supported — ACE blocks the PC client on ARM. The only test path is an Intel Mac running Windows 10 via Boot Camp. [Status and test request](docs/MAC-SUPPORT.md) · **Intel x86 Mac testers wanted.**
 
+The test GUI supports English, Japanese, Traditional Chinese and Simplified Chinese. Select the display language in Settings.
+
 [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · This release fixes cases where the optimizer could find the Japanese game but could not find or start its official launcher. [What changed](RELEASE-NOTES.md)
 
 > The release ZIPs in this repository include the GUI and BAT tools. The standalone GUI is also available. [Download the standalone GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)

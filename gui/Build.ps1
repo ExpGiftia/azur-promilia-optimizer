@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $cn=Test-Path -LiteralPath (Join-Path $root 'tools\一键启动.ps1')
 if (!$Language) { $Language=if ($cn) {'zh-CN'} else {'en'} }
-if (($cn -and $Language -notin 'en','zh-CN') -or (!$cn -and $Language -eq 'zh-CN')) { throw 'Unsupported package language' }
+if ($cn -and $Language -notin 'en','zh-CN') { throw 'Unsupported package language' }
 if (!$OutputDir) { $OutputDir=$root }
 $outputFile=Join-Path ([IO.Directory]::CreateDirectory($OutputDir).FullName) 'Optimizer.exe'
 $locator=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -32,8 +32,8 @@ try {
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAgSDxJSqegwjD/
-# cP31vAk+xeFOhRP60Vf67m2BQ/LHbKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCCB2YN1ebAvNukC
+# MVXePALD1F+mU2N+RU/VwOE5t7mP16CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -60,14 +60,14 @@ try {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBOwb1tG2/9xq7RaGWiNF3m
-# FARWmETiesrWLjq++Mz1SzANBgkqhkiG9w0BAQEFAASCAYDV7cyiB0o7+xtnNjf2
-# 3lBwRhb7k1EU3OqZHYHloWFR4RFQo5DkywVOIlzidjEDNreJyGBNOCPOJLJwos5d
-# 0upRarEX15NPpkn8nQ5p6exyCdWZqYSEGSrgnUkBXto9WdKe9NRGB7A4Ypuwpm/u
-# 7aYQdubJ3sL2ipSfHjzdcXRiZLpvcLj+qEoqiVVwE9YZWlJBP0B7MpXCsUKOf1yb
-# 0o/ybuRwrfGcjdVwFmDPocr2hQ7w7GTPQ266qxANDg29VPl7f/2Y0+wzAtcbJZZ8
-# O+2CDYFICSma5zLdDjILlHQZhxrFhMs2OzGMo6LGgrE7C1J9OKUOM1hNOhAF/QpT
-# HB3RZbFEBF24Q3wpBBSMsHJZ4lZXvU83KBEfibltlJec2w1VSs4j8W/YgkygiCmw
-# 1cOlvHnjTbZAs7xSe9qAcHv81UzpX4ySzPndB4BNfSZZqLIxknmkoqOd6gp8zTwB
-# xzahz4rKib4D1n/lI8ImnutpPdLD7jnmNonfJ+ncOoRxIvU=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCD9OYrVDK5qPI/0xYO9cGKl
+# NXCelB4bnyE7WoGfQRx7TTANBgkqhkiG9w0BAQEFAASCAYCEW0fBIPS9hA4DUKI3
+# xT/7fJ3K+yewurUPYAjt8hdhhymZzOZVUyxEUnN2vUfaa7FLXSuqbBqvfhD1iViR
+# XCokmXgcPCx9DZ5BJ9VqK7RAQ9UdaMrJSdcOo+M5SdEbe/WocR4WjPBO1m0NNYlK
+# 67aSwW6ExXhd3W8nqVM6VVtLY+sERxDrs96BsJUrEAF8lvhlnQF6JQ94ut9pMDUz
+# 1aNL5TJEphm5Alepg98lx2TZd0R2MITnKWZmebb4O6/XeMols4vSvmp0Ut9+sLlz
+# AhiUCRlVZ2TLnSADuhBN/JqrPKFfl3aKxhuzHgT/7C2VF0yZjZz53KnBLlmADT1G
+# 840VKOEIM+u5BSRwwZDaIe48A60KmLG9t9e62evDnGkaXqGEeZnkadFOJWeYFw3Z
+# drsB3E/MCJVDz9WZe3l7hWIXtZ7k6mLrqbJ3sgm5QJwP2h7B5+O/iikrvg0caDMw
+# gHGnwkTP0TKrBfHjCxzA0EB/owHi279jAGS1zbuMzn2FvAA=
 # SIG # End signature block

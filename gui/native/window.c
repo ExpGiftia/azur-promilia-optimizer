@@ -1254,7 +1254,7 @@ static void command(int id) {
         HMENU lang = CreatePopupMenu();
         const wchar_t *ls[] = {L"English", L"日本語", L"繁體中文", L"简体中文"};
         for (int i = 0; i < 4; i++)
-            if (MAINLAND ? (i == 0 || i == 3) : i != 3)
+            if (!MAINLAND || i == 0 || i == 3)
                 add_menu(lang, 10 + i, ls[i], language == i);
         AppendMenuW(m, MF_POPUP, (UINT_PTR)lang, tr(L"language"));
         HMENU times = CreatePopupMenu();

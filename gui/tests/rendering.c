@@ -133,7 +133,7 @@ int wmain(void) {
     if (create_sample(&a, 608, 120) && create_sample(&b, 608, 120)) {
         const wchar_t *labels[] = {L"Optimize & launch game", L"最適化してゲームを起動", L"最佳化並啟動遊戲",
                                    L"优化并启动游戏"};
-        const int locales[] = {0, 1, 2};
+        const int locales[] = {0, 1, 2, 3};
         const int weights[] = {400, 600, 700};
         const int scales[] = {96, 120, 144, 192};
         result = 0;

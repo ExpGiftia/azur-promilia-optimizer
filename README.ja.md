@@ -16,6 +16,8 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 > **Mac：** Apple シリコンは未対応です。ACE が ARM 上の PC クライアントを拒否します。唯一の検証ルートは Intel Mac + Boot Camp の Windows 10 です。[対応状況とテスター募集](docs/MAC-SUPPORT.ja.md) · **Intel x86 Mac のテスターを募集しています。**
 
+テスト版の GUI は英語、日本語、繁体字中国語、簡体字中国語に対応しています。表示言語は「設定」からお選びいただけます。
+
 [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) · 日本版のゲームが見つかっても、公式ランチャーを検出または起動できない場合がある問題を修正しました。 [主な変更点](RELEASE-NOTES.ja.md)
 
 > このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
