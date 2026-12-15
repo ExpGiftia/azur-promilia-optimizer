@@ -16,7 +16,9 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 > **Mac:** Apple Silicon is not supported — ACE blocks the PC client on ARM. The only test path is an Intel Mac running Windows 10 via Boot Camp. [Status and test request](docs/MAC-SUPPORT.md) · **Intel x86 Mac testers wanted.**
 
-[v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) · This release updates the international GUI and launcher detection. [What changed](RELEASE-NOTES.md)
+[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · Use **RAM disk** directly in the optimizer. **Cache management** combines cache migration and logon repair in the original four-column layout. [RAM disk and cache management](RELEASE-NOTES.md)
+
+Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentation option only. Updates use GitHub Releases.
 
 > The release ZIPs in this repository include the GUI and BAT tools. The standalone GUI is also available. [Download the standalone GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -39,7 +41,7 @@ Select your game client and use the large **Optimize & launch game** button on t
 
 Click the arrow in the upper-right corner of **Activity log** and choose **Export log**. File Explorer opens the folder containing the file. A failed operation also saves a log. When reporting it on GitHub, include your server, the steps you took, and the expected and actual results. Check the log for personal paths before attaching it.
 
-Compatibility mode is on by default and opens the official launcher. Turn it off to start the selected game executable directly with `-start=azurpromilia_launcher`. Keep launcher open is unavailable during direct launch. Turn compatibility mode back on if you need to update or sign in through the launcher, or if direct launch fails. In compatibility mode, CN, TW, and KR each have a Keep launcher open setting for the current session. The switch is locked on for JP to prevent the game from closing with the launcher.
+Compatibility mode is on by default and opens the official launcher. Turn it off to start the selected game executable directly with `-start=azurpromilia_launcher`. Keep launcher open is unavailable during direct launch. Turn compatibility mode back on if you need to update or sign in through the launcher, or if direct launch fails. In compatibility mode, TW and KR each have a Keep launcher open setting for the current session. The switch is locked on for JP to prevent the game from closing with the launcher.
 
 When turning off compatibility mode, wait 15 seconds in the confirmation dialog, then confirm or cancel.
 
@@ -52,6 +54,7 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 
 | Version | Distribution |
 | --- | --- |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | Stable GUI release |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | Stable GUI release |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI release |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI release |
@@ -76,9 +79,9 @@ Extract the whole folder, double-click `Start-Optimized.bat` and choose **[1]** 
 
 One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** on the international servers (anything outside mainland China):
 
-1. **The system drive gets endlessly filled with shader cache** - every launch re-writes ~450 MB of `ShaderProgramCodeCache` into `%TEMP%` and never cleans up the old files. A few days of playing can waste several GB and burn SSD write endurance.
+1. **The system drive gets endlessly filled with shader cache** - every launch re-writes `450 MB of `ShaderProgramCodeCache` into `%TEMP%` and never cleans up the old files. A few days of playing can waste several GB and burn SSD write endurance.
    - Reference: [你的C盘正在被蓝色星原无限塞屎 (Bilibili)](https://www.bilibili.com/video/BV1C714zyEs7/)
-2. **Stutter** - the bottleneck is **not the GPU**: it's CPU single-thread + RAM + the engine itself. The launcher steals CPU/RAM in the background, DLSS is buggy, and the game leaks memory over time.
+2. **Stuttering** can have several causes. Record CPU, GPU and memory usage during the same scene before and after changing one setting.
    - References: [technical analysis](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [why closing the launcher makes the game smoother](https://www.bilibili.com/video/BV1js11zXEBd)
 
 ## Screen translation with Foxo

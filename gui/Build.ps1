@@ -6,6 +6,7 @@ $cn=Test-Path -LiteralPath (Join-Path $root 'tools\一键启动.ps1')
 if (!$Language) { $Language=if ($cn) {'zh-CN'} else {'en'} }
 if ($cn -and $Language -ne 'zh-CN' -or !$cn -and $Language -eq 'zh-CN') { throw 'Unsupported package language' }
 if (!$OutputDir) { $OutputDir=$root }
+$OutputDir=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
 $outputFile=Join-Path ([IO.Directory]::CreateDirectory($OutputDir).FullName) 'Optimizer.exe'
 $locator=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs=& $locator -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -28,12 +29,11 @@ try {
     [IO.Directory]::Delete($tempDir)
 }
 
-
 # SIG # Begin signature block
 # MIIHbwYJKoZIhvcNAQcCoIIHYDCCB1wCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAgSDxJSqegwjD/
-# cP31vAk+xeFOhRP60Vf67m2BQ/LHbKCCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAf6hRAqM6Kjj9U
+# fuUbUczn3PcMMZx9doBPzXT2mDRii6CCBEYwggRCMIICqqADAgECAhAkrpYa0MrH
 # uEf6P6t3S1+IMA0GCSqGSIb3DQEBCwUAMDkxNzA1BgNVBAMMLkV4cEdpZnRpYSBB
 # enVyIFByb21pbGlhIE9wdGltaXplciBDb2RlIFNpZ25pbmcwHhcNMjYxMTMwMjMz
 # ODEzWhcNMjkxMTMwMjM0ODEzWjA5MTcwNQYDVQQDDC5FeHBHaWZ0aWEgQXp1ciBQ
@@ -60,14 +60,14 @@ try {
 # dGlhIEF6dXIgUHJvbWlsaWEgT3B0aW1pemVyIENvZGUgU2lnbmluZwIQJK6WGtDK
 # x7hH+j+rd0tfiDANBglghkgBZQMEAgEFAKCBhDAYBgorBgEEAYI3AgEMMQowCKAC
 # gAChAoAAMBkGCSqGSIb3DQEJAzEMBgorBgEEAYI3AgEEMBwGCisGAQQBgjcCAQsx
-# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBOwb1tG2/9xq7RaGWiNF3m
-# FARWmETiesrWLjq++Mz1SzANBgkqhkiG9w0BAQEFAASCAYDV7cyiB0o7+xtnNjf2
-# 3lBwRhb7k1EU3OqZHYHloWFR4RFQo5DkywVOIlzidjEDNreJyGBNOCPOJLJwos5d
-# 0upRarEX15NPpkn8nQ5p6exyCdWZqYSEGSrgnUkBXto9WdKe9NRGB7A4Ypuwpm/u
-# 7aYQdubJ3sL2ipSfHjzdcXRiZLpvcLj+qEoqiVVwE9YZWlJBP0B7MpXCsUKOf1yb
-# 0o/ybuRwrfGcjdVwFmDPocr2hQ7w7GTPQ266qxANDg29VPl7f/2Y0+wzAtcbJZZ8
-# O+2CDYFICSma5zLdDjILlHQZhxrFhMs2OzGMo6LGgrE7C1J9OKUOM1hNOhAF/QpT
-# HB3RZbFEBF24Q3wpBBSMsHJZ4lZXvU83KBEfibltlJec2w1VSs4j8W/YgkygiCmw
-# 1cOlvHnjTbZAs7xSe9qAcHv81UzpX4ySzPndB4BNfSZZqLIxknmkoqOd6gp8zTwB
-# xzahz4rKib4D1n/lI8ImnutpPdLD7jnmNonfJ+ncOoRxIvU=
+# DjAMBgorBgEEAYI3AgEVMC8GCSqGSIb3DQEJBDEiBCBgG6YcUSc8w3KQtCChAnv4
+# KPP98JzbRPciSzULnO2Y/jANBgkqhkiG9w0BAQEFAASCAYCK1VZrO4R9W3PXE+IF
+# ppMLny9x8eAqya+QGJa0hrHa5cE62M8oGS0ImnmZ9jVeTFalHI48ocRelSlZqe/N
+# iSzkf6Oy6hTS0gnA3/34IExnmlvDDgq2x2ukw+xleUTFtk+ozSljzT8uZL5YySe3
+# Pk6TNqMnWOzBtkURYFOUHoWDsYyLbrU6aRDttK6iBTv4sRGX3wNNJHnab3FURRqx
+# vE+rqtLo4w+B1FGFqL7pYONFJIrOi1DW2hajl7Qq0fNIBNp/H+LEgicsxwJZYX5g
+# uxkLs0zOurA409a2IkyXP0lS/l9RU+vG0Tw/BXX2gWbZ8IWyCb2gf3MZDW9ZA8I2
+# 8/SsFZfpxsQmE8/LxuDWaML2HcHUuAdD+l4M/7MQM5caMyBy29Ust7B3gAePFg7U
+# CEUbTa2R1KMYyeIIzgdhqBOA7sjdC4yvz1i+sr/qh5YNXctB5r4yk6IeJ3Hi3lMk
+# 0Pf3X4NAzoqbeZo+PSb4P1O7keVidVIlRkMEyzsxxKz24gs=
 # SIG # End signature block

@@ -16,7 +16,9 @@
 
 > **Mac：** Apple 晶片暫不支援——ACE 會在 ARM 上攔截 PC 客戶端。唯一可測路線是 Intel Mac 用 Boot Camp 裝 Windows 10。[支援現況與測試招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 測試者。**
 
-[v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) · 更新國際版 GUI 與啟動器偵測。 [本版變更](RELEASE-NOTES.zh-TW.md)
+[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · 主畫面新增「記憶體磁碟」。快取移轉和登入自動修復整合到「快取管理」，維持原有四欄配置。 [記憶體磁碟與快取管理](RELEASE-NOTES.zh-TW.md)
+
+請依需求下載英文、日文或繁體中文 ZIP。簡體中文僅提供說明文件。更新請使用 GitHub Releases。
 
 > 本存放庫的正式版 ZIP 包含 GUI 與 BAT 工具，也可另外下載獨立 GUI 版。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -39,7 +41,7 @@
 
 按一下「執行記錄」右上角的小箭頭，再選「匯出記錄」，檔案總管就會開啟記錄所在的資料夾。操作失敗時也會自動儲存記錄。到 GitHub 回報問題時，請註明伺服器、重現步驟、預期與實際結果，並先檢查記錄中是否含有私人路徑，再附上檔案。
 
-相容模式預設為開啟。點選「最佳化並啟動遊戲」會開啟官方啟動器。關閉相容模式後，最佳化工具會將 `-start=azurpromilia_launcher` 傳給所選伺服器的遊戲主程式，直接啟動遊戲。 直接啟動時無法操作「保留啟動器」開關。如果需要更新、登入，或無法直接啟動遊戲，請重新開啟相容模式。 相容模式下，陸服、台服與韓服可個別切換「保留啟動器」，設定會保留到這次程式關閉為止。日服固定保留啟動器，開關會維持開啟且鎖定，避免遊戲一併結束。
+相容模式預設為開啟。點選「最佳化並啟動遊戲」會開啟官方啟動器。關閉相容模式後，最佳化工具會將 `-start=azurpromilia_launcher` 傳給所選伺服器的遊戲主程式，直接啟動遊戲。 直接啟動時無法操作「保留啟動器」開關。如果需要更新、登入，或無法直接啟動遊戲，請重新開啟相容模式。 相容模式下，台服與韓服可個別切換「保留啟動器」，設定會保留到這次程式關閉為止。日服固定保留啟動器，開關會維持開啟且鎖定，避免遊戲一併結束。
 
 關閉相容模式時會顯示確認視窗。等待 15 秒後，即可確認或取消。
 
@@ -52,6 +54,7 @@
 
 | 版本 | 發布方式 |
 | --- | --- |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
@@ -78,7 +81,7 @@
 
 1. **系統碟被著色器快取無限塞爆**：每次啟動遊戲都會把約 **450 MB** 的 `ShaderProgramCodeCache` 重新寫進 `%TEMP%`，而且不會清掉舊檔案。玩個幾天就可能浪費好幾 GB，還白耗 SSD 寫入壽命。
    - 參考影片：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
-2. **卡頓**：瓶頸**不是顯示卡**，而是 CPU 單執行緒 + 記憶體 + 引擎本身。啟動器在背景搶 CPU/記憶體、DLSS 有 bug、遊戲玩越久記憶體洩漏越嚴重。
+2. **卡頓**可能與處理器、顯示卡、記憶體或背景程式有關。建議一次只調整一項設定，在相同場景比較執行記錄。
    - 參考影片：[技術分析：效能問題究竟因何而起？](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[為什麼關掉遊戲啟動器，遊戲能夠變流暢？](https://www.bilibili.com/video/BV1js11zXEBd)
 
 繁中壓縮檔內的入口為 `Start-Optimized.bat`、`Restore-Performance.bat` 和 `Performance-Monitor.bat`。從原始碼目錄執行時，請使用名稱以 `-zh-TW.bat` 結尾的對應檔案。選單接受半形和全形數字。部分詳細工具輸出與 Windows 系統訊息會以英文或系統顯示語言呈現。

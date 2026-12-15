@@ -52,7 +52,7 @@ Please report:
 3. Turn **off** Core Isolation / Memory Integrity, Hyper-V, Virtual Machine Platform, WSL and Windows Sandbox.
 4. Install the official client (or copy the existing ~80 GB install through an exFAT drive).
 5. Run the launcher **as administrator**, allow the ACE driver/service prompts, click Start.
-6. Capture evidence with [`bootcamp-capture.ps1`](bootcamp-capture.ps1):
+6. Capture evidence with [`bootcamp-capture.ps1`](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.2.6/docs/bootcamp-capture.ps1):
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\bootcamp-capture.ps1 -WatchMinutes 10 -Screenshot
