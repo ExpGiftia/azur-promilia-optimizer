@@ -1,20 +1,21 @@
-## v2.2.5
+## v2.2.6
 
-This release updates the international GUI and launcher detection.
+**English** · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
-> **Windows may show an untrusted publisher by default.** This release uses a self-signed certificate and does not change Windows trust settings. Verify the certificate before importing it manually. [Certificate instructions](docs/SIGNING.en.md)
+Use **RAM disk** directly in the optimizer. **Cache management** combines cache migration and logon repair in the original four-column layout.
 
-[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md)
+Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentation option only. Updates use GitHub Releases.
 
-## What changed
+Text is rasterized at the current display DPI. The renderer was checked at every integer DPI from 96 to 480 in light and dark themes. A busy drive letter, damaged settings or a missing backup can now be handled before changing cache paths.
 
-- The international GUI supports English, Japanese and Traditional Chinese.
-- The optimizer can locate the Japanese launcher when it is installed beside the game or when the installer left the installation path blank in Windows.
-- If the official launcher requires administrator approval, Windows now shows the permission prompt. Cancelling returns you to the optimizer. Direct launch can still detect a Japanese installation that contains only the game.
-- The launch scripts now also look for NexonLauncher.exe beside the selected Korean game executable.
+### RAM disk and cache management
 
-## Quick start
+Open **Maintenance → RAM disk → Check status**. Close the game and its launcher, including the tray icon. Choose a size from 1 to 8 GB and decide whether to rebuild at sign-in. These two settings apply to the next installation. Choose **Install and migrate**, check the confirmation and approve the Windows prompt.
 
-Extract the ZIP for your language to a writable folder and open `Optimizer.exe`. To report a problem, expand the menu beside the activity log and export it. Include the server, steps and any error code. Review personal paths before sharing the log.
+The optimizer backs up the shader caches it finds for all installed regions, including shared paths. New files go to the RAM disk. The default is 1 GB, allocated dynamically. The first choice is R. If the preferred or saved drive letter is occupied by another volume, the optimizer randomly selects a free letter from D through Z and updates the links. If none is available, it stops. **Check status** shows the actual letter, links and scheduled tasks.
 
-[User guide · v2.0.0](docs/GUI-v2.0.0.md)
+**Release disk, keep settings** restores the original folders. Use **Start RAM disk** to mount again. **Restore and uninstall** also removes the scheduled tasks and configuration. Automatic release after exit performs a full removal once both the game and launcher have closed. Temporary data disappears on release or restart. Keep personal files off this disk.
+
+Before changing the cache location, release the disk. To upgrade tasks installed by the older standalone tool, restore and uninstall first, then install from the optimizer. Windows PowerShell 5.1 and ImDisk are required. If the driver is missing, installation requires internet access and administrator approval. If a request times out, check status and the activity log before retrying.
+
+[Windows may report an untrusted publisher because the certificate is self-signed.](docs/SIGNING.en.md)

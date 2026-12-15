@@ -16,7 +16,9 @@
 
 > **Mac：** Apple 芯片暂不支持——ACE 会在 ARM 上拦截 PC 客户端。唯一可测路线是 Intel Mac 用 Boot Camp 装 Windows 10。[支持现状与测试招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 测试者。**
 
-[v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) · 更新国际服 GUI 与启动器检测。 [本版变化](RELEASE-NOTES.zh-CN.md)
+[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · 主界面新增「内存盘」。迁移缓存和登录自愈合并到「缓存管理」，沿用原来的四列布局。 [内存盘与缓存管理](RELEASE-NOTES.zh-CN.md)
+
+国际服仅提供英语、日语和繁体中文安装包。简体中文只作为文档语言提供。更新通过 GitHub Releases 获取。
 
 > 本仓库的正式版 ZIP 包含 GUI 和 BAT 工具。也可下载独立 GUI 版。 [下载独立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
@@ -27,19 +29,17 @@
 >
 > 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](docs/SIGNING.cn.md)
 
-本分支的图形界面使用 C 编写，可在 Windows 上独立运行。安装 Visual Studio 2022 的“使用 C++ 的桌面开发”工作负载和 Windows SDK 后，可用下方命令编译，再打开 `Optimizer.exe`。点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
+完整解压所选语言的 ZIP 后打开 `Optimizer.exe`。点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
 
 在「设置 → 软件更新」可以检查最新版本，也可以选择 GitHub Releases 打开下载页。
 
-    .\gui\Build.ps1 -Language zh-TW
-
 界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](LICENSE-Source-Han-Sans.txt)
 
-此分支的 GUI 将「优化并启动游戏」单独放在左侧，选好客户端后即可启动，右侧可以预览或清理缓存。在兼容模式下选择日服后会锁定「保留启动器」。界面优先使用 GPU 绘制，显卡不可用或渲染中断时会自动切换为软件渲染。运行日志会显示实际使用的显卡或回退错误码。
+主界面左侧是「优化并启动游戏」，选好客户端后即可启动，右侧可以预览或清理缓存。在兼容模式下选择日服后会锁定「保留启动器」。界面优先使用 GPU 绘制，显卡不可用或渲染中断时会自动切换为软件渲染。运行日志会显示实际使用的显卡或回退错误码。
 
 在「运行日志」右上角点击小箭头，选择「导出日志」。资源管理器会打开保存目录。操作失败时也会自动保存日志。提交 GitHub Issue 时，请写明服务器、复现步骤、预期和实际结果，检查日志里的个人路径后再附上文件。
 
-默认开启兼容模式，点击「优化并启动游戏」会打开官方启动器。关闭后，优化器会将 `-start=azurpromilia_launcher` 传给所选区服的游戏主程序，直接启动游戏。 直启时「保留启动器」开关不可用。需要更新、登录或直启失败时，请重新开启兼容模式。 兼容模式下，国服、台服和韩服可分别切换「保留启动器」，本次运行期间会记住各区服的选择。日服固定保留启动器，开关显示为开启且锁定，避免游戏随启动器退出。
+默认开启兼容模式，点击「优化并启动游戏」会打开官方启动器。关闭后，优化器会将 `-start=azurpromilia_launcher` 传给所选区服的游戏主程序，直接启动游戏。 直启时「保留启动器」开关不可用。需要更新、登录或直启失败时，请重新开启兼容模式。 兼容模式下，台服和韩服可分别切换「保留启动器」，本次运行期间会记住各区服的选择。日服固定保留启动器，开关显示为开启且锁定，避免游戏随启动器退出。
 
 关闭兼容模式时会显示确认提示。等待 15 秒后可以确认或取消。
 
@@ -52,6 +52,7 @@
 
 | 版本 | 发布方式 |
 | --- | --- |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
@@ -78,7 +79,7 @@
 
 1. **系统盘被着色器缓存无限塞满**：每次启动游戏都会把约 **450 MB** 的 `ShaderProgramCodeCache` 重新写进 `%TEMP%`，而且不会清理旧文件。玩上几天就可能浪费数 GB 空间，还白白消耗 SSD 写入寿命。
    - 参考视频：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
-2. **卡顿**：瓶颈**不是显卡**，而是 CPU 单线程 + 内存 + 引擎本身。启动器在后台抢 CPU/内存、DLSS 有 bug、游戏越玩越卡（内存泄漏）。
+2. **卡顿**可能与处理器、显卡、内存或后台程序有关。建议每次只改一项设置，在同一场景对比运行记录。
    - 参考视频：[技术分析：性能问题究竟因何而起？](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[为什么关掉游戏启动器，游戏能够变流畅？](https://www.bilibili.com/video/BV1js11zXEBd)
 
 ## 用 Foxo 进行屏幕翻译
