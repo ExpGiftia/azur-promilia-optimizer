@@ -105,6 +105,28 @@ In Foxo, choose application-window translation and select the game window. By de
 
 For BAT option 5, use the Foxo source installation in the [v1.1.0 guide](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v1.1.0/README.md). Open the BAT as a standard user. The optimizer requests elevation separately.
 
+### Foxo FAQ
+
+**Which ZIP should I download?**
+
+Choose the optimizer alone if you already have Foxo or do not need translation. For a first installation with translation, extract the Full ZIP and keep the entire `Foxo/` folder.
+
+**What if Translate screen does nothing or opens an older copy?**
+
+Run `Foxo/Foxo.exe` from the extracted Full ZIP. If it starts, open **Options → Foxo setup and location** and select the folder containing that executable. If files are missing, verify the ZIP against SHA256SUMS.txt and extract it to a new folder.
+
+**How do I update Foxo separately?**
+
+Check for updates in Foxo under **Settings → Software updates**. To update a stable copy manually, close Foxo and replace only `Foxo.exe` using the standalone download above. Keep your settings, glossary and models.
+
+**What if a model fails to load or no text is recognized?**
+
+Check for model files in `models/ocr/` next to `Foxo.exe`. If missing, extract the Full ZIP again. If the model loads, reselect the game window and compare both Japanese models under **Settings → Performance** using a clear Japanese menu.
+
+**Why is there no Simplified Chinese international ZIP?**
+
+The international optimizer comes in English, Japanese and Traditional Chinese. Simplified Chinese is available for documentation. The interface language does not change Foxo’s Japanese to Simplified Chinese translation.
+
 ## Server coverage (checked 2026-11-30)
 
 | Server | Publisher | Client files | Cache directory (auto-detected) | Coverage |
