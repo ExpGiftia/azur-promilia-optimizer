@@ -1,6 +1,6 @@
-## v2.2.7-beta.1
+## v2.2.7
 
-> Windows x64 向けの未署名 GUI ベータ版です。Windows 実機での動作は未確認です。安定版と復元用ファイルを残し、新しいフォルダーに展開してください。GitHub からの手動ダウンロードのみで、BAT ツールは含まれません。
+> Windows x64 向けの GUI 正式版です。ダウンロードした ZIP のハッシュを SHA256SUMS.txt と照合してください。実際のゲームでの動作は未確認です。安定版と復元用ファイルを残し、新しいフォルダーに展開してください。GitHub からの手動ダウンロードのみで、BAT ツールは含まれません。
 
 [English](RELEASE-NOTES.md) · **日本語** · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
