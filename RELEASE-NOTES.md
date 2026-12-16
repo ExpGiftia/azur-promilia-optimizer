@@ -1,3 +1,11 @@
+## v2.2.7
+
+**English** · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
+
+If optimization fails, choosing to launch anyway now rolls back changes made during this attempt. The optimizer waits for the game process or, in compatibility mode, the launcher before reporting success.
+
+The GUI now remembers the previous Game DVR capture preference across sessions. Restoring performance settings restores the saved value or removes the value if it was originally absent. A later manual change to a nonzero value is preserved. Settings changed before this version cannot be reconstructed.
+
 ## v2.2.6
 
 **English** · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)

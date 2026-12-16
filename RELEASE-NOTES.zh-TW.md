@@ -1,3 +1,11 @@
+## v2.2.7
+
+[English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · **繁體中文** · [简体中文](RELEASE-NOTES.zh-CN.md)
+
+最佳化失敗後選擇僅啟動時，工具會先復原本次變更，再等待遊戲程序出現。相容模式下，偵測到官方啟動器也視為啟動成功。
+
+圖形介面會保存首次變更前的 Game DVR 擷取設定。重新開啟工具後還原效能設定，可恢復原值或移除原先不存在的項目。手動改為非零的值會保留。舊版未記錄的原值無法追溯。
+
 ## v2.2.6
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · **繁體中文** · [简体中文](RELEASE-NOTES.zh-CN.md)

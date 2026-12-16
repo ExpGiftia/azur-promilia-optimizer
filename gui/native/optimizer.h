@@ -28,6 +28,7 @@
 #define WAIT_SYSTEM_MS 120000
 #define WAIT_ELEVATED_MS 300000
 #define WAIT_LAUNCH_MS 600000
+#define LAUNCH_CONFIRM_MS 60000
 #define WAIT_UPDATE_MS 900000
 typedef wchar_t Path[CAP];
 typedef struct {
@@ -107,7 +108,6 @@ BOOL start_foxo_exe(const wchar_t *exe);
 BOOL system_action(const Job *job);
 BOOL monitor_action(const Job *job);
 BOOL setup_defender(BOOL remove, BOOL all);
-BOOL dvr(void);
 BOOL run_system(const wchar_t *name, const wchar_t *args, DWORD *code);
 BOOL execute_job(const Job *job);
 BOOL schedule_action(const Job *job);
