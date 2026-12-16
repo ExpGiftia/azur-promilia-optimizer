@@ -16,11 +16,19 @@
 
 > **Mac：** Apple 晶片暫不支援——ACE 會在 ARM 上攔截 PC 客戶端。唯一可測路線是 Intel Mac 用 Boot Camp 裝 Windows 10。[支援現況與測試招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 測試者。**
 
-[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · 主畫面新增「記憶體磁碟」。快取移轉和登入自動修復整合到「快取管理」，維持原有四欄配置。 [記憶體磁碟與快取管理](RELEASE-NOTES.zh-TW.md)
+### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
+
+| 介面語言 | 僅最佳化工具 | 完整包 · Optimizer + Foxo v0.6.2 |
+| --- | --- | --- |
+| English | [GUI · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-en.zip) | [Full · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-en.zip) |
+| 日本語 | [GUI · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-ja.zip) | [Full · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-ja.zip) |
+| 繁體中文 | [GUI · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-zh-TW.zip) | [Full · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-zh-TW.zip) |
+
+選一個 ZIP 解壓縮到新資料夾，執行 `Optimizer.exe`。完整包內含 Foxo v0.6.2，可將日文翻譯為簡體中文。點選「螢幕翻譯」或開啟 `Foxo/Foxo.exe` 即可使用。兩種版本均不含 BAT 指令碼。
+
+單獨下載 Foxo v0.6.2 · [完整可攜版](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新程式](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
 請依需求下載英文、日文或繁體中文 ZIP。簡體中文僅提供說明文件。更新請使用 GitHub Releases。
-
-> 本存放庫的正式版 ZIP 包含 GUI 與 BAT 工具，也可另外下載獨立 GUI 版。 [下載獨立 GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 
 **專案介紹影片 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
@@ -54,6 +62,7 @@
 
 | 版本 | 發布方式 |
 | --- | --- |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 |
 | [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
@@ -88,9 +97,9 @@
 
 ## 使用 Foxo 翻譯遊戲畫面
 
-點選主畫面的「螢幕翻譯」即可單獨開啟 Foxo v0.4.0。這個版本會將日文翻譯成簡體中文。
+點選主畫面的「螢幕翻譯」即可單獨開啟 Foxo v0.6.2。這個版本會將日文翻譯成簡體中文。
 
-1. 前往 [Foxo v0.4.0 下載頁](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0)，下載完整用戶端 `Foxo-OCR-JP-win-x64-v0.4.0.zip`，並解壓縮到可寫入的資料夾。
+1. 使用完整包可略過此步。若只下載最佳化工具，請將 [Foxo 可攜版](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) 解壓縮到可寫入的資料夾。
 2. 可攜版已包含日中詞庫與兩款日文 OCR 模型。
 3. 點選「螢幕翻譯」。若顯示安裝說明，請點選「選擇資料夾並啟動」，選取存放 `Foxo.exe` 的資料夾。之後即可直接啟動。若移動程式，可到設定裡的「Foxo 安裝與位置」重新選取。
 

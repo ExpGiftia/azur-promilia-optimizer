@@ -16,11 +16,19 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 > **Mac：** Apple シリコンは未対応です。ACE が ARM 上の PC クライアントを拒否します。現在は Intel Mac の Boot Camp 環境で Windows 10 を使用する場合のみ、動作確認をお願いしています。[対応状況とテスター募集](docs/MAC-SUPPORT.md) · **Intel x86 Mac のテスターを募集しています。**
 
-[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · 「メンテナンス」に「RAM ディスク」を追加しました。キャッシュの移行とログオン時の自動修復は「キャッシュ管理」にまとめ、従来の 4 列の配置を維持しました。 [RAM ディスクとキャッシュ管理](RELEASE-NOTES.ja.md)
+### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
+
+| 表示言語 | 最適化ツールのみ | 同梱版 · Optimizer + Foxo v0.6.2 |
+| --- | --- | --- |
+| English | [GUI · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-en.zip) | [Full · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-en.zip) |
+| 日本語 | [GUI · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-ja.zip) | [Full · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-ja.zip) |
+| 繁體中文 | [GUI · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-zh-TW.zip) | [Full · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-zh-TW.zip) |
+
+いずれかの ZIP を新しいフォルダーに展開し、`Optimizer.exe` を起動します。同梱版には日本語を簡体字中国語に翻訳する Foxo v0.6.2 が含まれます。「画面翻訳」を選ぶか、`Foxo/Foxo.exe` を起動してください。どちらにも BAT スクリプトは含まれません。
+
+Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
 日本語版をご利用の場合は、ファイル名が **-ja.zip** で終わるファイルをダウンロードしてください。英語版と繁体字中国語版もあります。簡体字中国語はドキュメントのみです。更新は GitHub Releases からご確認いただけます。
-
-> このリポジトリの正式版 ZIP には GUI と BAT ツールが含まれています。GUI 単体版もご利用いただけます。 [GUI 単体版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
@@ -50,6 +58,7 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 | バージョン | 公開形式 |
 | --- | --- |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 |
 | [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
@@ -86,9 +95,9 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 ## Foxo で画面を翻訳する
 
-「画面翻訳」から Foxo v0.4.0 を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
+「画面翻訳」から Foxo v0.6.2 を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
 
-1. [Foxo v0.4.0 の配布ページ](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0) からクライアント一式（`Foxo-OCR-JP-win-x64-v0.4.0.zip`）をダウンロードし、書き込み可能なフォルダーに展開してください。
+1. 同梱版をお使いの場合はダウンロード不要です。それ以外の場合は [Foxo の ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) を書き込み可能なフォルダーに展開します。
 2. ポータブル版には、日本語から簡体字中国語への翻訳に使う辞書と、2 種類の日本語 OCR モデルが含まれています。
 3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。Foxo のフォルダーを移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
 

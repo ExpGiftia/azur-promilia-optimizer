@@ -16,11 +16,19 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 > **Mac:** Apple Silicon is not supported — ACE blocks the PC client on ARM. The only test path is an Intel Mac running Windows 10 via Boot Camp. [Status and test request](docs/MAC-SUPPORT.md) · **Intel x86 Mac testers wanted.**
 
-[v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) · Use **RAM disk** directly in the optimizer. **Cache management** combines cache migration and logon repair in the original four-column layout. [RAM disk and cache management](RELEASE-NOTES.md)
+### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
+
+| GUI language | Optimizer only | Full ZIP · Optimizer + Foxo v0.6.2 |
+| --- | --- | --- |
+| English | [GUI · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-en.zip) | [Full · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-en.zip) |
+| 日本語 | [GUI · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-ja.zip) | [Full · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-ja.zip) |
+| 繁體中文 | [GUI · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-zh-TW.zip) | [Full · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-zh-TW.zip) |
+
+Extract one ZIP to a new folder and run `Optimizer.exe`. The full ZIP includes Foxo v0.6.2 for Japanese to Simplified Chinese translation. Choose **Translate screen** or run `Foxo/Foxo.exe`. Neither ZIP includes BAT scripts.
+
+Foxo only v0.6.2 · [Portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [Update EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
 Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentation option only. Updates use GitHub Releases.
-
-> The release ZIPs in this repository include the GUI and BAT tools. The standalone GUI is also available. [Download the standalone GUI](https://github.com/ExpGiftia/azur-promilia-optimizer-gui/releases/latest)
 
 
 **Project overview videos (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
@@ -54,6 +62,7 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 
 | Version | Distribution |
 | --- | --- |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | Stable GUI release |
 | [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | Stable GUI release |
 | [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | Stable GUI release |
 | [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI release |
@@ -86,9 +95,9 @@ One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** o
 
 ## Screen translation with Foxo
 
-Use **Translate screen** to open Foxo v0.4.0 independently. This release translates Japanese into Simplified Chinese.
+Use **Translate screen** to open Foxo v0.6.2 independently. This release translates Japanese into Simplified Chinese.
 
-1. Download the full client, `Foxo-OCR-JP-win-x64-v0.4.0.zip`, from the [Foxo v0.4.0 release](https://github.com/ExpGiftia/Foxo/releases/tag/v0.4.0) and extract it to a writable folder.
+1. If you chose the full ZIP, skip the separate download. Otherwise, extract the [Foxo ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) to a writable folder.
 2. The portable ZIP includes the Japanese–Simplified Chinese glossary and both Japanese OCR models.
 3. Click **Translate screen**. If prompted, choose **Select folder and start** and select the folder containing `Foxo.exe`. The optimizer remembers it for the next launch. If you move Foxo, use **Foxo setup and location** in Options.
 
