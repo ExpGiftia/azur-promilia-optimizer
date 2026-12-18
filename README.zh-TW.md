@@ -14,7 +14,7 @@
 
 </div>
 
-### [Windows x64 v2.3.0 · 預發布版](./RELEASE-NOTES.zh-TW.md)
+### [Windows x64 v2.3.0 · 預發布版](./RELEASE-NOTES.zh-TW.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
 
 > 首次開啟時請完成主視窗內的新手教學。中途退出後，下次仍會顯示。完成後可從設定重新開啟。
 

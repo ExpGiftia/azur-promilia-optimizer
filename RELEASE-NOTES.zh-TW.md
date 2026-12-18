@@ -20,6 +20,6 @@
 
 | 安裝包 | Windows x64 |
 | --- | --- |
-| en | `AzurPromilia-INT-Windows-x64-v2.3.0-en.zip` |
-| ja | `AzurPromilia-INT-Windows-x64-v2.3.0-ja.zip` |
-| zh-TW | `AzurPromilia-INT-Windows-x64-v2.3.0-zh-TW.zip` |
+| en | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip` |
+| ja | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip` |
+| zh-TW | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip` |
