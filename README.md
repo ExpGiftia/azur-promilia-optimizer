@@ -20,7 +20,7 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 1. Choose Quick start on the left. In the game, select Very High graphics and 120 FPS, turn off VSync and DLSS, and select FSR. The guide leaves your settings unchanged.
 2. Select your client and click Optimize & launch game. Keep the JP launcher open.
-3. Advanced opens a confirmation with Go back selected. Choose Continue for graphics, cache migration, RAM disk, recording and recovery steps.
+3. Advanced opens a confirmation with Go back selected. Choose Continue, then confirm twice after two separate three-second waits. The guide covers graphics, cache migration, RAM disk, recording and recovery steps.
 
 Set textures to Very High and models to High or higher. Turn off volumetric fog. Try 60 FPS for stability on slower PCs. If you uncap the game, consider matching the driver frame cap to your refresh rate. FSR can reconstruct 1920 × 1080 from 1280 × 720. The internal resolution varies by preset. Adjust other effects to taste.
 
