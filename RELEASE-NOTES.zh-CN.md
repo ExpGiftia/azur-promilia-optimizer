@@ -1,21 +1,25 @@
-## v2.2.7
+## v2.3.0 prerelease
 
-> Windows x64 图形界面正式版。请用 SHA256SUMS.txt 核对下载包。完整游戏实测待完成。请解压至全新目录，保留稳定版及其还原记录。本次仅通过 GitHub 手动下载，不含 BAT 工具。
+> Windows x64 图形界面预发布版。请用 SHA256SUMS.txt 核对 ZIP，解压至新目录后运行 Optimizer.exe。保留原版和还原记录。本次构建未签名，不包含 Foxo 和 BAT 工具。
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · **简体中文**
 
-优化失败后选择「仅启动」时，工具会先撤销本次设置变更，再等待游戏进程出现。兼容模式下，检测到官方启动器也视为启动成功。
+首次打开时，请先完成主窗口内的新手教程。中途退出，下次仍会打开教程。完成后可在「设置 → 新手教程」重看。
 
-图形界面会跨会话保存首次修改前的 Game DVR 捕获设置。「仅还原性能设置」和「全部还原」会恢复原值，原先没有该项时则删除工具写入的值。手动改成非零值的设置会保留。旧版本未记录的原值无法追溯。
+推荐从左侧「快速开始」进入。按提示把游戏画质设为「极高」，帧率上限设为 120 FPS，关闭垂直同步和 DLSS，选择 FSR。画质需要在游戏里手动设置。
 
-### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
+选择「高级设置」会先弹出确认框。默认按钮为「返回」。选择「继续」后，可逐项查看画质、缓存迁移、内存盘、性能记录和还原说明。
 
-| 界面语言 | 仅优化器 | 完整包 · Optimizer + Foxo v0.6.2 |
-| --- | --- | --- |
-| English | [GUI · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-en.zip) | [Full · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-en.zip) |
-| 日本語 | [GUI · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-ja.zip) | [Full · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-ja.zip) |
-| 繁體中文 | [GUI · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-zh-TW.zip) | [Full · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-zh-TW.zip) |
+国际服请选择对应客户端，点击「优化并启动游戏」。日服请保留启动器。
 
-任选一个 ZIP 解压到新目录，运行 `Optimizer.exe`。完整包内含 Foxo v0.6.2，支持日文转简体中文。点击「屏幕翻译」或运行 `Foxo/Foxo.exe` 即可使用。两种包均不含 BAT 脚本。
+退出游戏和启动器后再操作内存盘。创建、手动启动和登录重建前，工具会检查缓存路径。识别到已迁移的链接时，先将路径还原为当前用户 %TEMP% 下的普通目录，停用对应的旧迁移自愈任务，保留迁移盘原文件。遇到备份冲突或无法确认的链接时停止。
 
-单独下载 Foxo v0.6.2 · [完整便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
+旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
+
+启动流程使用模拟客户端测试。完整游戏和真实内存盘挂载仍待验证。此版本仅手动检查更新。
+
+| 安装包 | Windows x64 |
+| --- | --- |
+| en | `AzurPromilia-INT-Windows-x64-v2.3.0-en.zip` |
+| ja | `AzurPromilia-INT-Windows-x64-v2.3.0-ja.zip` |
+| zh-TW | `AzurPromilia-INT-Windows-x64-v2.3.0-zh-TW.zip` |

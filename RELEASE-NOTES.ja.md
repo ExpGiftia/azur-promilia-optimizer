@@ -1,21 +1,25 @@
-## v2.2.7
+## v2.3.0 prerelease
 
-> Windows x64 向けの GUI 正式版です。ダウンロードした ZIP のハッシュを SHA256SUMS.txt と照合してください。実際のゲームでの動作は未確認です。安定版と復元用ファイルを残し、新しいフォルダーに展開してください。GitHub からの手動ダウンロードのみで、BAT ツールは含まれません。
+> Windows x64 GUI プレリリース。ZIP を SHA256SUMS.txt と照合し、新しいフォルダーに展開して Optimizer.exe を起動します。旧版と復元情報は残してください。署名なし。Foxo と BAT は含みません。
 
 [English](RELEASE-NOTES.md) · **日本語** · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
-最適化に失敗した際に起動のみを選ぶと、今回の変更を元に戻してからゲームのプロセスを確認します。互換モードでは公式ランチャーの起動も確認対象です。
+初回はメイン画面のガイドを最後まで進めてください。途中で閉じると次回も表示されます。完了後は設定から再表示できます。
 
-GUI は変更前の Game DVR キャプチャ設定を保存します。次回以降もパフォーマンス設定の復元時に元の値に戻し、元の値が存在しなかった場合は追加した値を削除します。手動でゼロ以外に変更した値は保持します。旧版で記録されなかった値は復元できません。
+左の「クイック開始」がおすすめです。ゲーム内で画質を最高、上限を 120 FPS にし、垂直同期と DLSS をオフにして FSR を選択します。ガイドは設定を変更しません。
 
-### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
+「詳細設定」の確認画面では「戻る」が初期選択です。「続行」を選ぶと画質、キャッシュ移動、RAM ディスク、記録、復元の手順を確認できます。
 
-| 表示言語 | 最適化ツールのみ | 同梱版 · Optimizer + Foxo v0.6.2 |
-| --- | --- | --- |
-| English | [GUI · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-en.zip) | [Full · en](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-en.zip) |
-| 日本語 | [GUI · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-ja.zip) | [Full · ja](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-ja.zip) |
-| 繁體中文 | [GUI · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Windows-x64-v2.2.7-zh-TW.zip) | [Full · zh-TW](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/AzurPromilia-INT-Optimizer-Foxo-Full-v2.2.7-zh-TW.zip) |
+クライアントを選んで「最適化してゲームを起動」を押します。日本版のランチャーは閉じないでください。
 
-いずれかの ZIP を新しいフォルダーに展開し、`Optimizer.exe` を起動します。同梱版には日本語を簡体字中国語に翻訳する Foxo v0.6.2 が含まれます。「画面翻訳」を選ぶか、`Foxo/Foxo.exe` を起動してください。どちらにも BAT スクリプトは含まれません。
+ゲームとランチャーを終了してください。RAM ディスクの作成、手動起動、ログオン時の再構築前に移動済みのリンクを確認し、認識したパスを %TEMP% 配下の通常フォルダーに戻します。旧修復タスクを無効にし、移動先のファイルは残します。バックアップの競合や不明なリンクがある場合は停止します。
 
-Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
+旧版の RAM ディスクは旧版で復元してから再設定すると、ログオン用スクリプトが更新されます。
+
+模擬クライアントで起動を確認しました。実ゲームと実際の RAM ディスクのマウントは未検証です。更新は手動で確認します。
+
+| パッケージ | Windows x64 |
+| --- | --- |
+| en | `AzurPromilia-INT-Windows-x64-v2.3.0-en.zip` |
+| ja | `AzurPromilia-INT-Windows-x64-v2.3.0-ja.zip` |
+| zh-TW | `AzurPromilia-INT-Windows-x64-v2.3.0-zh-TW.zip` |
