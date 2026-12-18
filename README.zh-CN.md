@@ -1,32 +1,62 @@
+> [!WARNING]
+> **请重新下载 [v2.3.0 LTSC 的 ZIP 附件](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0)。已修复内存盘后台任务偶尔弹出 PowerShell 窗口的问题。**
+>
+> 版本号不变。请解压到新目录，运行新版 `Optimizer.exe`。已安装内存盘的用户，请先退出游戏和启动器，再选择「RAM disk → Start RAM disk」（内存盘 → 启动内存盘）一次，更新已有计划任务。
+
 <div align="center">
 
-<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+<img src="https://github.com/ExpGiftia/azur-promilia-optimizer/raw/v2.3.0/docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+
+<a href="https://discord.gg/vSjsTCJsfH"><img src="https://img.shields.io/badge/%E5%8A%A0%E5%85%A5%20Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="加入 Discord" /></a>
 
 # Azur Promilia PC 优化工具（国际服：日服 / 韩服 / 台服）
 
 在 Windows 上调整游戏启动设置、管理着色器缓存，并记录 CPU、内存和显卡占用，排查游戏卡顿。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载</a> · <a href="#快速开始">快速开始</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载</a> · <a href="#快速开始">快速开始</a> · <a href="#版本记录">版本记录</a>
 
 <strong>简体中文</strong> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
-<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">代码 · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">文档 · CC BY-SA 4.0</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md">代码 · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE">文档 · CC BY-SA 4.0</a>
 
 </div>
 
-### [Windows x64 v2.3.0 · 预发布版](./RELEASE-NOTES.zh-CN.md)
+## [Windows x64 v2.3.0 LTSC · 正式版](./RELEASE-NOTES.zh-CN.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
 
-> 首次打开时，请先完成主窗口内的新手教程。中途退出，下次仍会打开教程。完成后可在「设置 → 新手教程」重看。
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip)
 
-1. 推荐从左侧「快速开始」进入。按提示把游戏画质设为「极高」，帧率上限设为 120 FPS，关闭垂直同步和 DLSS，选择 FSR。画质需要在游戏里手动设置。
-2. 国际服请选择对应客户端，点击「优化并启动游戏」。日服请保留启动器。
-3. 选择「高级设置」会先弹出确认框。默认按钮为「返回」。选择「继续」后，可逐项查看画质、缓存迁移、内存盘、性能记录和还原说明。
+将 ZIP 完整解压到可写入的目录，运行 `Optimizer.exe`。本版仅含 Windows 图形界面，Foxo 和 BAT 工具需单独下载。
 
-材质选「极高」，模型至少选「高」，关闭体积雾。低配求稳可选 60 FPS。若游戏内不限制帧率，建议在显卡控制面板按显示器刷新率限帧。FSR 可将 1280 × 720 的画面重建到 1920 × 1080，实际渲染分辨率取决于档位。其余特效可自行调整。
+修复了台服能识别 `AzurPromilia_TC\AzurPromilia_TC_game` 下的游戏主程序，却找不到启动器的问题。工具会优先使用 `AzurPromilia_TC\launcher.exe`。如果找不到，会在包含 `launcher.exe` 的版本目录中选择版本号最高的一个。运行日志会记录启动器路径，找不到时显示 `launcher=<not found>`。遇到这个问题的用户请重新下载 v2.3.0 的 ZIP 包。
 
-退出游戏和启动器后再操作内存盘。创建、手动启动和登录重建前，工具会检查缓存路径。识别到已迁移的链接时，先将路径还原为当前用户 %TEMP% 下的普通目录，停用对应的旧迁移自愈任务，保留迁移盘原文件。遇到备份冲突或无法确认的链接时停止。 旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
+## 快速开始
 
-> **Mac：** Apple 芯片暂不支持——ACE 会在 ARM 上拦截 PC 客户端。唯一可测路线是 Intel Mac 用 Boot Camp 装 Windows 10。[支持现状与测试招募](docs/MAC-SUPPORT.md) · **急需 Intel x86 Mac 测试者。**
+国际服提供英语、日语和繁体中文界面。以下按钮名以英文版为例。
+
+1. 首次启动时，选择「Quick start」（快速开始），点击两次「Next」（下一步），再点击「Finish」（完成）。教程只演示操作，不会更改设置。
+2. 选择客户端，点击「Optimize & launch game」（优化并启动游戏）。日服请通过 Yostar 启动器进入游戏，游玩期间请保持启动器运行。
+3. 进入游戏后，建议先将画质设为「极高」，帧率上限设为 120 FPS，并关闭垂直同步。如果帧率不稳定，可将上限降至 60 FPS。v2.3.0 的教程还建议关闭 DLSS 并选择 FSR。
+
+首次使用时，如果中途退出优化工具，下次启动时会再次显示教程。完成后可通过「Options → Getting started」（设置 → 新手教程）重看。
+
+**可选的高级教程**
+
+如需了解画质调整、缓存迁移、内存盘设置、性能记录和还原步骤，可在教程首页选择「Advanced」（高级设置）。确认界面默认选中「Go back」（返回）。点击「Continue」（继续），等待 3 秒后点击「Are you sure?」，再等 3 秒，点击「Really sure?」即可进入。
+
+### 游戏设置
+
+建议将材质设为「极高」，模型设为「高」或以上，并关闭体积雾。如果游戏内不限制帧率，可在显卡驱动中按显示器刷新率设置上限，例如 144 Hz 对应 144 FPS。FSR 可将 1280 × 720 的画面重建到 1920 × 1080，实际渲染分辨率取决于所选档位。
+
+### 内存盘
+
+退出游戏和启动器后再操作内存盘。创建、手动启动和登录重建前，工具会检查缓存路径。识别到已迁移的链接时，先将路径还原为当前用户 %TEMP% 下的普通目录，停用对应的旧迁移自愈任务，保留迁移盘原文件。遇到备份冲突或无法确认的链接时停止。
+
+旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
+
+> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) 是独立的日服测试工具，适用于搭载 Apple 芯片并安装了 CrossOver 的 Mac。能否完整游玩仍待验证。[早期 Intel Mac 测试说明](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/MAC-SUPPORT.md)
+
+<details>
+<summary>旧版 · Windows x64 v2.2.7 · 单独版和 Foxo 完整包</summary>
 
 ### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
 
@@ -40,20 +70,23 @@
 
 单独下载 Foxo v0.6.2 · [完整便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
-国际服仅提供英语、日语和繁体中文安装包。简体中文只作为文档语言提供。更新通过 GitHub Releases 获取。
+</details>
 
+## Windows 图形界面使用说明
+
+国际服仅提供英语、日语和繁体中文安装包。简体中文只作为文档语言提供。更新通过 GitHub Releases 获取。
 
 **项目介绍视频 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
 > **Windows 默认仍会显示发行者不受信任。** 这是自签证书的信任限制。工具不会修改 Windows 的证书信任设置。
 >
-> 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](docs/SIGNING.cn.md)
+> 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/SIGNING.cn.md)
 
-完整解压所选语言的 ZIP 后打开 `Optimizer.exe`。点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
+点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
 
 在「设置 → 软件更新」可以检查最新版本，也可以选择 GitHub Releases 打开下载页。
 
-界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](LICENSE-Source-Han-Sans.txt)
+界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-Source-Han-Sans.txt)
 
 主界面左侧是「优化并启动游戏」，选好客户端后即可启动，右侧可以预览或清理缓存。在兼容模式下选择日服后会锁定「保留启动器」。界面优先使用 GPU 绘制，显卡不可用或渲染中断时会自动切换为软件渲染。运行日志会显示实际使用的显卡或回退错误码。
 
@@ -63,51 +96,67 @@
 
 关闭兼容模式时会显示确认提示。等待 15 秒后可以确认或取消。
 
-**[国际服历史 GUI · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [使用说明 · v2.0.0](docs/GUI-v2.0.0.zh-CN.md)
-
-[正式版脚本 v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)
+## 版本记录
 
 <details>
-<summary>查看全部版本（按版本号从高到低）</summary>
+<summary>Windows 版本（从新到旧） · v2.3.0 LTSC</summary>
 
-| 版本 | 发布方式 |
-| --- | --- |
-| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 |
-| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
-| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
-| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
-| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
-| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | 图形界面正式版 |
-| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | 图形界面正式版 |
-| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | 图形界面正式版 |
-| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI 预发布版 |
-| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI 预发布版 |
-| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 预发布版 |
-| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 预发布版 |
-| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 预发布版 |
-| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | 脚本正式版 |
-| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | 脚本正式版 |
-| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | 脚本正式版 |
-| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | 脚本正式版 |
+| 版本 | 类型 | 主要改动 |
+| --- | --- | --- |
+| [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | GUI 正式版 | 修复台服启动器识别和内存盘后台窗口闪现问题 |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 | 优化失败时还原设置，另提供 Foxo 完整包 |
+| [v2.2.7-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7-beta.1) | GUI 测试版 | 测试优化失败后的还原和启动确认 |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 | 新增内存盘操作，整合缓存管理功能 |
+| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 | 调整界面语言选项和日服启动器识别 |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 | 修复日服启动器的查找和启动问题 |
+| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 | 可选直接启动或使用官方启动器 |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 | 两种模式均使用官方启动器 |
+| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 | 可手动检查 GitHub 上的更新 |
+| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 | 系统设置修改失败时仍可继续启动 |
+| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 | 性能 CSV 新增进程和磁盘数据 · [使用说明 · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/GUI-v2.0.0.zh-CN.md) |
+| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI 测试版 | 直接启动和兼容模式 |
+| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI 测试版 | 独立启动按钮，日服固定保留启动器 |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 测试版 | 统一程序和日志中的版本号 |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 测试版 | 统一弹窗样式，可直接打开日志文件夹 |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 测试版 | 原生 Windows 界面和日志导出 |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | 脚本正式版 | 启动日服时可联动 Foxo 翻译 |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | 脚本正式版 | 启动前检查和 Game DVR 设置验证 |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | 脚本正式版 | 日语菜单和独立性能监控工具 |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | 脚本正式版 | 清理和迁移缓存、调整性能 |
 
 </details>
 
-国际版提供英语、日语和繁体中文入口。任选对应语言的 ZIP，完整解压到可写入的目录，双击 `Optimizer.exe`。图形界面适用于 64 位 Windows。
+<details>
+<summary>Mac 版本和历次测试（从新到旧） · v1.0.0-mac</summary>
 
-完整解压后，双击 `Start-Optimized.bat`，在工具列表中输入 **1** 进入模式菜单。清理或优化完成后会回到该菜单，输入 **0** 可返回工具列表。
+| 版本 | 类型 | 主要改动 |
+| --- | --- | --- |
+| [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日服测试工具 | 日服测试工具和四语安装指南 |
+| [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac 测试版 | 用 SwiftUI 整合部署、报告和移除功能 |
+| [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac 测试版 | DXMT 缓存备份和容量报告 |
+| [v2.3.0-mac-beta.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.5) | Mac 测试版 | 在 Apple 芯片 Mac 上测试日服登录界面 |
+| [v2.3.0-mac-beta.4](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.4) | Mac 测试版 | Intel Mac 的 Boot Camp 只读诊断工具 |
+| [v2.3.0-mac-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.2) | Mac 测试版 | 测试 Apple 芯片的处理器兼容性 |
+| [v2.3.0-mac-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.1) | Mac 测试版 | Intel Mac 的 Boot Camp 测试计划 |
 
-一键解决《蓝色星原：旅谣》(Azur Promilia) PC 版在国际服（中国大陆以外服务器）最常被反馈的两个问题：
+</details>
 
-1. **系统盘被着色器缓存无限塞满**：每次启动游戏都会把约 **450 MB** 的 `ShaderProgramCodeCache` 重新写进 `%TEMP%`，而且不会清理旧文件。玩上几天就可能浪费数 GB 空间，还白白消耗 SSD 写入寿命。
+**[正式版脚本 v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)** · 完整解压后，双击 `Start-Optimized.bat`，在工具列表中输入 **1** 进入模式菜单。清理或优化完成后会回到该菜单，输入 **0** 可返回工具列表。
+
+## 缓存占用和游戏卡顿
+
+这款工具可以帮助处理《蓝色星原：旅谣》PC 版的两个常见问题。
+
+1. **着色器缓存占用空间**　游戏启动时可能向 `%TEMP%` 写入约 **450 MB** 的 `ShaderProgramCodeCache`。游戏按缓存容量清理，旧文件仍可能保留。可以用工具检查、清理或迁移缓存。
    - 参考视频：[你的C盘正在被蓝色星原无限塞屎（Bilibili）](https://www.bilibili.com/video/BV1C714zyEs7/)
 2. **卡顿**可能与处理器、显卡、内存或后台程序有关。建议每次只改一项设置，在同一场景对比运行记录。
    - 参考视频：[技术分析：性能问题究竟因何而起？](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[为什么关掉游戏启动器，游戏能够变流畅？](https://www.bilibili.com/video/BV1js11zXEBd)
 
 ## 用 Foxo 进行屏幕翻译
 
-主界面的「屏幕翻译」可独立打开 Foxo v0.6.2。此版将日文翻译成简体中文。
+点击「屏幕翻译」即可打开 Foxo，将游戏画面中的日文翻译成简体中文。
 
-1. 已下载优化器完整包可跳过此步。仅下载优化器的用户，请将 [Foxo 便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) 解压到可写目录。
+1. 下载 [Foxo v0.7.1 便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip)，解压到可写入的目录。已安装 Foxo 可跳过这一步。
 2. 便携版已包含日中词库和两款日文 OCR 模型。
 3. 点击「屏幕翻译」。首次提示安装时，点「选择目录并启动」，选中包含 `Foxo.exe` 的目录。以后点击按钮即可直接启动。移动程序后，可在「设置」里的「Foxo 安装与位置」重新选择。
 
@@ -119,19 +168,19 @@ BAT 选项 5 使用 Foxo 源码环境，安装步骤见 [v1.1.0 指南](https://
 
 **应该下载哪个包？**
 
-已有 Foxo 或不需要翻译时，选仅含优化器的 ZIP。首次使用翻译时，选 Full 完整包，解压后保留整个 `Foxo/` 目录。
+请选择对应语言的 v2.3.0 ZIP。需要翻译时，另行下载 Foxo。旧版 v2.2.7 的完整包（Full）内含 Foxo v0.6.2。
 
 **点击「屏幕翻译」没有反应，或打开了旧版怎么办？**
 
-先直接运行完整包里的 `Foxo/Foxo.exe`。如果能启动，在优化器「设置 → Foxo 安装与位置」重新选择包含 `Foxo.exe` 的目录。文件缺失时，核对 ZIP 的 SHA-256，再完整解压到新目录。
+先运行 Foxo 目录中的 `Foxo.exe`。如果能启动，在「设置 → Foxo 安装与位置」重新选择该目录。文件缺失时，核对 ZIP 的 SHA-256，再完整解压到新目录。
 
 **如何单独更新 Foxo？**
 
-在 Foxo「设置 → 软件更新」检查更新。手动升级正式版时，先退出 Foxo，再用上方的独立程序替换原目录中的 `Foxo.exe`，保留配置、词库和模型。
+可在 Foxo 设置中检查软件更新。手动更新时，先退出 Foxo，再用 [v0.7.1 更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe) 替换 `Foxo.exe`，保留配置、词库和模型。
 
 **模型加载失败或识别不到文字怎么办？**
 
-确认 `Foxo.exe` 同级的 `models/ocr/` 中有模型文件。缺失时重新解压完整包。若模型已加载，请重新选择游戏窗口，用清晰的日文菜单测试，并在 Foxo「设置 → 性能」切换两款日文模型对比。
+确认 `Foxo.exe` 同级的 `models/ocr/` 中有模型文件。缺失时重新解压 Foxo 便携包。若模型已加载，请重新选择游戏窗口，用清晰的日文菜单测试，并在 Foxo「设置 → 性能」切换两款日文模型对比。
 
 **为什么国际服没有简中包？**
 
@@ -161,16 +210,17 @@ BAT 选项 5 使用 Foxo 源码环境，安装步骤见 [v1.1.0 指南](https://
 
 **本工具不注入代码，也不修改游戏文件、内存、网络封包或存档。** 为避免触发腾讯 ACE，请勿在运行《蓝色星原：旅谣》的电脑上使用 **OptiScaler**、**ReShade** 等注入类工具。
 
-## 目录结构
+## 目录结构 · BAT
 
 ```text
 Start-Optimized.bat
 Restore-Performance.bat
+Performance-Monitor.bat
 tools/
 docs/
 ```
 
-## 快速开始
+## BAT 工具快速开始
 
 **首次使用（推荐顺序）：**
 
@@ -304,7 +354,7 @@ docs/
 
 **Q：如何核对脚本签名？**
 
-PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认不信任该发行者。发布包内含公开证书 [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) 和 `SHA256SUMS.txt`，用于核对 BAT 入口与其他包内文件。
+PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认不信任该发行者。发布包内含公开证书 [AzurPromilia-CodeSigning.cer](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/AzurPromilia-CodeSigning.cer) 和 `SHA256SUMS.txt`，用于核对 BAT 入口与其他包内文件。
 
 ## 来源
 
@@ -320,4 +370,4 @@ PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认�
 
 ## 许可证
 
-双许可：**代码**（`.ps1` / `.psm1` / `.bat`）按 [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](LICENSE) 授权。
+双许可：**代码**（`.ps1` / `.psm1` / `.bat`）按 [PolyForm Noncommercial License 1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE) 授权。

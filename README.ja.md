@@ -1,32 +1,62 @@
+> [!WARNING]
+> **[v2.3.0 LTSC の ZIP ファイル](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0)を再度ダウンロードしてください。RAM ディスクのバックグラウンド処理中に PowerShell のウィンドウが一瞬表示されることがある問題を修正しました。**
+>
+> バージョン番号は同じです。新しいフォルダーに展開し、最新版の `Optimizer.exe` を実行してください。すでに RAM ディスクをお使いの場合は、ゲームとランチャーを終了してから「RAM ディスク」→「起動」を一度選択してください。登録済みのタスクが更新されます。
+
 <div align="center">
 
-<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+<img src="https://github.com/ExpGiftia/azur-promilia-optimizer/raw/v2.3.0/docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+
+<a href="https://discord.gg/vSjsTCJsfH"><img src="https://img.shields.io/badge/Discord%20%E3%81%AB%E5%8F%82%E5%8A%A0-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord に参加" /></a>
 
 # Azur Promilia PC 最適化ツール（日本版・韓国版・台湾版対応）
 
 Windows でゲームの起動設定を調整し、シェーダーキャッシュを管理できます。カクつきが気になるときは、CPU、メモリ、GPU の使用状況を記録して原因を調べられます。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#バージョン履歴">バージョン履歴</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
 
-<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">コード · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">ドキュメント · CC BY-SA 4.0</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md">コード · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE">ドキュメント · CC BY-SA 4.0</a>
 
 </div>
 
-### [Windows x64 v2.3.0 · プレリリース](./RELEASE-NOTES.ja.md)
+## [Windows x64 v2.3.0 LTSC · 正式版](./RELEASE-NOTES.ja.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
 
-> 初回はメイン画面のガイドを最後まで進めてください。途中で閉じると次回も表示されます。完了後は設定から再表示できます。
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip)
 
-1. 左の「クイック開始」がおすすめです。ゲーム内で画質を最高、上限を 120 FPS にし、垂直同期と DLSS をオフにして FSR を選択します。ガイドは設定を変更しません。
-2. クライアントを選んで「最適化してゲームを起動」を押します。日本版のランチャーは閉じないでください。
-3. 「詳細設定」の確認画面では「戻る」が初期選択です。「続行」を選ぶと画質、キャッシュ移動、RAM ディスク、記録、復元の手順を確認できます。
+ZIP ファイルの中身をすべて書き込み可能なフォルダーに展開し、`Optimizer.exe` を起動してください。このバージョンは Windows 用の GUI 版です。Foxo と BAT 版は別途ダウンロードしてください。
 
-テクスチャは最高、モデルは高以上、ボリュームフォグはオフにします。安定性を重視する場合は 60 FPS、無制限の場合はドライバー側で画面のリフレッシュレートに合わせます。FSR は例えば 1280 × 720 から 1920 × 1080 に再構成します。内部解像度は設定によって変わります。
+台湾版で、`AzurPromilia_TC\AzurPromilia_TC_game` にあるゲーム本体を検出しても、ランチャーが見つからないことがある問題を修正しました。`AzurPromilia_TC\launcher.exe` を優先し、見つからない場合は `launcher.exe` があるバージョン別フォルダーのうち、バージョン番号が最も新しいものを使用します。ログにはランチャーのパスが記録され、見つからなかった場合は `launcher=<not found>` と表示されます。この問題が発生した方は、v2.3.0 の ZIP ファイルを再度ダウンロードしてください。
 
-ゲームとランチャーを終了してください。RAM ディスクの作成、手動起動、ログオン時の再構築前に移動済みのリンクを確認し、認識したパスを %TEMP% 配下の通常フォルダーに戻します。旧修復タスクを無効にし、移動先のファイルは残します。バックアップの競合や不明なリンクがある場合は停止します。 旧版の RAM ディスクは旧版で復元してから再設定すると、ログオン用スクリプトが更新されます。
+## クイックスタート
 
-> **Mac：** Apple シリコンは未対応です。ACE が ARM 上の PC クライアントを拒否します。現在は Intel Mac の Boot Camp 環境で Windows 10 を使用する場合のみ、動作確認をお願いしています。[対応状況とテスター募集](docs/MAC-SUPPORT.md) · **Intel x86 Mac のテスターを募集しています。**
+RAM ディスクは任意の機能です。ご利用になる場合は、先に[設定手順と注意事項](RELEASE-NOTES.ja.md)をご覧ください。
+
+1. 初めて起動したときは「クイック開始」を選び、「次へ」を 2 回クリックしてから「完了」をクリックしてください。ガイドを進めても設定は変更されません。
+2. お使いのクライアントを選択し、「最適化してゲームを起動」をクリックしてください。日本版は Yostar ランチャーから起動し、プレイ中はランチャーを開いたままにしてください。
+3. ゲーム内では、まず画質を「最高」に、フレームレートの上限を 120 FPS に設定し、垂直同期をオフにしてお試しください。フレームレートが安定しない場合は、上限を 60 FPS に下げてみてください。v2.3.0 のガイドでは、DLSS をオフにして FSR を使用する設定もご案内しています。
+
+初回ガイドを完了する前に最適化ツールを終了すると、次回起動時にガイドが再び表示されます。完了後も「設定」→「初回ガイド」からいつでもご覧いただけます。
+
+**詳しい手順をご覧になりたい方へ**
+
+ガイドの選択画面で「詳細設定」を選ぶと、画質の調整、キャッシュの移動、RAM ディスクの設定、パフォーマンスの記録、復元の手順をご覧いただけます。確認画面では、最初に「戻る」が選択されています。「続行」をクリックし、3 秒後に「よろしいですか？」をクリックしてください。さらに 3 秒待ってから「本当ですか？」をクリックすると、ガイドが始まります。
+
+### ゲーム内の設定
+
+テクスチャの品質は「最高」、モデルの品質は「高」以上に設定し、ボリュームフォグをオフにしてお試しください。ゲーム内でフレームレートを「無制限」にする場合は、ディスプレイのリフレッシュレートに合わせてドライバー側で上限を設定できます。例えば、144 Hz の場合は 144 FPS が目安です。FSR を使うと、 1280 × 720 で描画した映像を 1920 × 1080 に拡大できます。実際の描画解像度はプリセットによって異なります。
+
+### RAM ディスク
+
+作業の前に、ゲームとランチャーを終了してください。最適化ツールは、RAM ディスクの作成、手動起動、ログオン時の再構築を行う前に、移動済みのキャッシュへのリンクを確認します。移動先を特定できた場合は、元のパスを現在のユーザーの `%TEMP%` 配下にある通常のフォルダーに戻し、旧バージョンの自動修復タスクを無効にします。移動先のファイルはそのまま残ります。バックアップが競合した場合や、リンク先を特定できない場合は、処理を中止します。
+
+旧バージョンで RAM ディスクを作成した場合は、旧バージョンの復元機能で元の状態に戻してから、新しいバージョンで RAM ディスクを作成し直してください。これにより、ログオン時に実行されるスクリプトが更新されます。
+
+> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) は、Apple シリコン搭載 Mac と CrossOver で日本版の動作を検証するための別ツールです。実際にプレイできるかどうかは引き続き検証中です。[Intel Mac での初期検証](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/MAC-SUPPORT.md)
+
+<details>
+<summary>旧版 · Windows x64 v2.2.7 · 単体版と Foxo 同梱版</summary>
 
 ### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
 
@@ -40,16 +70,19 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
-日本語版をご利用の場合は、ファイル名が **-ja.zip** で終わるファイルをダウンロードしてください。英語版と繁体字中国語版もあります。簡体字中国語はドキュメントのみです。更新は GitHub Releases からご確認いただけます。
+</details>
 
+## Windows 版の使い方
+
+日本語版をご利用の場合は、ファイル名が **-ja.zip** で終わるファイルをダウンロードしてください。英語版と繁体字中国語版もあります。簡体字中国語はドキュメントのみです。更新は GitHub Releases からご確認いただけます。
 
 **ツール紹介動画 (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
 > **Windows の初期設定では、発行元が信頼されていないと表示される場合があります。** 配布ファイルには自己署名証明書を使用しています。本ツールは Windows の証明書の信頼設定を変更しません。
 >
-> ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](docs/SIGNING.ja.md)
+> ご自身の Windows ユーザーアカウントでこの署名を信頼する場合は、証明書の SHA-256 ハッシュ値を照合してから、必要に応じて手動でインポートしてください。 [自己署名証明書の確認と信頼設定](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/SIGNING.ja.md)
 
-日本語版の ZIP ファイルをダウンロードし、中身をすべて展開してから、`Optimizer.exe` を起動してください。配布版はビルド済みで、64 ビット版 Windows でご利用いただけます。起動するクライアントは画面左上のカードで選択できます。表示言語と記録時間は「設定」で変更できます。キャッシュの削除対象は使用中の保存先にある `.spcb` ファイルです。RAM キャッシュのバックアップは保持します。
+起動するクライアントは画面左上のカードで選択できます。表示言語と記録時間は「設定」で変更できます。キャッシュの削除対象は使用中の保存先にある `.spcb` ファイルです。RAM キャッシュのバックアップは保持します。
 
 「設定」→「ソフトウェア更新」で最新版を確認できます。「GitHub Releases」を選ぶと配布ページが開きます。
 
@@ -61,44 +94,62 @@ Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/rel
 
 互換モードを無効にしようとすると、確認画面が表示されます。15 秒後に、設定を変更するかキャンセルするかを選べます。
 
-**[国際版 GUI v2.0.0（旧版）](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [操作ガイド · v2.0.0](docs/GUI-v2.0.0.ja.md)
+ソースから GUI をビルドする場合は、Visual Studio 2022 の「C++ によるデスクトップ開発」と Windows SDK をインストールし、リポジトリのルートで `.\gui\Build.ps1 -Language ja` を実行してください。
 
-[安定版スクリプト v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)
+画面、メニュー、ダイアログ、ログには、同梱の源ノ角ゴシック（Source Han Sans）を使用しています。本文は 400、強調表示は 600、見出しは 700 です。フォントは無償で商用利用でき、インストールは不要です。 [フォントのライセンス](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-Source-Han-Sans.txt)
+
+## バージョン履歴
 
 <details>
-<summary>すべてのバージョン（バージョン番号の降順）</summary>
+<summary>Windows 版の一覧（新しい順） · v2.3.0 LTSC</summary>
 
-| バージョン | 公開形式 |
-| --- | --- |
-| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 |
-| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 |
-| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 |
-| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 |
-| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 |
-| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 |
-| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 |
-| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 |
-| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI プレビュー版 |
-| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI プレビュー版 |
-| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 版（プレリリース） |
-| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI 版（プレリリース） |
-| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI 版（プレリリース） |
-| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | スクリプト版（正式版） |
-| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | スクリプト版（正式版） |
-| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | スクリプト版（正式版） |
-| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | スクリプト版（正式版） |
+| バージョン | 種類 | 主な変更点 |
+| --- | --- | --- |
+| [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | GUI 正式版 | 台湾版ランチャーの検出と RAM ディスクのバックグラウンド処理を修正 |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 | 最適化に失敗した際の設定の復元と Foxo 同梱版の配布 |
+| [v2.2.7-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7-beta.1) | GUI ベータ版 | 最適化に失敗した際の設定の復元と起動確認 |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | GUI 正式版 | RAM ディスクの操作を追加し、キャッシュ管理を統合 |
+| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | GUI 正式版 | 表示言語の選択と日本版ランチャーの検出を改善 |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | GUI 正式版 | 日本版ランチャーの検出と起動を修正 |
+| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | GUI 正式版 | 直接起動と公式ランチャー経由の起動を選択可能に |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 | どちらの起動モードでも公式ランチャーを使用 |
+| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 | GitHub で更新を手動確認 |
+| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 | システム設定の変更に失敗しても起動を続行可能に |
+| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 | プロセスとディスクの情報を性能記録の CSV に追加 · [操作ガイド · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/GUI-v2.0.0.ja.md) |
+| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI ベータ版 | 直接起動と互換モード |
+| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI ベータ版 | 起動ボタンを独立させ、日本版ランチャーを常に保持 |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI ベータ版 | 実行ファイルとログのバージョン表記を統一 |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI ベータ版 | ダイアログの外観を統一し、ログフォルダーを開くボタンを追加 |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI ベータ版 | C 言語で実装した操作画面とログの書き出し |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | スクリプト正式版 | 日本版の起動時に Foxo と連携 |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | スクリプト正式版 | 起動前の確認と Game DVR 設定の再確認 |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | スクリプト正式版 | 日本語メニューと単体の性能モニター |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | スクリプト正式版 | キャッシュの削除・移行と動作設定の調整 |
 
 </details>
 
-ソースから GUI をビルドする場合は、Visual Studio 2022 の「C++ によるデスクトップ開発」と Windows SDK をインストールし、リポジトリのルートで `.\gui\Build.ps1 -Language ja` を実行してください。
+<details>
+<summary>Mac 版と過去の検証版（新しい順） · v1.0.0-mac</summary>
 
-画面、メニュー、ダイアログ、ログには、同梱の源ノ角ゴシック（Source Han Sans）を使用しています。本文は 400、強調表示は 600、見出しは 700 です。フォントは無償で商用利用でき、インストールは不要です。 [フォントのライセンス](LICENSE-Source-Han-Sans.txt)
+| バージョン | 種類 | 主な変更点 |
+| --- | --- | --- |
+| [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日本版検証ツール | 日本版の動作検証ツールと 4 言語の導入ガイド |
+| [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac ベータ版 | 導入・レポート作成・削除を SwiftUI アプリに集約 |
+| [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac ベータ版 | DXMT キャッシュのバックアップと容量レポート |
+| [v2.3.0-mac-beta.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.5) | Mac ベータ版 | Apple シリコン搭載 Mac で日本版のログイン画面を検証 |
+| [v2.3.0-mac-beta.4](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.4) | Mac ベータ版 | Intel Mac の Boot Camp 環境向けに読み取り専用の診断ツールを配布 |
+| [v2.3.0-mac-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.2) | Mac ベータ版 | Apple シリコン搭載 Mac で CPU の互換性を検証 |
+| [v2.3.0-mac-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.1) | Mac ベータ版 | Intel Mac での Boot Camp 検証計画 |
 
-配布版の BAT メニューを使う場合は、展開先の `Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
+</details>
 
-『アズールプロミリア』(Azur Promilia) の PC 版のキャッシュ管理と動作設定の調整に使える PowerShell ツールキットです（日本・韓国・台湾の各サーバー向け）。
+**[安定版スクリプト v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)** · 配布版の BAT メニューを使う場合は、展開先の `Start-Optimized.bat` をダブルクリックしてください。ツール一覧で **［1］** を選ぶと、モード選択画面が開きます。処理が終わると同じ画面に戻ります。ツール一覧に戻るには **［0］** を選んでください。
 
-1. **シェーダーキャッシュがシステムドライブの空き容量を圧迫する**：以前のバージョンでは、起動のたびに約 **450 MB** のキャッシュが `%TEMP%` に書き込まれ、古いファイルが残ることがありました。この問題はゲーム側で修正されました。以前のキャッシュの確認・削除や保存先の移行には、引き続き本ツールをご利用いただけます。
+## キャッシュの増加とカクつき
+
+PC 版『アズールプロミリア』でよくある次の 2 つの問題に対処できます。
+
+1. **シェーダーキャッシュによる空き容量の減少**　起動時に `%TEMP%` へ約 **450 MB** の `ShaderProgramCodeCache` が書き込まれることがあります。ゲーム側の削除処理は容量を基準に行われるため、古いファイルが残る場合があります。本ツールでキャッシュの確認・削除・移行ができます。
    - 参考動画：[C ドライブの空き容量とキャッシュの関係（中国語）](https://www.bilibili.com/video/BV1C714zyEs7/)
 2. **動作がカクつく場合**は、CPU、メモリ、GPU の使用状況を記録してみてください。設定を一つずつ変更し、同じ場面で比較すると、原因を絞り込みやすくなります。
    - 参考動画：[技術解説：性能問題の本当の原因](https://www.bilibili.com/video/BV1xv1Nz9Ewf)、[ランチャーを終了すると快適になる理由](https://www.bilibili.com/video/BV1js11zXEBd)
@@ -107,9 +158,9 @@ Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/rel
 
 ## Foxo で画面を翻訳する
 
-「画面翻訳」から Foxo v0.6.2 を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
+「画面翻訳」から Foxo を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
 
-1. 同梱版をお使いの場合はダウンロード不要です。それ以外の場合は [Foxo の ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) を書き込み可能なフォルダーに展開します。
+1. [Foxo v0.7.1 ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip) をダウンロードし、書き込み可能なフォルダーに展開してください。すでに Foxo をお使いの場合は、この手順を省略できます。
 2. ポータブル版には、日本語から簡体字中国語への翻訳に使う辞書と、2 種類の日本語 OCR モデルが含まれています。
 3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。Foxo のフォルダーを移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
 
@@ -121,19 +172,19 @@ BAT の［5］では Foxo のソース版を使用します。セットアップ
 
 **どの ZIP を選べばよいですか？**
 
-Foxo をお持ちの場合や翻訳が不要な場合は最適化ツール単体を選びます。初めて翻訳を使う場合は同梱版（Full）を展開し、`Foxo/` フォルダーを丸ごと残してください。
+ご希望の言語の v2.3.0 をダウンロードしてください。翻訳機能を使う場合は Foxo も別途ご用意ください。旧版の v2.2.7 同梱版（Full）には Foxo v0.6.2 が含まれています。
 
 **「画面翻訳」が反応しない、または旧版が開く場合は？**
 
-展開した同梱版の `Foxo/Foxo.exe` を直接起動します。起動できたら、設定の「Foxo の導入と保存先」でその実行ファイルがあるフォルダーを選び直します。ファイルが足りない場合は ZIP の SHA-256 を確認し、新しいフォルダーに展開してください。
+Foxo のフォルダーにある `Foxo.exe` を直接起動してください。起動できた場合は、設定の「Foxo の導入と保存先」でそのフォルダーを選び直してください。ファイルが不足している場合は ZIP の SHA-256 を確認し、新しいフォルダーに展開してください。
 
 **Foxo だけを更新するには？**
 
-Foxo の設定でソフトウェア更新を確認します。安定版を手動で更新する場合は Foxo を終了し、上記の更新用 EXE で `Foxo.exe` だけを置き換えます。設定、辞書、モデルは残してください。
+Foxo の設定からソフトウェアの更新を確認できます。手動で更新する場合は Foxo を終了し、[v0.7.1 の実行ファイル](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe) で `Foxo.exe` だけを置き換えてください。設定、辞書、モデルはそのまま残してください。
 
 **モデルを読み込めない、または文字を認識できない場合は？**
 
-`Foxo.exe` と同じ階層の `models/ocr/` にモデルがなければ、同梱版を再展開します。読み込み済みならゲームウィンドウを選び直し、読みやすい日本語メニューを表示して、Foxo のパフォーマンス設定で日本語モデル 2 種を切り替えて比較してください。
+`Foxo.exe` と同じ階層の `models/ocr/` にモデルがなければ、Foxo のポータブル版をもう一度展開してください。読み込み済みならゲームウィンドウを選び直し、読みやすい日本語メニューを表示して、Foxo のパフォーマンス設定で日本語モデル 2 種を切り替えて比較してみてください。
 
 **国際版に簡体字中国語の ZIP がないのはなぜですか？**
 
@@ -163,10 +214,9 @@ Foxo の設定でソフトウェア更新を確認します。安定版を手動
 
 **インジェクションやゲームファイル・メモリ・通信・セーブデータの改変は一切行いません**。ゲームの利用規約については、運営元の最新の案内をご確認ください。OptiScaler や ReShade などのインジェクション系ツールは、このゲーム環境では**使用しないでください**。
 
-## フォルダー構成
+## フォルダー構成 · BAT
 
 ```text
-Optimizer.exe
 Start-Optimized.bat
 Restore-Performance.bat
 Performance-Monitor.bat
@@ -174,9 +224,7 @@ tools/
 docs/
 ```
 
-## クイックスタート
-
-ZIP ファイルをすべて展開し、`Optimizer.exe` を起動してください。日本版では、公式ランチャーを開いたままにしてください。RAM ディスクは任意の機能です。ご利用になる場合は、先に[設定手順と注意事項](RELEASE-NOTES.ja.md)をご覧ください。
+## BAT 版のクイックスタート
 
 **BAT 版の初期設定（必要な項目のみお試しください）**
 
@@ -310,7 +358,7 @@ Defender の除外設定を解除するには、管理者権限で `.\Start-Opti
 
 **Q：スクリプトの署名はどのように確認できますか？**
 
-PowerShell スクリプトとモジュールには、自己署名証明書を使った Authenticode 署名が付いています。Windows は既定ではこの発行元を信頼しません。配布パッケージには公開証明書 [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) と、BAT ファイルなどのハッシュを記載した `SHA256SUMS.txt` が含まれています。
+PowerShell スクリプトとモジュールには、自己署名証明書を使った Authenticode 署名が付いています。Windows は既定ではこの発行元を信頼しません。配布パッケージには公開証明書 [AzurPromilia-CodeSigning.cer](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/AzurPromilia-CodeSigning.cer) と、BAT ファイルなどのハッシュを記載した `SHA256SUMS.txt` が含まれています。
 
 ## 出典
 
@@ -326,4 +374,4 @@ PowerShell スクリプトとモジュールには、自己署名証明書を使
 
 ## ライセンス
 
-**コード**（`.ps1` / `.psm1` / `.bat`）は [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) に基づき、非商用目的でご利用いただけます。**ドキュメント**（README、リリースノートなど）には [CC BY-SA 4.0](LICENSE) が適用されます。
+**コード**（`.ps1` / `.psm1` / `.bat`）は [PolyForm Noncommercial License 1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md) に基づき、非商用目的でご利用いただけます。**ドキュメント**（README、リリースノートなど）には [CC BY-SA 4.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE) が適用されます。

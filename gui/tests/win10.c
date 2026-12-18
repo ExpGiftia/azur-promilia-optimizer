@@ -293,6 +293,19 @@ static int check_launcher_layouts(const wchar_t *root) {
     TEST(pathjoin(game, channel, L"AzurPromilia_Game") && client_at(&found, L"CN", game) &&
          !_wcsicmp(found.launcher, expected));
     TEST(client_at(&found, L"CN", channel) && !_wcsicmp(found.launcher, expected));
+    Path tw, tcGame, tcData, tcVersion, tcExe, tcLauncher;
+    TEST(pathjoin(tw, root, L"AzurPromilia_TC") && pathjoin(tcGame, tw, L"AzurPromilia_TC_game"));
+    TEST(pathjoin(tcData, tcGame, L"AzurPromilia_Data") && write_sample(tcData, L"fixture", tmp));
+    TEST(write_sample(tcGame, L"AzurPromilia.exe", tcExe));
+    TEST(pathjoin(tcVersion, tw, L"9.0.0.0-unrelated") && write_sample(tcVersion, L"launcher.exe", tmp));
+    TEST(client_at(&found, L"TW", tcGame) && !*found.launcher);
+    TEST(pathjoin(tcVersion, tw, L"1.0.2.2") && write_sample(tcVersion, L"launcher.exe", tmp));
+    TEST(pathjoin(tcVersion, tw, L"1.0.2.10") && write_sample(tcVersion, L"launcher.exe", tcLauncher));
+    TEST(client_at(&found, L"TW", tcGame) && !_wcsicmp(found.launcher, tcLauncher));
+    TEST(client_at(&found, L"TW", tw) && !_wcsicmp(found.launcher, tcLauncher) && !_wcsicmp(found.exe,tcExe));
+    TEST(write_sample(tw, L"launcher.exe", tcLauncher));
+    TEST(client_at(&found, L"TW", tcGame) && !_wcsicmp(found.launcher, tcLauncher));
+    wprintf(L"PASS TW TC game-only, version ordering, unrelated folder and root launcher priority\n");
     Path jp;
     TEST(pathjoin(jp, root, L"JP-game-only") && pathjoin(data, jp, L"AzurPromiliaJP_Data") &&
          write_sample(data, L"fixture", tmp) && write_sample(jp, L"AzurPromiliaJP.exe", expected));

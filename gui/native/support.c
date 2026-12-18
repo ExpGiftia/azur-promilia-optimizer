@@ -75,6 +75,11 @@ void journal_job(const Job *j) {
         StringCchPrintfW(line, COUNT(line), L"  game=%s\r\n", j->client.exe);
         journal_append(line);
     }
+    if (*j->client.exe) {
+        StringCchPrintfW(line, COUNT(line), L"  launcher=%s\r\n",
+                         *j->client.launcher ? j->client.launcher : L"<not found>");
+        journal_append(line);
+    }
     if (*j->dest) {
         StringCchPrintfW(line, COUNT(line), L"  destination=%s\r\n", j->dest);
         journal_append(line);

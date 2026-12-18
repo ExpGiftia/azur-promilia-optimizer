@@ -58,14 +58,23 @@ static BOOL find_file(const wchar_t *dir, const wchar_t *pattern, int depth, Pat
     FindClose(h);
     return ok;
 }
-// The official CN installer keeps the game and versioned launcher directories side by side.
-static BOOL cn_sibling_launcher(const wchar_t *gameDir, Path found) {
+// Only inspect known installation containers, never a generic parent directory.
+static BOOL sibling_launcher(const wchar_t *gameDir, BOOL tw, Path found) {
     Path base, search, candidate, sub;
     StringCchCopyW(base, CAP, gameDir);
-    if (!_wcsicmp(PathFindFileNameW(base), L"AzurPromilia_Game") && !PathRemoveFileSpecW(base))
-        return FALSE;
-    const wchar_t *folder = PathFindFileNameW(base);
-    if ((_wcsicmp(folder, L"AzurPromilia") && _wcsicmp(folder, L"AzurPromilia bilibili")) ||
+    if (tw) {
+        if (_wcsicmp(PathFindFileNameW(base), L"AzurPromilia_TC_game") ||
+            !PathRemoveFileSpecW(base) || _wcsicmp(PathFindFileNameW(base), L"AzurPromilia_TC"))
+            return FALSE;
+    } else {
+        if (!_wcsicmp(PathFindFileNameW(base), L"AzurPromilia_Game") && !PathRemoveFileSpecW(base))
+            return FALSE;
+        const wchar_t *folder = PathFindFileNameW(base);
+        if (_wcsicmp(folder, L"AzurPromilia") && _wcsicmp(folder, L"AzurPromilia bilibili"))
+            return FALSE;
+    }
+    DWORD attr = GetFileAttributesW(base);
+    if (attr == INVALID_FILE_ATTRIBUTES || (attr & FILE_ATTRIBUTE_REPARSE_POINT) ||
         !pathjoin(search, base, L"*"))
         return FALSE;
     unsigned one = 1;
@@ -85,7 +94,7 @@ static BOOL cn_sibling_launcher(const wchar_t *gameDir, Path found) {
         if (!(item.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
             (item.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) ||
             !len || name[0] == L'.' || name[len - 1] == L'.' || wcsstr(name, L"..") ||
-            wcsspn(name, L"0123456789.") != len || dots != 3 ||
+            wcsspn(name, L"0123456789.") != len || (dots != 3 && !(tw && dots == 2)) ||
             (*newest && StrCmpLogicalW(name, newest) <= 0) || !pathjoin(sub, base, name))
             continue;
         one = 1;
@@ -124,7 +133,7 @@ static BOOL resolve_client(Client *c, const wchar_t *key, const wchar_t *root, B
     const wchar_t *launch = jp                    ? L"AZUPRO_JP_Gamelauncher.exe"
                             : !wcscmp(key, L"KR") ? L"nexon*.exe"
                                                   : L"launcher.exe";
-    BOOL paired = !wcscmp(key, L"CN") && cn_sibling_launcher(gameDir, c->launcher);
+    BOOL paired = (tw || !wcscmp(key, L"CN")) && sibling_launcher(gameDir, tw, c->launcher);
     if (!paired && !find_file(gameDir, launch, 3, c->launcher, &budget, FALSE)) {
         budget = 420;
         if (tw)
@@ -197,6 +206,8 @@ static void scan_drive(Clients *v, const wchar_t *drive, BOOL all) {
         return;
     if (pathjoin(dir, drive, L"YostarGames"))
         add(v, L"JP", dir, all, TRUE);
+    if (pathjoin(dir, drive, L"AzurPromilia_TC"))
+        add(v, L"TW", dir, all, TRUE);
     if (pathjoin(dir, drive, L"JIMI"))
         add(v, L"TW", dir, all, TRUE);
     if (pathjoin(dir, drive, L"Nexon"))

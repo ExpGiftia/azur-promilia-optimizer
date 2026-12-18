@@ -1,32 +1,58 @@
+> [!WARNING]
+> **Please [download the v2.3.0 LTSC ZIP again](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0). This update fixes a PowerShell window that could briefly appear during background RAM disk tasks.**
+>
+> The version number is the same. Extract the ZIP into a new folder and run the new `Optimizer.exe`. If you already use a RAM disk, close the game and launcher, then select **RAM disk → Start RAM disk** once to update the scheduled tasks.
+
 <div align="center">
 
-<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+<img src="https://github.com/ExpGiftia/azur-promilia-optimizer/raw/v2.3.0/docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+
+<a href="https://discord.gg/vSjsTCJsfH"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord" /></a>
 
 # Azur Promilia PC Optimizer (International servers: JP / KR / TW)
 
 Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU usage to investigate stuttering on Windows.
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download</a> · <a href="#quick-start">Quick start</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download</a> · <a href="#quick-start">Quick start</a> · <a href="#version-history">Version history</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
-<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">Code · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">Documentation · CC BY-SA 4.0</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md">Code · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE">Documentation · CC BY-SA 4.0</a>
 
 </div>
 
-### [Windows x64 v2.3.0 · Prerelease](./RELEASE-NOTES.md)
+## [Windows x64 v2.3.0 LTSC · Stable release](./RELEASE-NOTES.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
 
-> Complete the in-window guide before using the dashboard. Closing it early brings it back on the next launch. Replay it from Settings.
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip)
 
-1. Choose Quick start on the left. In the game, select Very High graphics and 120 FPS, turn off VSync and DLSS, and select FSR. The guide leaves your settings unchanged.
-2. Select your client and click Optimize & launch game. Keep the JP launcher open.
-3. Advanced opens a confirmation with Go back selected. Choose Continue for graphics, cache migration, RAM disk, recording and recovery steps.
+Extract the entire ZIP to a writable folder and run `Optimizer.exe`. This release contains the Windows GUI only. Foxo and the BAT tools are separate downloads.
 
-Set textures to Very High and models to High or higher. Turn off volumetric fog. Try 60 FPS for stability on slower PCs. If you uncap the game, consider matching the driver frame cap to your refresh rate. FSR can reconstruct 1920 × 1080 from 1280 × 720. The internal resolution varies by preset. Adjust other effects to taste.
+Fixed an issue where the optimizer could find the TW game in `AzurPromilia_TC\AzurPromilia_TC_game` but miss its launcher. It now checks `AzurPromilia_TC\launcher.exe` first, then uses the newest version folder containing `launcher.exe`. The log shows the launcher path or `launcher=<not found>`. If you ran into this issue, download the v2.3.0 ZIP again.
 
-Close the game and launcher first. Setup, manual start and logon rebuild check for migrated cache links before mounting the RAM disk. Recognized paths return to normal directories under the current user’s %TEMP%. The old migration repair task is disabled and files on the original drive stay intact. Conflicting backups or unknown links stop the operation. If you installed a RAM disk with an earlier version, restore it with that version and set it up again to update the logon worker.
+## Quick start
 
-> **Mac:** Apple Silicon is not supported — ACE blocks the PC client on ARM. The only test path is an Intel Mac running Windows 10 via Boot Camp. [Status and test request](docs/MAC-SUPPORT.md) · **Intel x86 Mac testers wanted.**
+1. On first launch, select **Quick start**. Click **Next** twice, then **Finish**. The guide explains the settings without changing them.
+2. Select your client and click **Optimize & launch game**. For the Japanese version, start the game from the Yostar launcher and leave it open while you play.
+3. In the game, try **Very High** graphics, a **120 FPS** cap and **VSync off**. If the frame rate fluctuates, try **60 FPS**. The original v2.3.0 guide also suggests turning off DLSS and using FSR.
+
+If you exit before finishing the first-run guide, it reappears on the next launch. To replay it later, choose **Options → Getting started**.
+
+**Optional advanced guide** — Choose **Advanced** instead of **Quick start** to review graphics, cache migration, RAM disk setup, performance recording and recovery. **Go back** is selected by default. Click **Continue**, wait three seconds and select **Are you sure?** when the button becomes available. After another three seconds, select **Really sure?** to begin.
+
+### In-game settings
+
+Try **Very High** textures, **High** or better models and volumetric fog off. If you leave the in-game frame rate uncapped, you can use the graphics driver to match the cap to your display’s refresh rate. For example, try 144 FPS on a 144 Hz display. FSR can upscale a 1280 × 720 image to 1920 × 1080. The rendering resolution depends on the preset.
+
+### RAM disk
+
+Close the game and launcher first. Setup, manual start and logon rebuild check for migrated cache links before mounting the RAM disk. Recognized paths return to normal directories under the current user’s %TEMP%. The old migration repair task is disabled and files on the original drive stay intact. Conflicting backups or unknown links stop the operation.
+
+If you installed a RAM disk with an earlier version, restore it with that version and set it up again to update the logon worker.
+
+> [Mac v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) is a separate test utility for the JP client on Apple silicon with CrossOver. Full gameplay still needs verification. [Earlier Intel Mac tests](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/MAC-SUPPORT.md)
+
+<details>
+<summary>Previous release · Windows x64 v2.2.7 · Optimizer and Foxo bundles</summary>
 
 ### [Windows x64 v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.2.7/SHA256SUMS.txt)
 
@@ -40,22 +66,25 @@ Extract one ZIP to a new folder and run `Optimizer.exe`. The full ZIP includes F
 
 Foxo only v0.6.2 · [Portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) · [Update EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo.exe)
 
-Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentation option only. Updates use GitHub Releases.
+</details>
 
+## Using the Windows GUI
+
+Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentation option only. Updates use GitHub Releases.
 
 **Project overview videos (YouTube)** · [中文](https://youtube.com/watch?v=0kyk1XeCL9o&feature=youtu.be) · [English](https://www.youtube.com/watch?v=WTBhEeQLDuM) · [日本語](https://www.youtube.com/watch?v=DDmrg0ne4tQ)
 
 > **Windows may still report an untrusted publisher by default.** This is a trust limitation of self-signed certificates. The tool does not change Windows certificate trust settings.
 >
-> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](docs/SIGNING.en.md)
+> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/SIGNING.en.md)
 
-The release includes a standalone Windows GUI. Download the ZIP for your language, extract it and open `Optimizer.exe`. To build it from source, use Visual Studio 2022 with Desktop development with C++ and the Windows SDK. The client card selects the installation. Options contains the language and recording duration. Cache cleanup targets active `.spcb` shader files and keeps RAM-cache backups.
+Select the client card to choose an installation. Open **Options** to change the language or recording duration. Cache cleanup removes active `.spcb` shader files and keeps RAM cache backups.
 
 Open **Options → Software updates** to check the installed version against GitHub Releases or open the release page.
 
-    .\gui\Build.ps1 -Language en
+To build the GUI from source, install Visual Studio 2022 with the Desktop development with C++ workload and the Windows SDK. Then run `.\gui\Build.ps1 -Language en`.
 
-The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](LICENSE-Source-Han-Sans.txt)
+The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-Source-Han-Sans.txt)
 
 Select your game client and use the large **Optimize & launch game** button on the left. Quick actions sit to its right. In compatibility mode, selecting JP locks **Keep launcher open** on. The dashboard uses the GPU when available and switches to software rendering if the graphics device fails. The activity log shows the graphics adapter or the fallback error code.
 
@@ -65,51 +94,67 @@ Compatibility mode is on by default and opens the official launcher. Turn it off
 
 When turning off compatibility mode, wait 15 seconds in the confirmation dialog, then confirm or cancel.
 
-**[Archived international GUI v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0)** · [User guide · v2.0.0](docs/GUI-v2.0.0.md)
-
-[Stable scripts v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)
+## Version history
 
 <details>
-<summary>All versions, newest version number first</summary>
+<summary>Windows releases, newest first · v2.3.0 LTSC</summary>
 
-| Version | Distribution |
-| --- | --- |
-| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | Stable GUI release |
-| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | Stable GUI release |
-| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | Stable GUI release |
-| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI release |
-| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI release |
-| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | Stable GUI |
-| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | Stable GUI |
-| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | Stable GUI |
-| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI prerelease |
-| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI prerelease |
-| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI prerelease |
-| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI prerelease |
-| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI prerelease |
-| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | Stable scripts |
-| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | Stable scripts |
-| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | Stable scripts |
-| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | Stable scripts |
+| Version | Release | Highlights |
+| --- | --- | --- |
+| [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | Stable GUI | TW launcher detection and a fix for flashing PowerShell windows |
+| [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | Stable GUI | Rollback after failed optimization and optional Foxo bundles |
+| [v2.2.7-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7-beta.1) | GUI beta | Rollback after failed optimization and launch checks |
+| [v2.2.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.6) | Stable GUI | RAM disk controls and unified cache management |
+| [v2.2.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.5) | Stable GUI | GUI language options and JP launcher detection |
+| [v2.2.3](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.3) | Stable GUI | Fix for locating and starting the JP launcher |
+| [v2.2.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.2) | Stable GUI | Choice of direct launch or the official launcher |
+| [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI | Official launcher used in both launch modes |
+| [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | Stable GUI | Manual update checks on GitHub |
+| [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | Stable GUI | Option to launch after a system setting fails |
+| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | Stable GUI | Performance CSVs with process and disk statistics · [User guide · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/GUI-v2.0.0.md) |
+| [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI beta | Direct launch and compatibility mode |
+| [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI beta | Dedicated launch button and JP launcher protection |
+| [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI beta | Consistent version labels across builds and logs |
+| [v1.2.0-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.2) | GUI beta | Themed dialogs and direct access to the log folder |
+| [v1.2.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.0-beta.1) | GUI beta | Native Windows dashboard and log export |
+| [v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0) | Stable scripts | JP launch with optional Foxo translation |
+| [v1.0.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.2) | Stable scripts | Prelaunch checks and Game DVR verification |
+| [v1.0.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.1) | Stable scripts | Japanese menus and a standalone performance monitor |
+| [v1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0) | Stable scripts | Cache cleanup, relocation and performance tuning |
 
 </details>
 
-Download the ZIP for your language, extract the whole archive to a writable folder, and open `Optimizer.exe`. The GUI requires 64-bit Windows.
+<details>
+<summary>Mac releases and earlier tests, newest first · v1.0.0-mac</summary>
 
-Extract the whole folder, double-click `Start-Optimized.bat` and choose **[1]** to open the mode menu. After an operation finishes, you can choose another mode. Enter **[0]** to return to the tools list.
+| Version | Release | Highlights |
+| --- | --- | --- |
+| [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | JP test utility | JP test utility with setup guides in four languages |
+| [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac beta | SwiftUI app for setup, reports and removal |
+| [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac beta | DXMT cache backup and size report |
+| [v2.3.0-mac-beta.5](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.5) | Mac beta | JP login screen test on Apple silicon |
+| [v2.3.0-mac-beta.4](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.4) | Mac beta | Read-only diagnostics for Intel Macs with Boot Camp |
+| [v2.3.0-mac-beta.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.2) | Mac beta | Processor compatibility test on Apple silicon |
+| [v2.3.0-mac-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.1) | Mac beta | Boot Camp test plan for Intel Macs |
 
-One-click toolkit that fixes the two best-known PC issues of **Azur Promilia** on the international servers (anything outside mainland China):
+</details>
 
-1. **The system drive gets endlessly filled with shader cache** - every launch re-writes `450 MB of `ShaderProgramCodeCache` into `%TEMP%` and never cleans up the old files. A few days of playing can waste several GB and burn SSD write endurance.
+**[Stable scripts v1.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0)** · Extract the whole folder, double-click `Start-Optimized.bat` and choose **[1]** to open the mode menu. After an operation finishes, you can choose another mode. Enter **[0]** to return to the tools list.
+
+## Cache growth and stuttering
+
+Use these checks to investigate common issues in **Azur Promilia** on Windows.
+
+1. **Shader cache growth.** The game can write about **450 MB** of `ShaderProgramCodeCache` data to `%TEMP%` at launch. The game cleans up by size, so older files can remain. You can check, clear or move the cache.
    - Reference: [你的C盘正在被蓝色星原无限塞屎 (Bilibili)](https://www.bilibili.com/video/BV1C714zyEs7/)
 2. **Stuttering** can have several causes. Record CPU, GPU and memory usage during the same scene before and after changing one setting.
    - References: [technical analysis](https://www.bilibili.com/video/BV1xv1Nz9Ewf), [why closing the launcher makes the game smoother](https://www.bilibili.com/video/BV1js11zXEBd)
 
 ## Screen translation with Foxo
 
-Use **Translate screen** to open Foxo v0.6.2 independently. This release translates Japanese into Simplified Chinese.
+Use **Translate screen** to open Foxo for Japanese-to-Simplified-Chinese translation.
 
-1. If you chose the full ZIP, skip the separate download. Otherwise, extract the [Foxo ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.6.2/Foxo-OCR-JP-win-x64-v0.6.2.zip) to a writable folder.
+1. Download the [Foxo v0.7.1 portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip) and extract it to a writable folder. Skip this step if Foxo is already installed.
 2. The portable ZIP includes the Japanese–Simplified Chinese glossary and both Japanese OCR models.
 3. Click **Translate screen**. If prompted, choose **Select folder and start** and select the folder containing `Foxo.exe`. The optimizer remembers it for the next launch. If you move Foxo, use **Foxo setup and location** in Options.
 
@@ -121,19 +166,19 @@ For BAT option 5, use the Foxo source installation in the [v1.1.0 guide](https:/
 
 **Which ZIP should I download?**
 
-Choose the optimizer alone if you already have Foxo or do not need translation. For a first installation with translation, extract the Full ZIP and keep the entire `Foxo/` folder.
+Use the v2.3.0 ZIP for your language. Download Foxo separately if you need translation. The older v2.2.7 Full ZIP includes Foxo v0.6.2.
 
 **What if Translate screen does nothing or opens an older copy?**
 
-Run `Foxo/Foxo.exe` from the extracted Full ZIP. If it starts, open **Options → Foxo setup and location** and select the folder containing that executable. If files are missing, verify the ZIP against SHA256SUMS.txt and extract it to a new folder.
+Run `Foxo.exe` from its folder. If it starts, select that folder under **Options → Foxo setup and location**. If files are missing, verify the ZIP’s SHA-256 and extract it to a new folder.
 
 **How do I update Foxo separately?**
 
-Check for updates in Foxo under **Settings → Software updates**. To update a stable copy manually, close Foxo and replace only `Foxo.exe` using the standalone download above. Keep your settings, glossary and models.
+Check for updates in Foxo under **Settings → Software updates**. To update manually, close Foxo and replace only `Foxo.exe` with the [v0.7.1 executable](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe). Keep the configuration, glossary and models.
 
 **What if a model fails to load or no text is recognized?**
 
-Check for model files in `models/ocr/` next to `Foxo.exe`. If missing, extract the Full ZIP again. If the model loads, reselect the game window and compare both Japanese models under **Settings → Performance** using a clear Japanese menu.
+Check for model files in `models/ocr/` next to `Foxo.exe`. If missing, extract the Foxo portable ZIP again. If the model loads, reselect the game window and compare both Japanese models under **Settings → Performance** using a clear Japanese menu.
 
 **Why is there no Simplified Chinese international ZIP?**
 
@@ -163,16 +208,17 @@ The game ships the kernel-level anti-cheat **Tencent ACE**. This toolkit only pe
 
 **No injection, no game file/memory/packet/save modification** - nothing that ACE looks at. It will not get you banned. Do **not** use injector-style tools (OptiScaler, ReShade, etc.) on this machine.
 
-## Directory structure
+## Directory structure · BAT
 
 ```text
 Start-Optimized.bat
 Restore-Performance.bat
+Performance-Monitor.bat
 tools/
 docs/
 ```
 
-## Quick start
+## Quick start for the BAT tools
 
 **First-time setup (recommended order):**
 
@@ -308,7 +354,7 @@ Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove D
 
 **Q: How are the scripts signed?**
 
-The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) certificate and the `SHA256SUMS.txt` checksum manifest covering the BAT launchers and the other package files.
+The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/AzurPromilia-CodeSigning.cer) certificate and the `SHA256SUMS.txt` checksum manifest covering the BAT launchers and the other package files.
 
 ## Sources
 
@@ -324,4 +370,4 @@ The PowerShell scripts and modules carry a self-signed Authenticode signature. W
 
 ## License
 
-Dual license: the **code** (`.ps1` / `.psm1` / `.bat`) is licensed under [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](LICENSE).
+Dual license: the **code** (`.ps1` / `.psm1` / `.bat`) is licensed under [PolyForm Noncommercial License 1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE).
