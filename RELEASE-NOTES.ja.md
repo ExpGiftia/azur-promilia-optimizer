@@ -1,6 +1,6 @@
 ## v2.3.0 prerelease
 
-> Windows x64 GUI プレリリース。ZIP を SHA256SUMS.txt と照合し、新しいフォルダーに展開して Optimizer.exe を起動します。旧版と復元情報は残してください。署名なし。Foxo と BAT は含みません。
+> Windows x64 GUI プレリリース。ZIP を SHA256SUMS.txt と照合し、新しいフォルダーに展開して Optimizer.exe を起動します。旧版と復元情報は残してください。プロジェクトの従来の自己署名証明書で署名しています。Windows の既定設定では、発行元が信頼されていない旨の警告が表示される場合があります。Foxo と BAT は含みません。
 
 [English](RELEASE-NOTES.md) · **日本語** · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
@@ -23,3 +23,5 @@
 | en | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip` |
 | ja | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip` |
 | zh-TW | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip` |
+
+同じバージョンの署名なしビルドをお使いの場合は、署名済みパッケージを新しいフォルダーに展開してください。

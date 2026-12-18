@@ -1,6 +1,6 @@
 ## v2.3.0 prerelease
 
-> Windows x64 GUI prerelease. Verify the ZIP against SHA256SUMS.txt. Extract into a new folder and run Optimizer.exe. Keep your previous installation and recovery files. This unsigned build excludes Foxo and BAT tools.
+> Windows x64 GUI prerelease. Verify the ZIP against SHA256SUMS.txt. Extract into a new folder and run Optimizer.exe. Keep your previous installation and recovery files. This build uses the project’s original self-signed certificate. Windows may show an untrusted publisher by default. This package excludes Foxo and BAT tools.
 
 **English** · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
@@ -23,3 +23,5 @@ Launch tests used simulated clients. Live game sessions and physical RAM disk mo
 | en | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip` |
 | ja | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip` |
 | zh-TW | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip` |
+
+If you already have the unsigned build of this version, extract the signed package into a new folder.

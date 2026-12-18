@@ -1,6 +1,6 @@
 ## v2.3.0 prerelease
 
-> Windows x64 圖形介面預發布版。請用 SHA256SUMS.txt 核對 ZIP，解壓縮至新資料夾後執行 Optimizer.exe。保留舊版和還原記錄。本版未簽署，不含 Foxo 及 BAT 工具。
+> Windows x64 圖形介面預發布版。請用 SHA256SUMS.txt 核對 ZIP，解壓縮至新資料夾後執行 Optimizer.exe。保留舊版和還原記錄。本版採用專案原有的自我簽署憑證。Windows 預設可能顯示發行者不受信任。本版不含 Foxo 及 BAT 工具。
 
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · **繁體中文** · [简体中文](RELEASE-NOTES.zh-CN.md)
 
@@ -23,3 +23,5 @@
 | en | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip` |
 | ja | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip` |
 | zh-TW | `AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip` |
+
+若已安裝相同版本的未簽署套件，請將已簽署的套件完整解壓縮到新資料夾。
