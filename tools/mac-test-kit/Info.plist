@@ -7,9 +7,11 @@
  <key>CFBundleExecutable</key><string>JPDeployment</string>
  <key>CFBundleIconFile</key><string>AppIcon.icns</string>
  <key>CFBundleShortVersionString</key><string>1.1.0</string>
- <key>CFBundleVersion</key><string>11</string>
+ <key>CFBundleVersion</key><string>12</string>
  <key>CFBundlePackageType</key><string>APPL</string>
  <key>LSMinimumSystemVersion</key><string>13.0</string>
+ <key>CFBundleDevelopmentRegion</key><string>en</string>
+ <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh-Hant</string><string>ja</string><string>en</string></array>
  <key>NSPrincipalClass</key><string>NSApplication</string>
  <key>NSHighResolutionCapable</key><true/>
 </dict>

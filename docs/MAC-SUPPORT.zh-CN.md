@@ -2,7 +2,11 @@
 
 [English](MAC-SUPPORT.md) · [日本語](MAC-SUPPORT.ja.md) · [繁體中文](MAC-SUPPORT.zh-TW.md) · [简体中文](MAC-SUPPORT.zh-CN.md)
 
-本次预发布招募 Intel Mac 用户，验证在 Boot Camp 安装的 Windows 10 中，各区官方启动器能否进入登录界面。具体机型仍待实测，优化器本体请使用 Windows 稳定版。
+Mac 版工具支持 Apple M 系列，推荐 M4 及以上。日服请看 [Mac v1.1.0 使用说明](../tools/mac-test-kit/使用说明.md)。M4 的四种组合都通过了独立图形测试，尚未验证游戏登录和实际游玩。[安装条件和测试结果](MAC-v1.1.0-mac.zh-CN.md)
+
+## 此前的 Boot Camp 与 CrossOver 测试记录
+
+早期预发布招募 Intel Mac 用户，验证在 Boot Camp 安装的 Windows 10 中，各区官方启动器能否进入登录界面。具体机型仍待实测，优化器本体请使用 Windows 稳定版。
 
 Apple 芯片机型无法使用 Boot Camp。此前在 ARM 环境测试时出现 ACE 错误 `1-1811-0`，使用 Rosetta 2 测试也未能启动游戏。
 

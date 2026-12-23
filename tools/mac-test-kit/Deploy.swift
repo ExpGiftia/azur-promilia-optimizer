@@ -10,7 +10,7 @@ let notes = URL(string:"https://github.com/ExpGiftia/azur-promilia-optimizer/iss
 enum Backend: String, CaseIterable {
     case dxmt, d3dmetal
     var label: String { self == .dxmt ? "DXMT" : "D3DMetal" }
-    var detail: String { self == .dxmt ? "Default · DX11 to Metal" : "Compare · Web login test" }
+    var detail: String { self == .dxmt ? L(.defaultDXMT) : L(.compare) }
 }
 
 func jpBottles(in root: URL) -> [String] {
@@ -49,7 +49,7 @@ func detectedApp() -> String {
     @Published var busy = false
     @Published var ready = false
     @Published var failed = false
-    @Published var status = "Select a trusted installation, then check setup."
+    @Published var status = L(.chooseTrusted)
     @Published var log = ""
     @Published var showingLog = false
     @Published var removing = false
@@ -67,7 +67,7 @@ func detectedApp() -> String {
         panel.canChooseFiles = runtime
         panel.allowsMultipleSelection=false
         if runtime { panel.allowedContentTypes=[.application] }
-        panel.prompt = runtime ? "Select CrossOver" : "Choose JP folder"
+        panel.prompt = runtime ? L(.pickCX) : L(.pickSource)
         if panel.runModal() == .OK, let path=panel.url?.path {
             if runtime {
                 runtimes[api.rawValue]=path
@@ -79,7 +79,7 @@ func detectedApp() -> String {
     func reset() {
         guard !busy else {return}
         failed=false
-        status="Settings changed. Run Check to validate them."
+        status=L(.changed)
     }
     func run(_ action:String) {
         guard !busy, let helper=Bundle.main.url(forResource:"mac-deploy",withExtension:"command") else {return}
@@ -96,10 +96,10 @@ func detectedApp() -> String {
         process.standardOutput=pipe
         process.standardError=pipe
         let launch=action=="--launch"
-        let summary = ["--deploy-only":"Deployment verified. Open the official launcher when ready.","--launch":"Session ended. You can switch graphics backends.","--remove":"Test bottle moved to Trash.","--report":"Local report ready. Nothing was uploaded.","--check":"Setup check passed. Game login still needs testing."]
+        let summary = ["--deploy-only":L(.deployOK),"--launch":L(.ended),"--remove":L(.trashed),"--report":L(.readyReport),"--check":L(.verifiedSetup)]
         log=""
         busy=true; failed=false; task=process
-        status=launch ? "Starting the official launcher with "+api.label+"…" : "Checking CrossOver and game files…"
+        status=launch ? L(.starting)+api.label+"…" : L(.checkFiles)
         do { try process.run() } catch {
             status=error.localizedDescription; failed=true;busy=false;task=nil;return
         }
@@ -112,8 +112,8 @@ func detectedApp() -> String {
                 let chunk=String(decoding:bytes,as:UTF8.self)
                 DispatchQueue.main.async {
                     self.log=String((self.log+chunk).suffix(32000))
-                    if chunk.contains("Leave this window") { self.status="Session active. Choose Start Game in the official launcher." }
-                    else if !launch, let last=chunk.split(separator:"\n").last { self.status=String(last) }
+                    if chunk.contains("Leave this window") { self.status=L(.active) }
+                    else if !launch { self.status=L(.checkFiles) }
                 }
             }
             process.waitUntilExit()
@@ -121,7 +121,7 @@ func detectedApp() -> String {
             DispatchQueue.main.async {
                 self.task=nil;self.busy=false;self.failed = !passed
                 self.refresh()
-                self.status=passed ? (summary[action] ?? "Done") : (self.log.split(separator:"\n").last.map(String.init) ?? "Task failed. Check the local log.")
+                self.status=passed ? (summary[action] ?? L(.done)) : L(.failed)
                 if action=="--report" || !passed {self.showingLog=true}
             }
         }
@@ -134,11 +134,11 @@ struct Panel: View {
     private var accent:Color { scheme == .dark ? Color(red:0.38,green:0.68,blue:1) : Color(red:0.12,green:0.34,blue:0.82) }
     private func location(_ title:String,_ value:String,_ app:Bool) -> some View {
         HStack(spacing:10) {
-            Text(title).foregroundStyle(.secondary).frame(width:100,alignment:.leading)
-            Text(value.isEmpty ? "Choose a location" : NSString(string:value).abbreviatingWithTildeInPath)
+            Text(title).foregroundStyle(.secondary).frame(width:125,alignment:.leading)
+            Text(value.isEmpty ? L(.chooseLocation) : NSString(string:value).abbreviatingWithTildeInPath)
                 .truncationMode(.middle).lineLimit(1).help(value)
             Spacer()
-            Button("Browse…"){ m.choose(app) }
+            Button(L(.browseLegacy)){ m.choose(app) }
         }
     }
     var body:some View {
@@ -146,31 +146,31 @@ struct Panel: View {
             HStack(spacing:14){
                 Image(nsImage:NSApplication.shared.applicationIconImage).resizable().frame(width:58,height:58)
                 VStack(alignment:.leading,spacing:3){
-                    Text("Azur Promilia").font(.system(size:25,weight:.bold))
-                    Text("JP client  ·  CrossOver for Apple silicon").foregroundStyle(.secondary)
+                    Text(L(.brand)).font(.system(size:25,weight:.bold))
+                    Text(L(.jpClient)).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Text("MAC BETA 7").font(.system(size:10,weight:.bold)).tracking(1)
+                Text(L(.beta)).font(.system(size:10,weight:.bold)).tracking(1)
                     .padding(.horizontal,11).padding(.vertical,6).foregroundStyle(accent).background(accent.opacity(0.11),in:Capsule())
             }
             VStack(alignment:.leading,spacing:12) {
-                Text("Installation").font(.headline)
+                Text(L(.installation)).font(.headline)
                 VStack(spacing:12) {
                     location("CrossOver",m.app,true)
                     Divider()
                     HStack(spacing:10) {
-                        Text("Bottle").foregroundStyle(.secondary).frame(width:100,alignment:.leading)
-                        Picker("Bottle",selection:$m.selected){
-                            Text(m.ready ? managed : "Create a new beta.7 bottle").tag("")
+                        Text(L(.bottle)).foregroundStyle(.secondary).frame(width:125,alignment:.leading)
+                        Picker(L(.bottle),selection:$m.selected){
+                            Text(m.ready ? managed : L(.createBeta)).tag("")
                             ForEach(m.names,id:\.self) {Text($0).tag($0)}
                         }.labelsHidden().frame(maxWidth:.infinity)
-                        Button {m.refresh();m.reset()} label:{Image(systemName:"arrow.clockwise")}.help("Refresh CrossOver bottles")
+                        Button {m.refresh();m.reset()} label:{Image(systemName:"arrow.clockwise")}.help(L(.refresh))
                     }
-                    if !m.installed { Divider();location("JP source",m.source,false) }
+                    if !m.installed { Divider();location(L(.source),m.source,false) }
                 }.padding(15).background(Color(nsColor:.controlBackgroundColor),in:RoundedRectangle(cornerRadius:13))
-                Text(m.installed ? "Uses the selected game and its existing sign-in data. No new copy is made." : "Choose the parent of AZUPRO_JP and AZUPRO_JP_Gamelauncher on local APFS.")
+                Text(m.installed ? L(.reuse) : L(.parentFolder))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
-                Text("Graphics for this launch").font(.headline).padding(.top,4)
+                Text(L(.sessionGraphics)).font(.headline).padding(.top,4)
                 HStack(spacing:12){
                     ForEach(Backend.allCases,id:\.rawValue){ item in
                         let on = m.api==item
@@ -188,46 +188,127 @@ struct Panel: View {
                             .accessibilityValue(on ? "Selected":"")
                     }
                 }
-                Text("Unity cache stays writable. The selected backend applies to this session only.").font(.callout).foregroundStyle(.secondary)
+                Text(L(.writable)).font(.callout).foregroundStyle(.secondary)
             }.disabled(m.busy)
             HStack(alignment:.center,spacing:10){
                 if m.busy {ProgressView().controlSize(.small)}
                 else {Image(systemName:m.failed ? "exclamationmark.triangle.fill":"info.circle").foregroundStyle(m.failed ? Color.orange:accent)}
                 Text(m.status).lineLimit(2).frame(maxWidth:.infinity,alignment:.leading).help(m.status)
-                Button("Details"){m.showingLog=true}.disabled(m.log.isEmpty)
+                Button(L(.details)){m.showingLog=true}.disabled(m.log.isEmpty)
             }.frame(minHeight:34)
             Divider()
             HStack {
-                Menu("Tools"){
-                    Button("Local report"){m.run("--report")}.disabled(m.busy)
-                    Button("Show bottles in Finder"){NSWorkspace.shared.open(bottles)}
-                    Button("Open release and feedback"){NSWorkspace.shared.open(notes)}
+                Menu(L(.tools)){
+                    Button(L(.report)){m.run("--report")}.disabled(m.busy)
+                    Button(L(.finder)){NSWorkspace.shared.open(bottles)}
+                    Button(L(.feedback)){NSWorkspace.shared.open(notes)}
                     Divider()
-                    Button("Move beta.7 bottle to Trash…",role:.destructive){m.removing=true}.disabled(m.busy || !m.selected.isEmpty || !m.ready)
+                    Button(L(.trashBeta),role:.destructive){m.removing=true}.disabled(m.busy || !m.selected.isEmpty || !m.ready)
                 }.fixedSize()
                 Spacer()
-                Button("Check"){m.run("--check")}.disabled(m.busy)
-                Button(m.installed ? "Open launcher" : "Deploy bottle"){m.run(m.installed ? "--launch":"--deploy-only")}
+                Button(L(.check)){m.run("--check")}.disabled(m.busy)
+                Button(m.installed ? L(.openLauncher) : L(.deployLegacy)){m.run(m.installed ? "--launch":"--deploy-only")}
                     .buttonStyle(.borderedProminent).tint(Color.blue).keyboardShortcut(.defaultAction)
                     .disabled(m.busy || m.app.isEmpty || (!m.installed && m.source.isEmpty))
             }.controlSize(.large)
-        }.padding(24).frame(width:590).background(Color(nsColor:.windowBackgroundColor))
+        }.padding(24).frame(width:644).background(Color(nsColor:.windowBackgroundColor))
         .onAppear {m.refresh()}
         .onChange(of:m.selected){_ in m.reset()}.onChange(of:m.api){_ in m.reset()}
         .sheet(isPresented:$m.showingLog){
             VStack(alignment:.leading,spacing:14) {
-                Text("Local details").font(.title2.bold())
-                Text("Review personal paths before sharing. No information is sent automatically.").font(.callout).foregroundStyle(.secondary)
+                Text(L(.localDetails)).font(.title2.bold())
+                Text(L(.privacy)+" "+L(.originalLog)).font(.callout).foregroundStyle(.secondary)
                 ScrollView {Text(m.log).font(.system(.body,design:.monospaced)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)}.padding().background(Color(nsColor:.textBackgroundColor),in:RoundedRectangle(cornerRadius:10))
-                HStack {Spacer();Button("Done"){m.showingLog=false}.keyboardShortcut(.defaultAction)}
+                HStack {Spacer();Button(L(.done)){m.showingLog=false}.keyboardShortcut(.defaultAction)}
             }.padding(22).frame(width:560,height:360)
         }
-        .alert("Move the beta.7 bottle to Trash?",isPresented:$m.removing) {
-            Button("Cancel",role:.cancel){}
-            Button("Move to Trash",role:.destructive){m.run("--remove")}
-        } message:{ Text("This includes the beta.7 game copy, saved sign-in data and shader snapshots. Keep the original game folder.") }
+        .alert(L(.trashQuestion),isPresented:$m.removing) {
+            Button(L(.cancel),role:.cancel){}
+            Button(L(.trash),role:.destructive){m.run("--remove")}
+        } message:{ Text(L(.trashDetail)) }
     }
 }
+struct UserGuideView: View {
+    @Binding var isOpen: Bool
+    private var lines: [String] {
+        guard let file=Bundle.main.url(forResource:UILanguage.guide,withExtension:"md"),
+              let text=try? String(contentsOf:file,encoding:.utf8) else {return [L(.guideMissing)]}
+        return text.components(separatedBy:.newlines).filter{!$0.isEmpty}
+    }
+    var body: some View {
+        let items=lines
+        VStack(alignment:.leading,spacing:14) {
+            HStack {
+                Text(L(.guide)).font(.title2.bold())
+                Spacer()
+                Button(L(.done)){isOpen=false}.keyboardShortcut(.defaultAction)
+            }
+            Divider()
+            ScrollView {
+                VStack(alignment:.leading,spacing:10) {
+                    ForEach(items.indices,id:\.self){index in
+                        let line=items[index]
+                        if line.hasPrefix("# ") {
+                            Text(String(line.dropFirst(2))).font(.title3.bold())
+                        } else if line.hasPrefix("## ") {
+                            Text(String(line.dropFirst(3))).font(.headline).padding(.top,10)
+                        } else {
+                            let content=(try? AttributedString(markdown:line,options:.init(interpretedSyntax:.inlineOnlyPreservingWhitespace))) ?? AttributedString(line)
+                            Text(content).lineSpacing(3).fixedSize(horizontal:false,vertical:true)
+                        }
+                    }
+                }.frame(maxWidth:.infinity,alignment:.leading).textSelection(.enabled).padding(.trailing,12)
+            }
+        }.padding(22).frame(width:610,height:540)
+    }
+}
+
+struct JPHome: View {
+    @ObservedObject var model:Model
+    @ObservedObject var fx:FXState
+    @Binding var tab:Int
+    @State private var showGuide=false
+    @AppStorage("JP.ui.language") var language="auto"
+
+    var body: some View {
+        VStack(spacing:0) {
+            HStack(spacing:10) {
+                Picker(L(.mode),selection:$tab) {
+                    Text(L(.intro)).tag(0)
+                    Text(L(.setup)).tag(1)
+                    Text(L(.results)).tag(2)
+                    Text(L(.legacy)).tag(3)
+                }.pickerStyle(.segmented).labelsHidden()
+                Menu {
+                    Picker(L(.language),selection:$language) {
+                        Text(L(.auto)).tag("auto")
+                        Text("简体中文").tag("zh-Hans")
+                        Text("繁體中文").tag("zh-Hant")
+                        Text("日本語").tag("ja")
+                        Text("English").tag("en")
+                    }.pickerStyle(.inline)
+                    Divider()
+                    Button(L(.guide)) { showGuide=true }
+                } label: {
+                    Label(L(.language),systemImage:"globe")
+                }.fixedSize()
+            }.frame(width:596).padding(.top,14).disabled(model.busy || fx.working)
+            Group {
+                if tab==0 { IntroPanel {tab=1} }
+                else if tab==1 { ExternalPanel(m:model,fx:fx) }
+                else if tab==2 { ResultsPanel() }
+                else { Panel(m:model) }
+            }.id(language)
+        }
+        .environment(\.locale,Locale(identifier:UILanguage.current))
+        .sheet(isPresented:$showGuide) { UserGuideView(isOpen:$showGuide) }
+        .onChange(of:language){_ in
+            if !fx.working { fx.message=L(.independent) }
+            if !model.busy { model.failed=false; model.status=L(.chooseTrusted) }
+        }
+    }
+}
+
 @main struct Deployment: App {
     @StateObject var model=Model()
     @StateObject private var fx=FXState()
@@ -254,12 +335,7 @@ struct Panel: View {
     }
     var body:some Scene {
         Window("Azur Promilia JP",id:"main") {
-            VStack(spacing:0) {
-                Picker("模式",selection:$tab) {
-                    Text("启动介绍").tag(0);Text("日服联动").tag(1);Text("验证结果").tag(2);Text("原版工具").tag(3)
-                }.pickerStyle(.segmented).labelsHidden().frame(width:440).padding(.top,14).disabled(model.busy || fx.working)
-                if tab==0 { IntroPanel {tab=1} } else if tab==1 {ExternalPanel(m:model,fx:fx)} else if tab==2 {ResultsPanel()} else {Panel(m:model)}
-            }
+            JPHome(model:model,fx:fx,tab:$tab)
         }
         .windowResizability(.contentSize)
         .commands {CommandGroup(replacing:.newItem){}}

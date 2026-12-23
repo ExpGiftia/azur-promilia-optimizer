@@ -14,19 +14,24 @@ cl /O2 /MT /EHsc /std:c++17 /I ngx probe_requirements.cpp /link ngx\nvsdk_ngx_s.
 
 ## Run on Apple silicon
 
-Configure the original JP paths and XXMI in the app, deploy once and quit the app. Use a test machine with CrossOver.app under /Applications. Copy only the three probes to a separate directory on that machine. Use the following from this source folder with an existing build and a previously initialized manager bottle.
+Configure the original JP paths and XXMI in the app, deploy once and quit the app. Use a test machine with CrossOver.app under /Applications. Copy smoke_dx.exe and dispatch.exe to a separate directory on that machine. Use the following from this source folder with an existing build and a previously initialized manager bottle.
 
 ~~~sh
 bin="$PWD/build/Azur Promilia JP.app/Contents/MacOS/JPDeployment"
+python3 test_locales.py
 python3 test_pair.py "$bin"
 python3 test_launch_args.py "$bin" Promilia-XXMI-GUI
 python3 test_deploy.py
 python3 test_cache.py
-python3 test_matrix.py "$bin" /path/to/probes
+python3 test_matrix.py "$bin" /path/to/probes --sr-only
 ~~~
 
 The matrix uses the app's managed APFS profile, switches backend and super resolution for each invocation, and checks 192 DPI, the MSync setting and D3D11 pixel readback. The SR probe evaluates two uniform frames with reset, synthetic depth and zero motion vectors. The external test checks the disabled bridge and a separate MetalFX spatial self-test. Capture, time-dependent image quality, FPS and gameplay require separate measurements. CrossOver may report zero at the wrapper even if the child failed. Check the program output.
 
-## DLSS 5 NR
+The external route expects `Init=bad00001` from the disabled NGX bridge before running the independent MetalFX self-test. A different value fails the test.
+
+## Optional DLSS 5 NR diagnostic
+
+To repeat the earlier diagnostic separately, also supply probe_requirements.exe and omit --sr-only. This diagnostic is excluded from the Mac v1.1.0 Build 12 results.
 
 Feature 18 follows the [community implementation](https://github.com/williamstosh/DLSS5-NR-Nexus/blob/925680725c5af163d69b0f82ac7c0178d8e3df25/dlssnr.hpp). The public header calls it Reserved18. A requirements query is only a probe. DXMT also rejected a direct dispatch with empty creation settings before allocating a handle. This checks dispatch only and cannot evaluate NR quality. The public [DXMT implementation](https://github.com/3Shain/dxmt/blob/f9bff574266e135291e00099de2268738b1f72ce/src/nvngx/nvngx.cpp#L45-L81) handles super sampling. The bundled CrossOver library was tested separately. No inference about an exact upstream commit of that library is intended.

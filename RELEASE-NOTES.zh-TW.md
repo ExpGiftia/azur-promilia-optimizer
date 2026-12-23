@@ -1,3 +1,11 @@
+## 藍色星原 · 日服 · Mac v1.1.0
+
+[藍色星原 · 日服 · Mac v1.1.0](docs/MAC-v1.1.0-mac.zh-TW.md) · [下載 Mac 版](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) · [Windows 版請至主分支](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/RELEASE-NOTES.zh-TW.md)
+
+> Mac 版工具支援 Apple M 系列，建議使用 M4 或更新機型。日服請參閱 [Mac v1.1.0 使用說明](tools/mac-test-kit/README.zh-TW.md)。M4 的四種組合皆已通過獨立繪圖測試，尚未確認能否登入及實際遊玩。[安裝需求與測試結果](docs/MAC-v1.1.0-mac.zh-TW.md)
+
+<details><summary>歷史文件 · Windows v2.2.3</summary>
+
 ## v2.2.3
 
 修正了已找到日服遊戲，卻找不到或無法啟動官方啟動器的問題。
@@ -17,3 +25,5 @@
 將對應語言的 ZIP 完整解壓縮至可寫入的資料夾，再開啟 `Optimizer.exe`。如需回報問題，請展開執行記錄右上角的選單並匯出記錄，附上伺服器、重現步驟與錯誤碼。附檔前請先檢查記錄中的個人路徑。
 
 [操作說明 · v2.0.0](docs/GUI-v2.0.0.zh-TW.md)
+
+</details>

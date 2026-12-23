@@ -1,3 +1,11 @@
+## アズールプロミリア 日本版 · Mac v1.1.0
+
+[アズールプロミリア 日本版 · Mac v1.1.0](docs/MAC-v1.1.0-mac.ja.md) · [Mac 版をダウンロード](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) · [Windows 版はこちら](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/RELEASE-NOTES.ja.md)
+
+> Mac 版ツールは Apple M シリーズに対応しています。M4 以降のモデルをおすすめします。日本版の設定については、[Mac v1.1.0 の使い方](tools/mac-test-kit/README.ja.md)をご覧ください。M4 では 4 通りの描画設定で単体テストに成功しました。ゲームへのログインやプレイはまだ確認できていません。[動作環境と検証結果](docs/MAC-v1.1.0-mac.ja.md)
+
+<details><summary>以前の資料（Windows v2.2.3）</summary>
+
 ## v2.2.3
 
 日本版のゲームが見つかっても、公式ランチャーを検出または起動できない場合がある問題を修正しました。
@@ -17,3 +25,5 @@
 日本語版の ZIP を書き込み可能なフォルダーに展開し、`Optimizer.exe` を起動してください。不具合をご報告いただく際は、「実行ログ」右上のメニューからログを書き出し、ご利用のサーバー、再現手順、エラーコードをお知らせください。ログを添付する前に、個人用フォルダーのパスが含まれていないかご確認ください。
 
 [操作ガイド · v2.0.0](docs/GUI-v2.0.0.ja.md)
+
+</details>

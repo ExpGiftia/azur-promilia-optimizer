@@ -2,11 +2,11 @@
 
 <img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
-# Azur Promilia PC 最適化ツール（国際サーバー版：日本・韓国・台湾）
+# アズールプロミリア 日本版 · Mac v1.1.0
 
-Windows でゲームの起動設定を調整し、シェーダーキャッシュを管理できます。カクつきが気になるときは、CPU、メモリ、GPU の使用状況を記録して原因を調べられます。
+Mac 上で CrossOver を使って日本版の複製を作成し、Yostar の公式ランチャーと XXMI を別々に起動できます。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac">Mac 版をダウンロード</a> · <a href="tools/mac-test-kit/README.ja.md">使い方</a> · <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/README.ja.md">Windows 版はこちら</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
 
@@ -14,7 +14,13 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 </div>
 
-> **Mac：** Apple シリコンは未対応です。ACE が ARM 上の PC クライアントを拒否します。唯一の検証ルートは Intel Mac + Boot Camp の Windows 10 です。[対応状況とテスター募集](docs/MAC-SUPPORT.ja.md) · **Intel x86 Mac のテスターを募集しています。**
+> Mac 版ツールは Apple M シリーズに対応しています。M4 以降のモデルをおすすめします。日本版の設定については、[Mac v1.1.0 の使い方](tools/mac-test-kit/README.ja.md)をご覧ください。M4 では 4 通りの描画設定で単体テストに成功しました。ゲームへのログインやプレイはまだ確認できていません。[動作環境と検証結果](docs/MAC-v1.1.0-mac.ja.md)
+
+まず DXMT と「ゲーム内 DLSS」をお試しください。Yostar からゲームを起動し、画質設定に DLSS が表示されたら選択して適用してください。
+
+---
+
+<details><summary>以前の資料（Windows v2.2.3）</summary>
 
 テスト版の GUI は英語、日本語、繁体字中国語、簡体字中国語に対応しています。表示言語は「設定」からお選びいただけます。
 
@@ -281,3 +287,5 @@ PowerShell スクリプトとモジュールには、自己署名証明書を使
 ## ライセンス
 
 **コード**（`.ps1` / `.psm1` / `.bat`）は [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) に基づき、非商用目的でご利用いただけます。**ドキュメント**（README、リリースノートなど）には [CC BY-SA 4.0](LICENSE) が適用されます。
+
+</details>

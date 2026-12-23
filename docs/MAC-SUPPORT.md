@@ -2,9 +2,12 @@
 
 [English](MAC-SUPPORT.md) · [日本語](MAC-SUPPORT.ja.md) · [繁體中文](MAC-SUPPORT.zh-TW.md) · [简体中文](MAC-SUPPORT.zh-CN.md)
 
-**Status: the PC client does not run on Apple Silicon. The only Mac path we can test is an Intel Mac running Windows 10 through Boot Camp. We need Intel Mac testers.**
+The Mac tool supports Apple M-series Macs. We recommend M4 or newer. See the [Mac v1.1.0 guide](../tools/mac-test-kit/README.en.md). All four standalone graphics tests passed on M4. Game sign-in and play remain unverified. [Requirements and test results](MAC-v1.1.0-mac.md)
 
-This page is part of the `test/mac-support` branch and the matching prerelease. The optimizer itself is a Windows application and is unchanged; inside Boot Camp it runs as a normal Windows program.
+## Previous Boot Camp and CrossOver tests
+
+
+The notes below refer to the `test/mac-support` branch and the matching prerelease. The optimizer itself is a Windows application and is unchanged; inside Boot Camp it runs as a normal Windows program.
 
 ## Short version
 
@@ -13,11 +16,11 @@ This page is part of the `test/mac-support` branch and the matching prerelease. 
 | Apple Silicon (M1–M5), macOS + CrossOver / FineWine | **Blocked by ACE.** The anti-cheat refuses the ARM host with error `1-1811-0`: “the security system does not support the current processor architecture; use an x86 device.” |
 | Apple Silicon, CrossOver with Rosetta 2 | Gets further (ACE sees x86-64). Earlier runs died in Rosetta’s signal handling (`rosetta error: unexpectedly need to EmulateForward on a synchronous exception`); with the third-party Endfield patch (tested 2026-12-05) the game starts and no `1-1811-0` appears, but it never presents a frame. **Not usable.** |
 | Apple Silicon + Boot Camp | **Impossible.** Boot Camp does not exist on Apple Silicon. |
-| **Intel Mac + Boot Camp Windows 10** | **The route to test.** Native x86-64 Windows: no Rosetta, no Wine, no architecture check. |
+| **Intel Mac + Boot Camp Windows 10** | **Proposed Boot Camp test.** Native x86-64 Windows: no Rosetta, no Wine, no architecture check. |
 
 **Update 2026-12-05.** The patched CrossOver runtime does pass the ACE architecture check: the game process starts, Unity initialises, the SDK reaches `SDK Init`, and no `1-1811-0` dialog appears. It then stays on a black screen for 20+ minutes with the process at 30–34 % CPU while the Vulkan instance is destroyed. No login screen. The configuration is unstable and is not recommended — see [the 2026-12-05 experiment](MAC-WINE-2026-12-05.md) for the values involved, why they are suspect, and the risk of a ban.
 
-## Why Apple Silicon is blocked
+## Issues observed in earlier Apple silicon tests
 
 The PC client is an x86-64 Windows build protected by ACE (Anti-Cheat Expert). On Apple Silicon:
 
@@ -30,7 +33,7 @@ The PC client is an x86-64 Windows build protected by ACE (Anti-Cheat Expert). O
    The patched CrossOver Wine used by the Endfield project fixes two known Rosetta bugs and the new `ACE-CORE` driver, but it is tested for one game only and is not a guaranteed fix for this client.
 3. **The client also ships `ACE-BASE.sys` and `ACE-CORE*.sys`** (the JP build we inspected has `ACE-CORE 27.6.2606.411`). Those are kernel drivers; Wine needs explicit support for every export they call.
 
-## What we need from testers
+## Original Intel Mac test request
 
 An **Intel Mac** that officially supports macOS 26 (Tahoe), the last macOS release for Intel:
 

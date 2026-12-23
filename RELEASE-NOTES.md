@@ -1,3 +1,11 @@
+## Azur Promilia JP · Mac v1.1.0
+
+[Azur Promilia JP · Mac v1.1.0](docs/MAC-v1.1.0-mac.md) · [Download for Mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) · [Windows on the main branch](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/RELEASE-NOTES.md)
+
+> The Mac tool supports Apple M-series Macs. We recommend M4 or newer. See the [Mac v1.1.0 guide](tools/mac-test-kit/README.en.md). All four standalone graphics tests passed on M4. Game sign-in and play remain unverified. [Requirements and test results](docs/MAC-v1.1.0-mac.md)
+
+<details><summary>Archived Windows v2.2.3 documentation</summary>
+
 ## v2.2.3
 
 This release fixes cases where the optimizer could find the Japanese game but could not find or start its official launcher.
@@ -17,3 +25,5 @@ This release fixes cases where the optimizer could find the Japanese game but co
 Extract the ZIP for your language to a writable folder and open `Optimizer.exe`. To report a problem, expand the menu beside the activity log and export it. Include the server, steps and any error code. Review personal paths before sharing the log.
 
 [User guide · v2.0.0](docs/GUI-v2.0.0.md)
+
+</details>

@@ -1,14 +1,19 @@
 """Real CrossOver integration tests. Requires configured JP paths and local probes.
 No game or manager is launched. Use only an existing isolated test installation.
 """
+import argparse
 import re
 import subprocess
 import tempfile
-import sys
 from pathlib import Path
 
-app = Path(sys.argv[1]).resolve()
-probes = Path(sys.argv[2]).resolve()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('app', type=Path)
+parser.add_argument('probes', type=Path)
+parser.add_argument('--sr-only', action='store_true', help='Skip optional neural rendering diagnostics')
+args = parser.parse_args()
+app = args.app.resolve()
+probes = args.probes.resolve()
 cx = Path('/Applications/CrossOver.app')
 wine = cx / 'Contents/SharedSupport/CrossOver/bin/wine'
 seen = set()
@@ -58,11 +63,12 @@ for backend in ('dxmt', 'd3dmetal'):
         if native:
             require(sr, 'SuperSampling.Available=1', 'center RGB 255 0 0',
                     'center RGB 0 255 0', 'PASS NGX-SR 1280x720 -> 1920x1080')
-            req = run(prefix + [probes / 'probe_requirements.exe'], expected=(0, 4))
-            require(req, 'D3D11 feature=1 result=00000001 flags=00000000', 'D3D11 feature=18 result=')
-            if backend == 'dxmt' and 'unsupported feature 18' in req:
-                create = run(prefix + [probes / 'dispatch.exe', '--dxmt-dispatch'], expected=(0, 4))
-                require(create, 'feature 18 not handled', 'handle=0')
+            if not args.sr_only:
+                req = run(prefix + [probes / 'probe_requirements.exe'], expected=(0, 4))
+                require(req, 'D3D11 feature=1 result=00000001 flags=00000000', 'D3D11 feature=18 result=')
+                if backend == 'dxmt' and 'unsupported feature 18' in req:
+                    create = run(prefix + [probes / 'dispatch.exe', '--dxmt-dispatch'], expected=(0, 4))
+                    require(create, 'feature 18 not handled', 'handle=0')
         else:
             require(sr, 'Init=bad00001')
             require(run([app, '--gpu-test']), 'PASS [31, 223, 223, 31]')

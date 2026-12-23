@@ -2,11 +2,11 @@
 
 <img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
-# Azur Promilia PC 优化工具（国际服：日服 / 韩服 / 台服）
+# 蓝色星原 · 日服 · Mac v1.1.0
 
-在 Windows 上调整游戏启动设置、管理着色器缓存，并记录 CPU、内存和显卡占用，排查游戏卡顿。
+在 Mac 上用 CrossOver 部署日服副本，分别打开 Yostar 官方启动器和 XXMI。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载</a> · <a href="#快速开始">快速开始</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac">下载 Mac 版</a> · <a href="tools/mac-test-kit/使用说明.md">使用说明</a> · <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/README.zh-CN.md">Windows 版请前往主分支</a>
 
 <strong>简体中文</strong> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -14,7 +14,13 @@
 
 </div>
 
-> **Mac：** Apple 芯片暂不支持——ACE 会在 ARM 上拦截 PC 客户端。唯一可测路线是 Intel Mac 用 Boot Camp 装 Windows 10。[支持现状与测试招募](docs/MAC-SUPPORT.zh-CN.md) · **急需 Intel x86 Mac 测试者。**
+> Mac 版工具支持 Apple M 系列，推荐 M4 及以上。日服请看 [Mac v1.1.0 使用说明](tools/mac-test-kit/使用说明.md)。M4 的四种组合都通过了独立图形测试，尚未验证游戏登录和实际游玩。[安装条件和测试结果](docs/MAC-v1.1.0-mac.zh-CN.md)
+
+先选 DXMT 和「游戏内 DLSS 超分」。游戏从 Yostar 启动，画质设置里提供 DLSS 时再选择并应用。
+
+---
+
+<details><summary>历史资料 · Windows v2.2.3</summary>
 
 测试版 GUI 支持英文、日文、繁体中文和简体中文，可在「设置」中切换界面语言。
 
@@ -279,3 +285,5 @@ PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认�
 ## 许可证
 
 双许可：**代码**（`.ps1` / `.psm1` / `.bat`）按 [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](LICENSE) 授权。
+
+</details>

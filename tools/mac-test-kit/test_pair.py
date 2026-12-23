@@ -20,15 +20,18 @@ with tempfile.TemporaryDirectory(prefix="jp-pair-") as tmp:
         file.touch()
     wine.chmod(0o700)
 
-    def check(ok, xx=gui):
-        r = subprocess.run([binary, "--jp-check", "-JP.external.bottle", bottle,
+    def check(ok, xx=gui, locale="zh-Hans", expected="路径已验证"):
+        r = subprocess.run([binary, "--jp-check", "-JP.ui.language", locale, "-JP.external.bottle", bottle,
                             "-JP.external.backend", "d3dmetal", "-CrossOver.d3dmetal", cx,
                             "-JP.external.manager", xx], capture_output=True, text=True, timeout=20)
         assert r.returncode == (0 if ok else 1), r
         if ok:
-            assert "路径已验证" in r.stdout, r
+            assert expected in r.stdout, r
 
     check(True)
+    check(True, locale="ja", expected="日本版と XXMI のパスを確認しました")
+    check(True, locale="en", expected="JP and XXMI paths verified")
+    check(True, locale="zh-Hant", expected="已確認日服和 XXMI")
     check(False, client)
     client.rename(client.with_suffix(".missing"))
     check(False)

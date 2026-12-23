@@ -2,11 +2,11 @@
 
 <img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
-# Azur Promilia PC Optimizer (International servers: JP / KR / TW)
+# Azur Promilia JP · Mac v1.1.0
 
-Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU usage to investigate stuttering on Windows.
+Set up an isolated copy of the Japanese client with CrossOver, then open Yostar and XXMI separately.
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download</a> · <a href="#quick-start">Quick start</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac">Download for Mac</a> · <a href="tools/mac-test-kit/README.en.md">User guide</a> · <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/main/README.md">Windows on the main branch</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -14,7 +14,13 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 </div>
 
-> **Mac:** Apple Silicon is not supported — ACE blocks the PC client on ARM. The only test path is an Intel Mac running Windows 10 via Boot Camp. [Status and test request](docs/MAC-SUPPORT.md) · **Intel x86 Mac testers wanted.**
+> The Mac tool supports Apple M-series Macs. We recommend M4 or newer. See the [Mac v1.1.0 guide](tools/mac-test-kit/README.en.md). All four standalone graphics tests passed on M4. Game sign-in and play remain unverified. [Requirements and test results](docs/MAC-v1.1.0-mac.md)
+
+Try DXMT with **In-game DLSS SR** first. Start the game from Yostar. If Graphics offers DLSS, enable it there.
+
+---
+
+<details><summary>Archived Windows v2.2.3 documentation</summary>
 
 The test GUI supports English, Japanese, Traditional Chinese and Simplified Chinese. Select the display language in Settings.
 
@@ -281,3 +287,5 @@ The PowerShell scripts and modules carry a self-signed Authenticode signature. W
 ## License
 
 Dual license: the **code** (`.ps1` / `.psm1` / `.bat`) is licensed under [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](LICENSE).
+
+</details>

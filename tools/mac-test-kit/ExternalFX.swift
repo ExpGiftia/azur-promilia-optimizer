@@ -18,19 +18,19 @@ final class Spatial {
     init(width w: Int, height h: Int) throws {
         guard w > 0, h > 0, w <= 4096, h <= 2304,
               let gpu = MTLCreateSystemDefaultDevice(), MTLFXSpatialScalerDescriptor.supportsDevice(gpu),
-              let q = gpu.makeCommandQueue() else { throw JPError("MetalFX 不可用或窗口尺寸超限") }
+              let q = gpu.makeCommandQueue() else { throw JPError(L(.windowSize)) }
         device = gpu; queue = q
         let d = MTLFXSpatialScalerDescriptor()
         d.inputWidth = w; d.inputHeight = h
         d.outputWidth = w * 3 / 2; d.outputHeight = h * 3 / 2
         d.colorTextureFormat = .bgra8Unorm; d.outputTextureFormat = .bgra8Unorm
         d.colorProcessingMode = .perceptual
-        guard let s = d.makeSpatialScaler(device: gpu) else { throw JPError("不能创建 MetalFX 空间超分器") }
+        guard let s = d.makeSpatialScaler(device: gpu) else { throw JPError(L(.scaler)) }
         scaler = s
         func texture(_ w:Int,_ h:Int,_ flags:MTLTextureUsage) throws -> MTLTexture {
             let t = MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.bgra8Unorm,width:w,height:h,mipmapped:false)
             t.storageMode = .private; t.usage = flags
-            guard let result = gpu.makeTexture(descriptor:t) else { throw JPError("GPU 纹理分配失败") }
+            guard let result = gpu.makeTexture(descriptor:t) else { throw JPError(L(.texture)) }
             return result
         }
         input = try texture(w,h,s.colorTextureUsage.union(.shaderRead))
@@ -62,11 +62,11 @@ final class Spatial {
     static func test() throws -> String {
         let p = try Spatial(width:1280,height:720)
         let bytes = p.output.width * p.output.height * 4
-        guard let read = p.device.makeBuffer(length:bytes,options:.storageModeShared) else {throw JPError("Readback failed")}
+        guard let read = p.device.makeBuffer(length:bytes,options:.storageModeShared) else {throw JPError(L(.buffer))}
         var values = [Int]()
         for color in [0.125,0.875] {
             guard let cmd = p.queue.makeCommandBuffer(), let fill = cmd.makeBlitCommandEncoder(),
-                  let source = p.device.makeBuffer(length:1280*720*4,options:.storageModeShared) else {throw JPError("GPU setup failed")}
+                  let source = p.device.makeBuffer(length:1280*720*4,options:.storageModeShared) else {throw JPError(L(.setupGPU))}
             let data = source.contents().bindMemory(to:UInt32.self,capacity:1280*720)
             for y in 0..<720 {
                 for x in 0..<1280 {
@@ -78,16 +78,16 @@ final class Spatial {
                       sourceSize:MTLSize(width:1280,height:720,depth:1),to:p.input,destinationSlice:0,destinationLevel:0,destinationOrigin:MTLOrigin())
             fill.endEncoding()
             p.encode(cmd)
-            guard let b = cmd.makeBlitCommandEncoder() else {throw JPError("Readback encoder failed")}
+            guard let b = cmd.makeBlitCommandEncoder() else {throw JPError(L(.encoder))}
             b.copy(from:p.output,sourceSlice:0,sourceLevel:0,sourceOrigin:MTLOrigin(),
                    sourceSize:MTLSize(width:1920,height:1080,depth:1),to:read,destinationOffset:0,destinationBytesPerRow:7680,destinationBytesPerImage:bytes)
-            guard let probe=p.sample(b) else {throw JPError("Cannot sample output")}
+            guard let probe=p.sample(b) else {throw JPError(L(.sample))}
             b.endEncoding(); cmd.commit(); cmd.waitUntilCompleted()
-            guard cmd.status == .completed else {throw cmd.error ?? JPError("GPU command failed")}
-            guard nonblack(probe)==32 else {throw JPError("Output probe failed")}
+            guard cmd.status == .completed else {throw cmd.error ?? JPError(L(.command))}
+            guard nonblack(probe)==32 else {throw JPError(L(.probe))}
             for x in [480,1440] { values.append(Int(read.contents().load(fromByteOffset:4*(540*1920+x),as:UInt8.self))) }
         }
-        guard values[0]<70, values[1]>185, values[2]>185, values[3]<70 else {throw JPError("Unexpected pixels \(values)")}
+        guard values[0]<70, values[1]>185, values[2]>185, values[3]<70 else {throw JPError(L(.pixels, values))}
         return "\(p.device.name) MetalFX 1280×720 → 1920×1080 PASS \(values)"
     }
 }
@@ -115,9 +115,9 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
         guard elapsed>0 else {return}
         let counts=[seen-previous.0,completed-previous.1,presented-previous.2]
         let numbers=counts.map { String(format:"%.1f",Double($0)/elapsed) }
-        let label=kind=="game" ? "游戏" : "启动器"
-        let dark=litCount==0 ? " · 采样点全黑":""
-        status("\(label) · 捕获 \(numbers[0]) · 处理 \(numbers[1]) · 预览呈现 \(numbers[2]) FPS"+dark)
+        let label=kind=="game" ? L(.game) : L(.launcher)
+        let dark=litCount==0 ? L(.black):""
+        status(L(.metrics, label, numbers[0], numbers[1], numbers[2])+dark)
         report("meter source=\(kind) elapsed=\(elapsed) captured=\(counts[0]) processed=\(counts[1]) presented=\(counts[2])")
         previous=(seen,completed,presented);tick=now
     }
@@ -150,9 +150,9 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
         panel?.delegate = nil; panel?.close(); panel = nil
         pipe = nil; cache = nil; framePending = false
     }
-    func windowWillClose(_ notification:Notification) { stop(); status("预览已关闭") }
+    func windowWillClose(_ notification:Notification) { stop(); status(L(.closed)) }
     func contentSharingPicker(_ picker: SCContentSharingPicker, didCancelFor stream:SCStream?) {
-        DispatchQueue.main.async { self.stop(); self.status("已取消选择") }
+        DispatchQueue.main.async { self.stop(); self.status(L(.cancelled)) }
     }
     func contentSharingPickerStartDidFailWithError(_ error:Error) {
         DispatchQueue.main.async {self.stop(); self.status(error.localizedDescription)}
@@ -166,16 +166,16 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
     private func start(_ filter:SCContentFilter) throws {
         guard filter.includedWindows.count == 1, let window = filter.includedWindows.first,
               let pid = window.owningApplication?.processID, JPLaunch.isJP(pid) else {
-            throw JPError("请选择 Yostar 日服启动器或 AzurPromiliaJP 游戏窗口")
+            throw JPError(L(.wrongWindow))
         }
         kind=JPLaunch.source(pid) ?? "unknown"
-        guard kind != "unknown" else {throw JPError("日服窗口已退出")}
+        guard kind != "unknown" else {throw JPError(L(.gone))}
         let w = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale)) & ~1
         let h = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale)) & ~1
         let fx = try Spatial(width:w,height:h)
         report("start source=\(kind) input=\(w)x\(h) output=\(fx.output.width)x\(fx.output.height)")
         pipe = fx
-        guard CVMetalTextureCacheCreate(nil,nil,fx.device,nil,&cache) == kCVReturnSuccess else {throw JPError("无法创建帧缓存")}
+        guard CVMetalTextureCacheCreate(nil,nil,fx.device,nil,&cache) == kCVReturnSuccess else {throw JPError(L(.frameCache))}
         let cfg = SCStreamConfiguration()
         cfg.width = w; cfg.height = h; cfg.queueDepth = 3; cfg.pixelFormat = kCVPixelFormatType_32BGRA
         cfg.minimumFrameInterval = CMTime(value:1,timescale:60)
@@ -193,7 +193,7 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
         layer.device = fx.device; layer.pixelFormat = .bgra8Unorm; layer.framebufferOnly = false
         win.contentView?.wantsLayer = true; win.contentView?.layer = layer; layer.drawableSize = size
         panel = win; win.center(); win.makeKeyAndOrderFront(nil)
-        status("正在等待日服窗口画面…")
+        status(L(.waiting))
         st.startCapture { [weak self] error in
             if let e = error { DispatchQueue.main.async {if self?.stream === st { self?.stop(); self?.status(e.localizedDescription) }} }
         }
