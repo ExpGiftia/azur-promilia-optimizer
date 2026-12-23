@@ -1,29 +1,37 @@
-> [!WARNING]
-> **[v2.3.0 LTSC の ZIP ファイル](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0)を再度ダウンロードしてください。RAM ディスクのバックグラウンド処理中に PowerShell のウィンドウが一瞬表示されることがある問題を修正しました。**
->
-> バージョン番号は同じです。新しいフォルダーに展開し、最新版の `Optimizer.exe` を実行してください。すでに RAM ディスクをお使いの場合は、ゲームとランチャーを終了してから「RAM ディスク」→「起動」を一度選択してください。登録済みのタスクが更新されます。
+## v2.3.1
 
-## v2.3.0 LTSC
-
-> Windows x64 向け GUI 版の正式リリースです。ZIP ファイルの SHA-256 ハッシュ値が `SHA256SUMS.txt` の記載と一致することを確認してから、新しいフォルダーに展開し、`Optimizer.exe` を起動してください。旧バージョンと復元用ファイルは保管してください。署名には従来と同じ自己署名証明書を使用しています。Windows の既定の設定では、発行元が信頼されていないという警告が表示される場合があります。Foxo と BAT ツールは別途ダウンロードしてください。
+Windows x64 向け GUI 版の正式リリースです。ZIP ファイルの SHA-256 ハッシュ値が `SHA256SUMS.txt` の記載と一致することを確認してから、新しいフォルダーに展開し、`Optimizer.exe` を起動してください。旧バージョンと復元用ファイルはそのまま保管してください。署名には従来と同じ自己署名証明書を使用しています。Foxo と BAT ツールは別途ダウンロードしてください。
 
 [English](RELEASE-NOTES.md) · **日本語** · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 **[Discordに参加する](https://discord.gg/vSjsTCJsfH)**
 
-台湾版で、`AzurPromilia_TC\AzurPromilia_TC_game` にあるゲーム本体を検出しても、ランチャーが見つからないことがある問題を修正しました。`AzurPromilia_TC\launcher.exe` を優先し、見つからない場合は `launcher.exe` があるバージョン別フォルダーのうち、バージョン番号が最も新しいものを使用します。ログにはランチャーのパスが記録され、見つからなかった場合は `launcher=<not found>` と表示されます。この問題が発生した方は、v2.3.0 の ZIP ファイルを再度ダウンロードしてください。
+### GeForce RTX をお使いの方へ
 
-### クイックスタート
+ゲームの画質や動きの滑らかさを調整するには、**NVIDIA App** のご利用をおすすめします。「グラフィックス」→「プログラム設定」でゲームを選択し、「ドライバー設定」までスクロールしてください。
+
+- 画面の動きを滑らかにしたい場合は、 **NVIDIA Smooth Motion（AI フレーム補間）** をオンにしてください。
+- アップスケーリングの画質は、「DLSS オーバーライド」で **「DLSS 超解像度」** のモードを選んで調整できます。
+
+ご利用いただける機能は、GPU、ドライバーのバージョン、ゲームの対応状況によって異なります。これらの設定に XXMI は必要ありません。
+
+### 初回ガイドとゲームの起動
 
 1. 初めて起動したときは「クイック開始」を選び、「次へ」を 2 回クリックしてから「完了」をクリックしてください。ガイドを進めても設定は変更されません。
 2. お使いのクライアントを選択し、「最適化してゲームを起動」をクリックしてください。日本版は Yostar ランチャーから起動し、プレイ中はランチャーを開いたままにしてください。
-3. ゲーム内では、まず画質を「最高」に、フレームレートの上限を 120 FPS に設定し、垂直同期をオフにしてお試しください。フレームレートが安定しない場合は、上限を 60 FPS に下げてみてください。v2.3.0 のガイドでは、DLSS をオフにして FSR を使用する設定もご案内しています。
+3. ゲーム内では、まず画質を「最高」に、フレームレートの上限を 120 FPS に設定し、垂直同期をオフにしてお試しください。フレームレートが安定しない場合は、上限を 60 FPS に下げてみてください。
 
 初回ガイドを完了する前に最適化ツールを終了すると、次回起動時にガイドが再び表示されます。完了後も「設定」→「初回ガイド」からいつでもご覧いただけます。
 
-**詳しい手順をご覧になりたい方へ**
+### XXMI ポータブル版
 
-ガイドの選択画面で「詳細設定」を選ぶと、画質の調整、キャッシュの移動、RAM ディスクの設定、パフォーマンスの記録、復元の手順をご覧いただけます。確認画面では、最初に「戻る」が選択されています。「続行」をクリックし、3 秒後に「よろしいですか？」をクリックしてください。さらに 3 秒待ってから「本当ですか？」をクリックすると、ガイドが始まります。
+ガイドを完了したら、メイン画面上部の「再検索」と「設定」の間にある「XXMI」をクリックしてください。「解説動画」を選ぶと、Bilibili で[DLSS 5 の解説動画](https://www.bilibili.com/video/BV1831JziE5U/)をご覧いただけます。
+
+管理者権限を使わずに `Optimizer.exe` を起動し、「XXMI を開く」をクリックしてください。初回は、最適化ツールが [XXMI Launcher 2.5.0 ポータブル版](https://github.com/SpectrumQT/XXMI-Launcher/releases/tag/v2.5.0) をダウンロードし、ZIP ファイルを検証してから展開します。XXMI の起動時に管理者権限を求められた場合は、Windows の画面の指示に従ってください。次回からは同じボタンで直接起動できます。すでに起動している場合は、開いているウィンドウに切り替えてください。
+
+オフラインでセットアップする場合は、「配布ページ」からあらかじめ `XXMI-Launcher-Portable-v2.5.0.zip` をダウンロードしてください。ファイル名を変更せず、ZIP ファイルのまま `Optimizer.exe` と同じフォルダーに保存してください。最適化ツールはこのファイルを優先して使用します。
+
+動画で紹介している Nexus と ReShade は同梱していません。XXMI を起動しただけでは DLSS 5 は有効になりません。
 
 ### RAM ディスク
 
@@ -33,16 +41,10 @@
 
 ### 動作確認
 
-模擬クライアントを使用して起動手順を確認しました。実際のゲームでの動作と RAM ディスクのマウントは未確認です。このバージョンでは、更新の有無を手動でご確認ください。
+ガイドの表示、オンラインでのダウンロード、オフラインでの展開、ファイルの検証が正常に行われることを確認しました。起動テストには模擬プログラムを使用しました。管理者権限で起動した際の XXMI の画面表示と、実際のゲームでの動作は未確認です。
 
 | パッケージ | Windows x64 |
 | --- | --- |
-| en | [AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) |
-| ja | [AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) |
-| zh-TW | [AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip) |
-
-同じバージョンの署名なしビルドをお使いの場合は、署名済みのパッケージを新しいフォルダーに展開してください。
-
-### 日本版の画面翻訳
-
-ゲーム内の日本語を簡体字中国語に翻訳して表示するには、[Foxo v0.7.1](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip) をダウンロードし、ZIP ファイルを展開してください。`Foxo.exe` を起動し、ゲームのウィンドウを選択してください。日本語の文字認識モデルと、日本語と簡体字中国語の対訳用語集が含まれています。
+| en | [AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) |
+| ja | [AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) |
+| zh-TW | [AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip) |

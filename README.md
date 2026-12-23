@@ -1,11 +1,6 @@
-> [!WARNING]
-> **Please [download the v2.3.0 LTSC ZIP again](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0). This update fixes a PowerShell window that could briefly appear during background RAM disk tasks.**
->
-> The version number is the same. Extract the ZIP into a new folder and run the new `Optimizer.exe`. If you already use a RAM disk, close the game and launcher, then select **RAM disk → Start RAM disk** once to update the scheduled tasks.
-
 <div align="center">
 
-<img src="https://github.com/ExpGiftia/azur-promilia-optimizer/raw/v2.3.0/docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
 <a href="https://discord.gg/vSjsTCJsfH"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord" /></a>
 
@@ -17,27 +12,44 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md">Code · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE">Documentation · CC BY-SA 4.0</a>
+<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">Code · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">Documentation · CC BY-SA 4.0</a>
 
 </div>
 
-## [Windows x64 v2.3.0 LTSC · Stable release](./RELEASE-NOTES.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
+## [Windows x64 v2.3.1 · Stable release](./RELEASE-NOTES.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/SHA256SUMS.txt)
 
-[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip)
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
 
 Extract the entire ZIP to a writable folder and run `Optimizer.exe`. This release contains the Windows GUI only. Foxo and the BAT tools are separate downloads.
 
-Fixed an issue where the optimizer could find the TW game in `AzurPromilia_TC\AzurPromilia_TC_game` but miss its launcher. It now checks `AzurPromilia_TC\launcher.exe` first, then uses the newest version folder containing `launcher.exe`. The log shows the launcher path or `launcher=<not found>`. If you ran into this issue, download the v2.3.0 ZIP again.
+### NVIDIA App settings for GeForce RTX
+
+For smoother gameplay and finer control over image quality, we recommend **NVIDIA App**. Go to **Graphics → Program Settings**, select the game and scroll to **Driver Settings**.
+
+- For smoother motion, turn on **NVIDIA Smooth Motion** (AI frame interpolation) if available.
+- To fine-tune upscaling, use **DLSS Override** to adjust **DLSS Super Resolution** where supported.
+
+Available options depend on your GPU, driver and game support. You don’t need XXMI for these settings.
 
 ## Quick start
 
 1. On first launch, select **Quick start**. Click **Next** twice, then **Finish**. The guide explains the settings without changing them.
 2. Select your client and click **Optimize & launch game**. For the Japanese version, start the game from the Yostar launcher and leave it open while you play.
-3. In the game, try **Very High** graphics, a **120 FPS** cap and **VSync off**. If the frame rate fluctuates, try **60 FPS**. The original v2.3.0 guide also suggests turning off DLSS and using FSR.
+3. In the game, try **Very High** graphics, a **120 FPS** cap and **VSync off**. If the frame rate fluctuates, try **60 FPS**.
 
 If you exit before finishing the first-run guide, it reappears on the next launch. To replay it later, choose **Options → Getting started**.
 
 **Optional advanced guide** — Choose **Advanced** instead of **Quick start** to review graphics, cache migration, RAM disk setup, performance recording and recovery. **Go back** is selected by default. Click **Continue**, wait three seconds and select **Are you sure?** when the button becomes available. After another three seconds, select **Really sure?** to begin.
+
+### XXMI Portable
+
+After you finish the guide, select **XXMI** between **Rescan** and **Options**. Click **Watch tutorial** to open the [DLSS 5 video on Bilibili](https://www.bilibili.com/video/BV1831JziE5U/).
+
+Run `Optimizer.exe` without administrator privileges and click **Install / open XXMI**. On first use, the optimizer downloads [XXMI Launcher 2.5.0 Portable](https://github.com/SpectrumQT/XXMI-Launcher/releases/tag/v2.5.0), verifies the ZIP and extracts it. Windows may ask for administrator approval when XXMI starts. Use the same button to reopen the manager. If it’s already running, switch to its window.
+
+For offline setup, use **Release page** to download `XXMI-Launcher-Portable-v2.5.0.zip` in advance. Put the original ZIP next to `Optimizer.exe` without renaming it. The optimizer checks for this file before downloading.
+
+Nexus and ReShade are separate downloads. Opening the manager alone does not enable DLSS 5.
 
 ### In-game settings
 
@@ -49,7 +61,7 @@ Close the game and launcher first. Setup, manual start and logon rebuild check f
 
 If you installed a RAM disk with an earlier version, restore it with that version and set it up again to update the logon worker.
 
-> [Mac v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) is a separate test utility for the JP client on Apple silicon with CrossOver. Full gameplay still needs verification. [Earlier Intel Mac tests](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/MAC-SUPPORT.md)
+> [Mac v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) is a separate test utility for the JP client on Apple silicon with CrossOver. Full gameplay still needs verification. [Earlier Intel Mac tests](docs/MAC-SUPPORT.md)
 
 <details>
 <summary>Previous release · Windows x64 v2.2.7 · Optimizer and Foxo bundles</summary>
@@ -76,7 +88,7 @@ Choose the **en**, **ja** or **zh-TW** ZIP. Simplified Chinese is a documentatio
 
 > **Windows may still report an untrusted publisher by default.** This is a trust limitation of self-signed certificates. The tool does not change Windows certificate trust settings.
 >
-> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/SIGNING.en.md)
+> To trust the signature for your Windows user account, verify the certificate’s SHA-256 hash before importing it manually. [Verify and trust the self-signed certificate](docs/SIGNING.en.md)
 
 Select the client card to choose an installation. Open **Options** to change the language or recording duration. Cache cleanup removes active `.spcb` shader files and keeps RAM cache backups.
 
@@ -84,7 +96,7 @@ Open **Options → Software updates** to check the installed version against Git
 
 To build the GUI from source, install Visual Studio 2022 with the Desktop development with C++ workload and the Windows SDK. Then run `.\gui\Build.ps1 -Language en`.
 
-The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-Source-Han-Sans.txt)
+The dashboard, menus, dialogs and log use embedded Source Han Sans. Body text uses weight 400, emphasized text 600 and titles 700. The font permits commercial use and requires no installation. [Font license](LICENSE-Source-Han-Sans.txt)
 
 Select your game client and use the large **Optimize & launch game** button on the left. Quick actions sit to its right. In compatibility mode, selecting JP locks **Keep launcher open** on. The dashboard uses the GPU when available and switches to software rendering if the graphics device fails. The activity log shows the graphics adapter or the fallback error code.
 
@@ -97,10 +109,11 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 ## Version history
 
 <details>
-<summary>Windows releases, newest first · v2.3.0 LTSC</summary>
+<summary>Windows releases, newest first · v2.3.1</summary>
 
 | Version | Release | Highlights |
 | --- | --- | --- |
+| [v2.3.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) | Stable GUI | Added the XXMI guide and manager button. Added NVIDIA App recommendations for GeForce RTX |
 | [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | Stable GUI | TW launcher detection and a fix for flashing PowerShell windows |
 | [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | Stable GUI | Rollback after failed optimization and optional Foxo bundles |
 | [v2.2.7-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7-beta.1) | GUI beta | Rollback after failed optimization and launch checks |
@@ -111,7 +124,7 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | Stable GUI | Official launcher used in both launch modes |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | Stable GUI | Manual update checks on GitHub |
 | [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | Stable GUI | Option to launch after a system setting fails |
-| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | Stable GUI | Performance CSVs with process and disk statistics · [User guide · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/GUI-v2.0.0.md) |
+| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | Stable GUI | Performance CSVs with process and disk statistics · [User guide · v2.0.0](docs/GUI-v2.0.0.md) |
 | [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI beta | Direct launch and compatibility mode |
 | [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI beta | Dedicated launch button and JP launcher protection |
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI beta | Consistent version labels across builds and logs |
@@ -166,7 +179,7 @@ For BAT option 5, use the Foxo source installation in the [v1.1.0 guide](https:/
 
 **Which ZIP should I download?**
 
-Use the v2.3.0 ZIP for your language. Download Foxo separately if you need translation. The older v2.2.7 Full ZIP includes Foxo v0.6.2.
+Use the v2.3.1 ZIP for your language. Download Foxo separately if you need translation. The older v2.2.7 Full ZIP includes Foxo v0.6.2.
 
 **What if Translate screen does nothing or opens an older copy?**
 
@@ -302,7 +315,7 @@ Double-click `Performance-Monitor.bat` while playing to capture CPU, memory, and
 
 ## In-game settings (most important)
 
-- **Turn OFF DLSS** (it causes frame drops / intermittent stutter in this game) - use FSR or native + TAA;
+- If you see stutter with DLSS, try FSR or native resolution with TAA. Change one setting at a time so you can compare.
 - disable adaptive/dynamic resolution;
 - cap FPS at your monitor refresh rate; disable in-game V-Sync and use driver/G-Sync instead;
 - if the game gets progressively worse, it's the memory leak - **fully restart the game**.
@@ -354,7 +367,7 @@ Run `.\Start-Optimized.bat System-Setup -Remove` as an administrator to remove D
 
 **Q: How are the scripts signed?**
 
-The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/AzurPromilia-CodeSigning.cer) certificate and the `SHA256SUMS.txt` checksum manifest covering the BAT launchers and the other package files.
+The PowerShell scripts and modules carry a self-signed Authenticode signature. Windows does not trust this publisher by default. The release includes the public [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) certificate and the `SHA256SUMS.txt` checksum manifest covering the BAT launchers and the other package files.
 
 ## Sources
 
@@ -370,4 +383,4 @@ The PowerShell scripts and modules carry a self-signed Authenticode signature. W
 
 ## License
 
-Dual license: the **code** (`.ps1` / `.psm1` / `.bat`) is licensed under [PolyForm Noncommercial License 1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE).
+Dual license: the **code** (`.ps1` / `.psm1` / `.bat`) is licensed under [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md); the **docs** (READMEs, release notes) are licensed under [CC BY-SA 4.0](LICENSE).

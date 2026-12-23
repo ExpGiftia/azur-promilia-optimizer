@@ -1,11 +1,6 @@
-> [!WARNING]
-> **请重新下载 [v2.3.0 LTSC 的 ZIP 附件](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0)。已修复内存盘后台任务偶尔弹出 PowerShell 窗口的问题。**
->
-> 版本号不变。请解压到新目录，运行新版 `Optimizer.exe`。已安装内存盘的用户，请先退出游戏和启动器，再选择「RAM disk → Start RAM disk」（内存盘 → 启动内存盘）一次，更新已有计划任务。
-
 <div align="center">
 
-<img src="https://github.com/ExpGiftia/azur-promilia-optimizer/raw/v2.3.0/docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
+<img src="docs/assets/project-logo.png" width="144" height="144" alt="Azur Promilia Optimizer" />
 
 <a href="https://discord.gg/vSjsTCJsfH"><img src="https://img.shields.io/badge/%E5%8A%A0%E5%85%A5%20Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="加入 Discord" /></a>
 
@@ -17,17 +12,24 @@
 
 <strong>简体中文</strong> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md">代码 · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE">文档 · CC BY-SA 4.0</a>
+<a href="./LICENSE-PolyForm-Noncommercial-1.0.0.md">代码 · PolyForm Noncommercial 1.0.0</a> &nbsp;|&nbsp; <a href="./LICENSE">文档 · CC BY-SA 4.0</a>
 
 </div>
 
-## [Windows x64 v2.3.0 LTSC · 正式版](./RELEASE-NOTES.zh-CN.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/SHA256SUMS.txt)
+## [Windows x64 v2.3.1 · 正式版](./RELEASE-NOTES.zh-CN.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/SHA256SUMS.txt)
 
-[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.0/AzurPromilia-PC-Optimizer-GUI-v2.3.0-zh-TW.zip)
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
 
 将 ZIP 完整解压到可写入的目录，运行 `Optimizer.exe`。本版仅含 Windows 图形界面，Foxo 和 BAT 工具需单独下载。
 
-修复了台服能识别 `AzurPromilia_TC\AzurPromilia_TC_game` 下的游戏主程序，却找不到启动器的问题。工具会优先使用 `AzurPromilia_TC\launcher.exe`。如果找不到，会在包含 `launcher.exe` 的版本目录中选择版本号最高的一个。运行日志会记录启动器路径，找不到时显示 `launcher=<not found>`。遇到这个问题的用户请重新下载 v2.3.0 的 ZIP 包。
+### NVIDIA 显卡推荐设置
+
+如果你使用 GeForce RTX 显卡，建议通过 **NVIDIA App** 提升画面流畅度和清晰度。打开「图形 → 程序设置」，选中游戏，向下滚动到「驱动程序设置」。
+
+- 想让画面更流畅，可在支持的设备上开启 **NVIDIA AI 插帧（Smooth Motion）**。
+- 如需调整超采样画质，可在 **DLSS 优设** 中选择合适的 **DLSS 超分辨率** 模式。
+
+可用选项取决于显卡型号、驱动版本和游戏支持情况。这些设置无需安装 XXMI。
 
 ## 快速开始
 
@@ -35,13 +37,23 @@
 
 1. 首次启动时，选择「Quick start」（快速开始），点击两次「Next」（下一步），再点击「Finish」（完成）。教程只演示操作，不会更改设置。
 2. 选择客户端，点击「Optimize & launch game」（优化并启动游戏）。日服请通过 Yostar 启动器进入游戏，游玩期间请保持启动器运行。
-3. 进入游戏后，建议先将画质设为「极高」，帧率上限设为 120 FPS，并关闭垂直同步。如果帧率不稳定，可将上限降至 60 FPS。v2.3.0 的教程还建议关闭 DLSS 并选择 FSR。
+3. 进入游戏后，建议先将画质设为「极高」，帧率上限设为 120 FPS，并关闭垂直同步。如果帧率不稳定，可将上限降至 60 FPS。
 
 首次使用时，如果中途退出优化工具，下次启动时会再次显示教程。完成后可通过「Options → Getting started」（设置 → 新手教程）重看。
 
 **可选的高级教程**
 
 如需了解画质调整、缓存迁移、内存盘设置、性能记录和还原步骤，可在教程首页选择「Advanced」（高级设置）。确认界面默认选中「Go back」（返回）。点击「Continue」（继续），等待 3 秒后点击「Are you sure?」，再等 3 秒，点击「Really sure?」即可进入。
+
+### XXMI 便携版
+
+完成新手教程后，点击主窗口顶部「Rescan」和「Options」之间的「XXMI」，再点击「Watch tutorial」（观看教程），即可打开 [B 站的 DLSS 5 视频教程](https://www.bilibili.com/video/BV1831JziE5U/)。
+
+请以普通用户身份运行 `Optimizer.exe`，点击「Install / open XXMI」（部署并打开 XXMI）。首次使用时，工具会下载 [XXMI Launcher 2.5.0 便携版](https://github.com/SpectrumQT/XXMI-Launcher/releases/tag/v2.5.0)，校验 ZIP 后解压。启动 XXMI 时，Windows 可能会请求管理员授权。之后点击同一按钮即可直接打开管理器。如果 XXMI 已在运行，请切换到原窗口。
+
+如需离线安装，请在联网时点击「Release page」（发布页）下载 `XXMI-Launcher-Portable-v2.5.0.zip`，保留原文件名，将 ZIP 放到 `Optimizer.exe` 所在目录，无需解压。工具会优先使用这个文件。
+
+视频中的 Nexus 和 ReShade 需另行下载。仅打开管理器不会自动启用 DLSS 5。
 
 ### 游戏设置
 
@@ -53,7 +65,7 @@
 
 旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
 
-> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) 是独立的日服测试工具，适用于搭载 Apple 芯片并安装了 CrossOver 的 Mac。能否完整游玩仍待验证。[早期 Intel Mac 测试说明](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/MAC-SUPPORT.md)
+> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) 是独立的日服测试工具，适用于搭载 Apple 芯片并安装了 CrossOver 的 Mac。能否完整游玩仍待验证。[早期 Intel Mac 测试说明](docs/MAC-SUPPORT.md)
 
 <details>
 <summary>旧版 · Windows x64 v2.2.7 · 单独版和 Foxo 完整包</summary>
@@ -80,13 +92,13 @@
 
 > **Windows 默认仍会显示发行者不受信任。** 这是自签证书的信任限制。工具不会修改 Windows 的证书信任设置。
 >
-> 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/SIGNING.cn.md)
+> 如果要让当前 Windows 用户信任此签名，请先核对证书 SHA-256，再按需手动导入。 [自签名证书核验与信任](docs/SIGNING.cn.md)
 
 点击客户端卡片切换安装位置，在“设置”里调整语言和记录时长。清理只处理当前着色器缓存目录里的 `.spcb` 文件，保留 RAM 缓存备份。
 
 在「设置 → 软件更新」可以检查最新版本，也可以选择 GitHub Releases 打开下载页。
 
-界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-Source-Han-Sans.txt)
+界面、菜单、弹窗和日志内嵌思源黑体。正文为 400，强调文字为 600，标题为 700。字体可免费商用，无需安装。 [字体许可证](LICENSE-Source-Han-Sans.txt)
 
 主界面左侧是「优化并启动游戏」，选好客户端后即可启动，右侧可以预览或清理缓存。在兼容模式下选择日服后会锁定「保留启动器」。界面优先使用 GPU 绘制，显卡不可用或渲染中断时会自动切换为软件渲染。运行日志会显示实际使用的显卡或回退错误码。
 
@@ -99,10 +111,11 @@
 ## 版本记录
 
 <details>
-<summary>Windows 版本（从新到旧） · v2.3.0 LTSC</summary>
+<summary>Windows 版本（从新到旧） · v2.3.1</summary>
 
 | 版本 | 类型 | 主要改动 |
 | --- | --- | --- |
+| [v2.3.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) | GUI 正式版 | 新增 XXMI 教程和管理器入口，补充 GeForce RTX 显卡的 NVIDIA App 设置建议 |
 | [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | GUI 正式版 | 修复台服启动器识别和内存盘后台窗口闪现问题 |
 | [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 | 优化失败时还原设置，另提供 Foxo 完整包 |
 | [v2.2.7-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7-beta.1) | GUI 测试版 | 测试优化失败后的还原和启动确认 |
@@ -113,7 +126,7 @@
 | [v2.2.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.1) | GUI 正式版 | 两种模式均使用官方启动器 |
 | [v2.2.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.0) | GUI 正式版 | 可手动检查 GitHub 上的更新 |
 | [v2.1.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.1.0) | GUI 正式版 | 系统设置修改失败时仍可继续启动 |
-| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 | 性能 CSV 新增进程和磁盘数据 · [使用说明 · v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/docs/GUI-v2.0.0.zh-CN.md) |
+| [v2.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0) | GUI 正式版 | 性能 CSV 新增进程和磁盘数据 · [使用说明 · v2.0.0](docs/GUI-v2.0.0.zh-CN.md) |
 | [v2.0.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.0.0-beta.1) | GUI 测试版 | 直接启动和兼容模式 |
 | [v1.3.0-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.3.0-beta.1) | GUI 测试版 | 独立启动按钮，日服固定保留启动器 |
 | [v1.2.1-beta.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.2.1-beta.1) | GUI 测试版 | 统一程序和日志中的版本号 |
@@ -168,7 +181,7 @@ BAT 选项 5 使用 Foxo 源码环境，安装步骤见 [v1.1.0 指南](https://
 
 **应该下载哪个包？**
 
-请选择对应语言的 v2.3.0 ZIP。需要翻译时，另行下载 Foxo。旧版 v2.2.7 的完整包（Full）内含 Foxo v0.6.2。
+请选择对应语言的 v2.3.1 ZIP。需要翻译时，另行下载 Foxo。旧版 v2.2.7 的完整包（Full）内含 Foxo v0.6.2。
 
 **点击「屏幕翻译」没有反应，或打开了旧版怎么办？**
 
@@ -302,7 +315,7 @@ docs/
 
 ## 游戏内设置建议（最重要）
 
-- **关掉 DLSS**（这游戏的 DLSS 会掉帧、间歇卡顿），改用 FSR 或原生 + TAA；
+- 如果开 DLSS 后出现掉帧，试试 FSR 或原生分辨率搭配 TAA。每次只改一项，方便对比。
 - 关闭自适应/动态分辨率；
 - 帧率上限锁到显示器刷新率；游戏内垂直同步关掉、改用驱动/G-Sync；
 - 越玩越卡 = 内存泄漏，**整个游戏大退重进**最有效。
@@ -354,7 +367,7 @@ docs/
 
 **Q：如何核对脚本签名？**
 
-PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认不信任该发行者。发布包内含公开证书 [AzurPromilia-CodeSigning.cer](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/AzurPromilia-CodeSigning.cer) 和 `SHA256SUMS.txt`，用于核对 BAT 入口与其他包内文件。
+PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认不信任该发行者。发布包内含公开证书 [AzurPromilia-CodeSigning.cer](AzurPromilia-CodeSigning.cer) 和 `SHA256SUMS.txt`，用于核对 BAT 入口与其他包内文件。
 
 ## 来源
 
@@ -370,4 +383,4 @@ PowerShell 脚本和模块带有自签名 Authenticode 签名。Windows 默认�
 
 ## 许可证
 
-双许可：**代码**（`.ps1` / `.psm1` / `.bat`）按 [PolyForm Noncommercial License 1.0.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](https://github.com/ExpGiftia/azur-promilia-optimizer/blob/v2.3.0/LICENSE) 授权。
+双许可：**代码**（`.ps1` / `.psm1` / `.bat`）按 [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md) 授权；**文档**按 [CC BY-SA 4.0](LICENSE) 授权。
