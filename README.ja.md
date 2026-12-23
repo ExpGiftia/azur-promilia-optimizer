@@ -8,7 +8,7 @@
 
 Windows でゲームの起動設定を調整し、シェーダーキャッシュを管理できます。カクつきが気になるときは、CPU、メモリ、GPU の使用状況を記録して原因を調べられます。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">ダウンロード</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#バージョン履歴">バージョン履歴</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Windows 版 v2.3.1 をダウンロード</a> · <a href="docs/MAC-v1.1.0-mac.ja.md">Mac 版 v1.1.0 のご案内</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#バージョン履歴">バージョン履歴</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
 
@@ -65,7 +65,13 @@ RAM ディスクは任意の機能です。ご利用になる場合は、先に[
 
 旧バージョンで RAM ディスクを作成した場合は、旧バージョンの復元機能で元の状態に戻してから、新しいバージョンで RAM ディスクを作成し直してください。これにより、ログオン時に実行されるスクリプトが更新されます。
 
-> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) は、Apple シリコン搭載 Mac と CrossOver で日本版の動作を検証するための別ツールです。実際にプレイできるかどうかは引き続き検証中です。[Intel Mac での初期検証](docs/MAC-SUPPORT.md)
+## [Mac 版 v1.1.0 · 日本版専用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [動作環境と検証結果](docs/MAC-v1.1.0-mac.ja.md) · [使い方](tools/mac-test-kit/README.ja.md) · [ソースコードとテスト](tools/mac-test-kit/) · [過去の検証記録](docs/MAC-SUPPORT.ja.md)
+
+Apple M シリーズ搭載の Mac で、CrossOver を使って日本版のゲーム環境を複製するための専用ツールです。描画方式は DXMT と D3DMetal から選べます。macOS 13 以降、Rosetta 2、CrossOver、日本版のゲームクライアントをご用意ください。MetalFX の外部プレビューをご利用の場合は、macOS 15.2 以降が必要です。
+
+M4 では 4 通りの描画設定で単体テストに成功しました。ゲームへのログインや実際のプレイ、ゲーム中のフレームレートはまだ確認できていません。
 
 <details>
 <summary>旧版 · Windows x64 v2.2.7 · 単体版と Foxo 同梱版</summary>
@@ -142,10 +148,11 @@ Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/rel
 </details>
 
 <details>
-<summary>Mac 版と過去の検証版（新しい順） · v1.0.0-mac</summary>
+<summary>Mac 版と過去の検証版（新しい順） · v1.1.0-mac</summary>
 
 | バージョン | 種類 | 主な変更点 |
 | --- | --- | --- |
+| [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | Apple シリコン搭載 Mac 向け日本版ツール | [4 言語の画面表示、DXMT と D3DMetal の切り替え、MetalFX の外部プレビューに対応](docs/MAC-v1.1.0-mac.ja.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日本版検証ツール | 日本版の動作検証ツールと 4 言語の導入ガイド |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac ベータ版 | 導入・レポート作成・削除を SwiftUI アプリに集約 |
 | [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac ベータ版 | DXMT キャッシュのバックアップと容量レポート |

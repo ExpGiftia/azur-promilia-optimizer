@@ -8,7 +8,7 @@
 
 Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU usage to investigate stuttering on Windows.
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download</a> · <a href="#quick-start">Quick start</a> · <a href="#version-history">Version history</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download Windows v2.3.1</a> · <a href="docs/MAC-v1.1.0-mac.md">Mac v1.1.0 guide</a> · <a href="#quick-start">Quick start</a> · <a href="#version-history">Version history</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -61,7 +61,13 @@ Close the game and launcher first. Setup, manual start and logon rebuild check f
 
 If you installed a RAM disk with an earlier version, restore it with that version and set it up again to update the logon worker.
 
-> [Mac v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) is a separate test utility for the JP client on Apple silicon with CrossOver. Full gameplay still needs verification. [Earlier Intel Mac tests](docs/MAC-SUPPORT.md)
+## [Mac v1.1.0 · Japanese client](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [Setup and test results](docs/MAC-v1.1.0-mac.md) · [User guide](tools/mac-test-kit/README.en.md) · [Source and tests](tools/mac-test-kit/) · [Earlier Mac tests](docs/MAC-SUPPORT.md)
+
+On Apple M-series Macs, this separate utility sets up a copy of the Japanese Windows client in CrossOver. It supports DXMT and D3DMetal, with an optional external MetalFX preview. You’ll need macOS 13 or later, Rosetta 2, CrossOver and your own JP client. The preview requires macOS 15.2 or later.
+
+All four standalone graphics tests passed on M4. Sign-in, gameplay and in-game frame rates remain unverified.
 
 <details>
 <summary>Previous release · Windows x64 v2.2.7 · Optimizer and Foxo bundles</summary>
@@ -138,10 +144,11 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 </details>
 
 <details>
-<summary>Mac releases and earlier tests, newest first · v1.0.0-mac</summary>
+<summary>Mac releases and earlier tests, newest first · v1.1.0-mac</summary>
 
 | Version | Release | Highlights |
 | --- | --- | --- |
+| [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | JP utility for Apple silicon | [Four interface languages, DXMT and D3DMetal options, and a MetalFX preview](docs/MAC-v1.1.0-mac.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | JP test utility | JP test utility with setup guides in four languages |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac beta | SwiftUI app for setup, reports and removal |
 | [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac beta | DXMT cache backup and size report |

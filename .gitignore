@@ -4,3 +4,9 @@
 power-scheme-state.txt
 *.tmp
 /Optimizer.exe
+
+# Local Mac builds and Python tests
+/tools/mac-test-kit/build/
+/tools/mac-test-kit/__pycache__/
+/build/Azur Promilia JP.app/
+/build/Azur-Promilia-JP-*-mac-arm64.zip

@@ -8,7 +8,7 @@
 
 在 Windows 上调整游戏启动设置、管理着色器缓存，并记录 CPU、内存和显卡占用，排查游戏卡顿。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载</a> · <a href="#快速开始">快速开始</a> · <a href="#版本记录">版本记录</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载 Windows v2.3.1</a> · <a href="docs/MAC-v1.1.0-mac.zh-CN.md">Mac v1.1.0 指南</a> · <a href="#快速开始">快速开始</a> · <a href="#版本记录">版本记录</a>
 
 <strong>简体中文</strong> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -65,7 +65,13 @@
 
 旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
 
-> [Mac 版 v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) 是独立的日服测试工具，适用于搭载 Apple 芯片并安装了 CrossOver 的 Mac。能否完整游玩仍待验证。[早期 Intel Mac 测试说明](docs/MAC-SUPPORT.md)
+## [Mac 版 v1.1.0 · 日服专用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [安装条件与测试结果](docs/MAC-v1.1.0-mac.zh-CN.md) · [使用说明](tools/mac-test-kit/使用说明.md) · [源码与测试](tools/mac-test-kit/) · [历次测试记录](docs/MAC-SUPPORT.zh-CN.md)
+
+这款独立工具可在 Apple M 系列 Mac 上通过 CrossOver 创建日服游戏环境的副本，支持切换 DXMT 和 D3DMetal，也可使用 MetalFX 外部预览。请先准备 macOS 13 或更高版本、Rosetta 2、CrossOver 和日服客户端。外部预览需要 macOS 15.2 或更高版本。
+
+M4 已通过四组独立图形测试。游戏登录、实际游玩和游戏内帧率仍待验证。
 
 <details>
 <summary>旧版 · Windows x64 v2.2.7 · 单独版和 Foxo 完整包</summary>
@@ -140,10 +146,11 @@
 </details>
 
 <details>
-<summary>Mac 版本和历次测试（从新到旧） · v1.0.0-mac</summary>
+<summary>Mac 版本和历次测试（从新到旧） · v1.1.0-mac</summary>
 
 | 版本 | 类型 | 主要改动 |
 | --- | --- | --- |
+| [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | Apple 芯片 Mac 日服工具 | [支持四语界面、DXMT 与 D3DMetal 切换和 MetalFX 外部预览](docs/MAC-v1.1.0-mac.zh-CN.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日服测试工具 | 日服测试工具和四语安装指南 |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac 测试版 | 用 SwiftUI 整合部署、报告和移除功能 |
 | [v2.3.0-mac-beta.6](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.6) | Mac 测试版 | DXMT 缓存备份和容量报告 |
