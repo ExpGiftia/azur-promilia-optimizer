@@ -132,7 +132,7 @@ guideFoxoText	Screen translation uses Foxo, a separate app. Select Foxo.exe from
 guideRecordText	Record the same route before and after one change. Check the CSV folder in Options. Remove account names and private paths before sharing logs.	同じルートで設定を一つだけ変えて比較します。設定で CSV の保存先を確認します。ログを共有する前にアカウント名や個人のパスを削除します。	每次只改一項設定，在相同路線記錄前後差異。可在設定查看 CSV 目錄。分享記錄前請隱去帳號及私人路徑。	每次只改一项设置，在同一路线记录前后差异。可在设置查看 CSV 目录。分享日志前请隐去账号和私人路径。
 guideRestoreText	Close the game and launcher. Release the RAM disk before restoring cache paths. Review the restore preview before applying changes. Reopen this guide from Options.	ゲームとランチャーを終了し、RAM ディスクを解放してから保存先を戻します。復元対象を確認して実行します。このガイドは設定から再表示できます。	退出遊戲與啟動器。先釋放記憶體磁碟，再還原快取位置。確認預覽範圍後再執行。可從設定重看教學。	退出游戏和启动器。先释放内存盘，再还原缓存位置。核对还原预览后再执行。可从设置重新查看教程。
 ramStartHint	Close the game and launcher. Restore migrated paths to Temp and disable their logon repair? Files on the old drive stay in place.	ゲームとランチャーを終了し、パスを Temp に戻して旧修復を無効にしますか？ 移動先のファイルは残ります。	請退出遊戲和啟動器。要還原遷移路徑至 Temp 並停用舊自癒嗎？原磁碟檔案會保留。	请退出游戏及启动器。是否将迁移路径恢复至 Temp 并停用旧迁移自愈？原盘文件保留。
-guideGameText	Open Graphics in the game. Set textures to Very High and models to High or higher. Turn off VSync, volumetric fog and DLSS. Customize other effects. This guide only explains the settings.	ゲーム内でテクスチャを最高、モデルを高以上に設定。垂直同期、ボリュームフォグ、DLSSはオフ。ほかの効果は好みで調整します。このガイドでは設定を変更しません。	在遊戲畫面設定中，材質選「極高」，模型至少選「高」。關閉垂直同步、體積霧與 DLSS。其他特效可自訂。教學不會替你改設定。	在游戏画面设置中，将材质设为「极高」，模型设为「高」或以上。关闭垂直同步、体积雾和 DLSS。其他特效可自定义。教程不会替你改设置。
+guideGameText	Open Graphics in the game. Set textures to Very High and models to High or higher. Turn off VSync and volumetric fog. Choose FSR or DLSS if supported. Customize other effects. This guide only explains the settings.	ゲーム内でテクスチャを最高、モデルを高以上に設定。垂直同期、ボリュームフォグはオフ。FSR か対応環境で DLSS を選択。ほかの効果は好みで調整します。このガイドでは設定を変更しません。	在遊戲畫面設定中，材質選「極高」，模型至少選「高」。關閉垂直同步和體積霧。選擇 FSR 或支援的 DLSS。其他特效可自訂。教學不會替你改設定。	在游戏画面设置中，将材质设为「极高」，模型设为「高」或以上。关闭垂直同步和体积雾。选择 FSR 或支持的 DLSS。其他特效可自定义。教程不会替你改设置。
 guideFPS	Frame rate	フレームレート	幀率上限	帧率上限
 guideFPSText	Choose 60 FPS for stability on slower PCs or 120 FPS for the recommended setting. If you select Unlimited, use your GPU control panel to cap FPS at your display refresh rate, e.g. 144 FPS at 144 Hz.	低スペックでは安定重視の 60 FPS、推奨は 120 FPS です。無制限にする場合は GPU 設定で画面の更新頻度に合わせて制限します。例は 144 Hz なら 144 FPS です。	低階電腦求穩選 60 FPS，推薦 120 FPS。若遊戲內選「不限制」，建議用顯示卡控制面板限制至螢幕更新率。例如 144 Hz 螢幕設為 144 FPS。	低配电脑求稳选 60 FPS，推荐 120 FPS。游戏内也可选「不限制」，建议在显卡控制面板把帧率限制为显示器刷新率。例如 144 Hz 显示器设为 144 FPS。
 guideFSR	FSR upscaling	FSR による高解像度化	FSR 超解析度	FSR 超分辨率
@@ -141,7 +141,7 @@ guideChoose	Choose your guide	ガイドを選択	選擇教學方式	选择教程
 guideChoiceText	Quick start takes three steps. Choose Advanced for detailed graphics settings, performance tuning and cache options. Neither guide changes your PC.	クイック開始は 3 ステップです。画質や性能、キャッシュを詳しく調整するには詳細設定を選びます。ガイドは設定を変更しません。	快速開始只需三步。想深入調校畫面、效能與快取，請選進階設定。教學不會修改設定。	第一次用？选「快速开始」，三步就能上手。想逐项调校画面、缓存和性能，选「高级设置」。教程只做演示，不改设置。
 guideQuick	Quick start	クイック開始	快速開始	快速开始
 guideExpert	Advanced	詳細設定	進階設定	高级设置
-guideQuickText	In the game, set graphics to Very High and the frame cap to 120 FPS. Turn off VSync and DLSS. Select FSR.	ゲーム内の画質を最高、上限を 120 FPS に設定。垂直同期と DLSS をオフにし、FSR を選びます。	遊戲內選極高畫質、120 FPS。關閉垂直同步和 DLSS，選擇 FSR。	打开游戏的画面设置，画质选「极高」，帧率选 120 FPS。关闭垂直同步和 DLSS，选择 FSR。
+guideQuickText	In Graphics, try Very High, 120 FPS and VSync off. Choose FSR or in-game DLSS if available. See XXMI for the Windows guide.	画質を最高、上限を 120 FPS にして垂直同期をオフ。FSR または対応環境で DLSS を選択します。Windows 動画は上部の XXMI にあります。	遊戲內選極高畫質、120 FPS，關閉垂直同步。可選 FSR 或遊戲支援的 DLSS。Windows 教學請點上方 XXMI。	游戏内选极高画质、120 FPS，关闭垂直同步。可选 FSR 或游戏支持的 DLSS。Windows 教程请点顶部 XXMI。
 guideQuickCN	Select your client. Start the game with the official launcher, then click Optimize only.	クライアントを選び、公式ランチャーでゲームを起動し、最適化のみを押します。	選擇用戶端，先用官方啟動器進入遊戲，再按「僅最佳化」。	选好客户端。先用官方启动器进入国服，再回来点「仅优化」。
 guideQuickINT	Select your client, then click Optimize & launch game. Keep the JP launcher open.	クライアントを選んで「最適化してゲームを起動」を押します。日本版のランチャーは閉じないでください。	選擇用戶端，再按「最佳化並啟動遊戲」。日服請保留啟動器。	选好客户端，点「优化并启动游戏」。日服请保留启动器。
 guideSafety	Before you start	開始前の注意	開始前請留意	开始前请注意
@@ -153,3 +153,22 @@ guideProceed	Continue	続行	繼續	继续
 guideReturn	Go back	戻る	返回	返回
 guideSure	Are you sure?	よろしいですか？	確定嗎？	确定么？
 guideReally	Really sure?	本当ですか？	真的確定嗎？	真的确定么？
+xxButton	XXMI	XXMI	XXMI	XXMI
+xxTitle	XXMI & DLSS 5  ·  Windows guide	XXMI と DLSS 5  ·  Windows ガイド	XXMI 與 DLSS 5  ·  Windows 教學	XXMI 与 DLSS 5  ·  Windows 教程
+xxIntro	1. For in-game DLSS, start the JP client from Yostar and select DLSS in Graphics if available. This setting alone does not enable DLSS 5 neural rendering.	1. Yostar から日本版を起動し、画質設定に DLSS があれば選択します。この設定だけでは DLSS 5 のニューラルレンダリングは有効になりません。	1. 從 Yostar 啟動日服，在畫質設定中選取 DLSS（如有）。此選項本身不會開啟 DLSS 5 神經渲染。	1. 从 Yostar 启动日服，在画质设置中选择 DLSS（如有）。此选项本身不会开启 DLSS 5 神经渲染。
+xxRoute	2. Watch the Windows tutorial on Bilibili. The video covers third-party tools. The button below installs the portable XXMI manager and opens its window separately.	2. Bilibili の Windows 動画では外部ツールを紹介しています。下のボタンでポータブル版 XXMI を配置し、管理画面だけを別に開きます。	2. 觀看 Bilibili 的 Windows 教學影片，了解影片中的第三方工具。下方按鈕可部署 XXMI 免安裝版，單獨開啟管理視窗。	2. 观看 Bilibili 的 Windows 教程，了解视频中的第三方工具。下方按钮可部署 XXMI 便携版，单独打开管理器窗口。
+xxWarn	XXMI alone does not provide DLSS 5. This tool skips Nexus and ReShade. Check game rules before using third-party tools.	XXMI 単体では DLSS 5 は使えません。Nexus や ReShade は導入しません。外部ツールの使用前にゲームの規約を確認してください。	單獨使用 XXMI 無法啟用 DLSS 5。本工具不安裝 Nexus 或 ReShade。使用第三方工具前請查閱遊戲規範。	单独使用 XXMI 无法启用 DLSS 5。本工具不安装 Nexus 或 ReShade。使用第三方工具前请查阅游戏规则。
+xxVideo	Watch tutorial	解説動画	觀看教學	观看教程
+xxRun	Install / open XXMI	XXMI を配置・起動	部署並開啟 XXMI	部署并打开 XXMI
+xxSource	Release page	配布ページ	官方發行頁	官方发布页
+xxInfo	XXMI 2.5.0 from GitHub · SHA-256 verified before install. Windows requests administrator approval.  %LOCALAPPDATA%\ExpGiftia\XXMI-2.5.0	GitHub の XXMI 2.5.0 を SHA-256 で検証します。起動時に管理者の承認が必要です。  %LOCALAPPDATA%\ExpGiftia\XXMI-2.5.0	首次從 GitHub 下載 XXMI 2.5.0 並驗證 SHA-256。XXMI 需要管理員許可。  %LOCALAPPDATA%\ExpGiftia\XXMI-2.5.0	首次从 GitHub 下载 XXMI 2.5.0 并校验 SHA-256。XXMI 需要管理员许可。  %LOCALAPPDATA%\ExpGiftia\XXMI-2.5.0
+xxBusy	Preparing XXMI. Closing this guide leaves the task running.	準備中です。ガイドを閉じても処理は続きます。	正在準備 XXMI。關閉教學後工作仍會繼續。	正在准备 XXMI。关闭教程后任务仍会继续。
+xxFailed	Setup failed. Check network and disk space or place the official portable ZIP next to Optimizer.exe.	準備に失敗しました。接続と空き容量を確認するか、公式ポータブル ZIP を Optimizer.exe と同じ場所に置いてください。	部署失敗。請檢查網路與磁碟空間，或將官方免安裝 ZIP 放在 Optimizer.exe 旁。	部署失败。请检查网络和磁盘空间，或把官方便携版 ZIP 放在 Optimizer.exe 旁。
+xxHash	The archive or installed files differ from the verified version. Nothing was launched.	配布ファイルまたは配置済みの内容が検証済みの版と異なるため、起動を中止しました。	壓縮檔或已安裝檔案與已驗證版本不符，已停止啟動。	压缩包或已安装文件与已验证版本不符，已停止启动。
+xxConfig	XXMI settings are invalid or an automatic task is pending. Check XXMI before retrying.	設定が無効か自動処理が未完了です。XXMI の設定を確認してください。	設定無效或有未完成的自動工作。請先檢查 XXMI。	配置无效或有未完成的自动任务。请先检查 XXMI。
+xxWait	No XXMI window confirmed. Check the taskbar before retrying.	XXMI の画面を確認できません。タスクバーを確認してください。	未確認 XXMI 視窗，請先查看工作列。	未确认 XXMI 窗口，请先查看任务栏。
+xxRunning	XXMI is already running. Switch to its window.	XXMI は起動済みです。該当の画面に切り替えてください。	XXMI 已在執行，請切換到該視窗。	XXMI 已在运行，请切换至该窗口。
+xxAdmin	Run Optimizer as a standard user to open the manager.	通常の権限で最適化ツールを開き直してください。	請以一般使用者身分重新開啟最佳化工具。	请以普通用户身份重新打开优化工具。
+xxOpened	XXMI window detected. The game was left untouched.	XXMI の画面を検出しました。ゲームには変更を加えていません。	已偵測到 XXMI 視窗，未更動遊戲。	已检测到 XXMI 窗口，未改动游戏。
+xxClose	Close	閉じる	關閉	关闭
+xxConsent	XXMI did not start. Windows approval was cancelled or launch failed.	Windows で承認されなかったか、起動に失敗しました。	已取消 Windows 授權或 XXMI 啟動失敗。	已取消 Windows 授权或 XXMI 启动失败。

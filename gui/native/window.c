@@ -13,7 +13,7 @@
 typedef struct {
     wchar_t *key, *text[4];
 } Translation;
-static Translation texts[256];
+static Translation texts[320];
 static int ntexts;
 static void resource_text(HINSTANCE h, int id) {
     HRSRC res = FindResourceW(h, MAKEINTRESOURCEW(id), RT_RCDATA);
@@ -47,6 +47,7 @@ const wchar_t *tr(const wchar_t *id) {
 enum {
     B_THEME = 100,
     B_SCAN,
+    B_XXMI,
     B_PREF,
     B_PRIV,
     B_CLIENT,
@@ -82,6 +83,7 @@ typedef struct {
 } ButtonSpec;
 static const ButtonSpec buttons[] = {{L"theme", 0xe708},
                                      {L"scan", 0xe72c},
+                                     {L"xxButton", 0xe768},
                                      {L"prefs", 0xe713},
                                      {L"standard", 0},
                                      {L"client", 0},
@@ -111,6 +113,7 @@ static const ButtonSpec buttons[] = {{L"theme", 0xe708},
                                      {L"openLogs", 0xe838}};
 _Static_assert(COUNT(buttons) == B_LAST - B_THEME, "Check dashboard button mapping");
 
+static int headerLeft;
 static HWND btn[B_LAST - B_THEME], logview;
 static HFONT font, captionFont, bold, title, num, smallLaunch, logFont, icons, foxoIconFace, launchFace;
 static HBRUSH bgBrush, editBrush;
@@ -296,6 +299,7 @@ static void layout(void) {
         place(id, x - w, 24, w, 30);
         x -= w + 5;
     }
+    headerLeft = x;
     int contentWidth = W - 40;
     int launchWidth = max(245, contentWidth / 3);
     launchFace = text_width_in_font(tr(L"cPlay"), num) + 43 <= launchWidth ? num : smallLaunch;
@@ -408,7 +412,7 @@ static void paint_card(HDC dc, int index, const wchar_t *name, const wchar_t *va
 static void draw_page(HDC dc) {
     int W = width(), H = height();
     fill(dc, rect(0, 0, W, H), bg, 0);
-    label(dc, rect(20, 11, W - 430, 41), tr(L"desk"), title, fg, 0);
+    label(dc, rect(20, 11, max(1, headerLeft - 25), 41), tr(L"desk"), title, fg, 0);
     label(dc, rect(21, 52, W - 52, 23), versionLine, captionFont, muted, 0);
     wchar_t v[180], sub[180];
     StringCchPrintfW(v, 180, statsOK ? L"%.1f MiB" : L"—", stats.bytes / 1048576.0);
@@ -532,6 +536,7 @@ static void refresh_buttons(void) {
     SetWindowTextW(btn[B_KEEP - B_THEME], keep_label());
     InvalidateRect(btn[B_KEEP - B_THEME], NULL, FALSE);
     EnableWindow(btn[B_SCAN - B_THEME], !busy);
+    EnableWindow(btn[B_XXMI - B_THEME], !busy);
     EnableWindow(btn[B_WSL - B_THEME], !busy && hasWsl);
     EnableWindow(btn[B_PREF - B_THEME], !busy);
     SetWindowTextW(btn[B_STOP - B_THEME], tr(active == MONITOR || active == DIAGNOSTICS ? L"stop" : L"cancel"));
@@ -1274,6 +1279,9 @@ static void command(int id) {
     case B_SCAN:
         begin_action(SCAN);
         break;
+    case B_XXMI:
+        xxmi_guide(mainwin, dark);
+        break;
     case B_PREF: {
         HMENU m = CreatePopupMenu();
         HMENU releases = CreatePopupMenu();
@@ -1748,7 +1756,9 @@ int WINAPI wWinMain(HINSTANCE h, HINSTANCE previous, PWSTR cmd, int show) {
     wchar_t **args = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (argc > 1) {
         int code;
-        if (argc == 2 && !wcscmp(args[1], L"--ram-cache-smoke")) {
+        if (argc == 2 && !wcscmp(args[1], L"--xxmi-guide")) {
+            code = xxmi_guide(NULL, FALSE);
+        } else if (argc == 2 && !wcscmp(args[1], L"--ram-cache-smoke")) {
             Job test = {0};
             test.action = RAM_CACHE;
             test.ramMB = 1024;

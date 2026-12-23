@@ -1,0 +1,10 @@
+#pragma once
+#define IDD_XXMI 310
+#define IDC_XXMI_INTRO 311
+#define IDC_XXMI_ROUTE 312
+#define IDC_XXMI_WARN 313
+#define IDC_XXMI_STATUS 314
+#define IDC_XXMI_VIDEO 315
+#define IDC_XXMI_RUN 316
+#define IDR_XXMI_SCRIPT 317
+#define IDC_XXMI_SOURCE 318

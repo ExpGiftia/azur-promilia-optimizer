@@ -130,3 +130,5 @@ BOOL show_error(const wchar_t *message, const wchar_t *pathLabel, const wchar_t 
                 const wchar_t *folderPath, BOOL allowReport);
 
 BOOL run_ram_cache(const Job *job);
+
+int xxmi_guide(HWND owner, BOOL dark);
