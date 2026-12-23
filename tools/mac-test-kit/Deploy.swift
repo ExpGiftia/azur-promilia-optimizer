@@ -6,7 +6,7 @@ let fm = FileManager.default
 let home = fm.homeDirectoryForCurrentUser
 let bottles = home.appendingPathComponent("Library/Application Support/CrossOver/Bottles")
 let managed = "AzurPromilia-JP-beta.7"
-let notes = URL(string:"https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7#feedback")!
+let notes = URL(string:"https://github.com/ExpGiftia/azur-promilia-optimizer/issues")!
 enum Backend: String, CaseIterable {
     case dxmt, d3dmetal
     var label: String { self == .dxmt ? "DXMT" : "D3DMetal" }
@@ -33,7 +33,8 @@ func detectedApp() -> String {
     @Published var names = jpBottles(in:bottles)
     @Published var selected = ""
     @Published private var runtimes: [String:String] = [:]
-    var app: String { runtimes[api.rawValue] ?? detectedApp() }
+    func runtime(for backend:String) -> String { runtimes[backend] ?? detectedApp() }
+    var app:String { runtime(for:api.rawValue) }
     init() {
         for backend in Backend.allCases {
             if let path = UserDefaults.standard.string(forKey:"CrossOver."+backend.rawValue),
@@ -229,8 +230,37 @@ struct Panel: View {
 }
 @main struct Deployment: App {
     @StateObject var model=Model()
+    @StateObject private var fx=FXState()
+    @State private var tab=CommandLine.arguments.contains("--measure-jp") ? 1 : 0
+    init() {
+        let args=CommandLine.arguments
+        if args.contains("--jp-deploy") || args.contains("--gpu-test") || args.contains("--jp-check") || args.contains("--jp-pair") {
+            do {
+                if args.contains("--gpu-test") { print(try Spatial.test()) }
+                else {
+                    let d=UserDefaults.standard
+                    let selectedBackend=d.string(forKey:"JP.external.backend") ?? "dxmt"
+                    let jp=JPLaunch(cx:d.string(forKey:"CrossOver."+selectedBackend) ?? detectedApp(),bottle:d.string(forKey:"JP.external.bottle") ?? "",xxmi:d.string(forKey:"JP.external.manager") ?? "",backend:d.string(forKey:"JP.external.backend") ?? "dxmt")
+                    let profile=JPProfile(source:jp,sync:d.object(forKey:"JP.fx.sync") == nil || d.bool(forKey:"JP.fx.sync"),high:d.object(forKey:"JP.fx.high") == nil || d.bool(forKey:"JP.fx.high"),native:d.object(forKey:"JP.fx.native") == nil || d.bool(forKey:"JP.fx.native"))
+                    if args.contains("--jp-deploy") {
+                        print(try profile.deploy())
+                        print("PROFILE="+profile.destination)
+                        print("ENV="+profile.variables)
+                    } else {print(try jp.run(checkOnly:args.contains("--jp-check")))}
+                }
+                exit(0)
+            } catch { print(error.localizedDescription); exit(1) }
+        }
+    }
     var body:some Scene {
-        Window("JP Deployment",id:"main") {Panel(m:model)}
+        Window("Azur Promilia JP",id:"main") {
+            VStack(spacing:0) {
+                Picker("模式",selection:$tab) {
+                    Text("启动介绍").tag(0);Text("日服联动").tag(1);Text("验证结果").tag(2);Text("原版工具").tag(3)
+                }.pickerStyle(.segmented).labelsHidden().frame(width:440).padding(.top,14).disabled(model.busy || fx.working)
+                if tab==0 { IntroPanel {tab=1} } else if tab==1 {ExternalPanel(m:model,fx:fx)} else if tab==2 {ResultsPanel()} else {Panel(m:model)}
+            }
+        }
         .windowResizability(.contentSize)
         .commands {CommandGroup(replacing:.newItem){}}
     }

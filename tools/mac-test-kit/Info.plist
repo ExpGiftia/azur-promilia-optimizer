@@ -2,12 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
- <key>CFBundleIdentifier</key><string>com.expgiftia.azurpromilia.jpdeploy</string>
+ <key>CFBundleIdentifier</key><string>com.expgiftia.azurpromilia.jpdeploy.external</string>
  <key>CFBundleName</key><string>Azur Promilia JP</string>
  <key>CFBundleExecutable</key><string>JPDeployment</string>
  <key>CFBundleIconFile</key><string>AppIcon.icns</string>
- <key>CFBundleShortVersionString</key><string>2.3.0</string>
- <key>CFBundleVersion</key><string>7</string>
+ <key>CFBundleShortVersionString</key><string>1.1.0</string>
+ <key>CFBundleVersion</key><string>10</string>
  <key>CFBundlePackageType</key><string>APPL</string>
  <key>LSMinimumSystemVersion</key><string>13.0</string>
  <key>NSPrincipalClass</key><string>NSApplication</string>

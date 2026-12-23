@@ -1,4 +1,4 @@
-# Azur Promilia JP for CrossOver · Mac beta.7
+# Azur Promilia JP for CrossOver · Mac 1.1.0
 
 The international Mac test kit now opens as **Azur Promilia JP.app**. It manages the Japanese Windows client on Apple silicon. The Windows optimizer and CN edition are unchanged.
 
@@ -10,7 +10,15 @@ The international Mac test kit now opens as **Azur Promilia JP.app**. It manages
 - Back up important sign-in data before testing. Do not sign out of an unlinked guest account. An existing bottle shares game updates and login state across sessions.
 - Quit other Wine programs before deployment, launch or removal. Start with normal memory pressure. On Macs below 16 GiB, close virtual machines first.
 
-## Use the GUI
+## JP deployment (日服联动)
+
+1. Select the original CrossOver bottle containing both official JP directories in drive_c/YostarGames or drive_c. Pick a trusted portable XXMI Launcher 2.5.0 under Resources/Bin outside that bottle. Verify the paths. Use CrossOver 26.3 with the Win11 64-bit template for this workflow.
+2. Quit the game and the Yostar launcher normally. Choose DXMT first for D3D11. Use D3DMetal for D3D12. Choose in-game DLSS super resolution or the external MetalFX preview separately. CrossOver forwards supported in-game DLSS SR requests to MetalFX. Enable DLSS in game if offered. DXMT rejected the community DLSS 5 NR request with “feature 18 not handled” on M4. Neither route implements neural rendering or frame generation.
+3. Deploy creates a sibling PromiliaJP-FX-* bottle. The two JP folders are APFS clones. Updates consume additional disk space and do not sync to the original. The four routes reuse a copy for each MSync and DPI pair. The default uses MSync and 192 DPI. Switch only after quitting both the game and its launcher. The simultaneous launch button deploys first, opens XXMI separately and starts Yostar. Start the game yourself from Yostar. The tool does not install mods, inject code or change ACE.
+4. For the external route, use macOS 15.2 or newer and select only the JP game window. The 1.5× spatial preview includes UI. Interact with the original window. Stop if content is protected or blank. The preview counts are independent of engine FPS. GPU self-test uses synthetic images. The results tab describes independent probes, with no gameplay claim.
+5. Removing the app leaves bottles intact. To retire a managed copy, first secure account access, quit the software and identify the exact managed folder via the GUI. Keep the original. Legacy rollback commands below only apply to the legacy tools.
+
+## Legacy tools tab (原版工具)
 
 1. Extract the ZIP and open **Azur Promilia JP.app**. Select **DXMT** for the first run. The path next to **CrossOver** refers to the selected backend. Browse to a trusted CrossOver.app if needed. Each backend remembers its own selection locally.
 2. Check **Bottle**. An existing standard JP installation can be reused. When no managed bottle exists and exactly one compatible bottle is found, it is selected automatically. Choose the new bottle entry if you want a separate installation.
@@ -33,7 +41,7 @@ The international Mac test kit now opens as **Azur Promilia JP.app**. It manages
 
 Quit both Windows programs, select DXMT again and reopen the launcher. To discard this version's dedicated bottle, select it, choose **Tools → Move beta.7 bottle to Trash** and confirm. This includes its game copy, sign-in data and snapshots. Keep your source and back up any account data first. The tool refuses to remove existing installations or unmarked folders. If setup stops before creating its marker, inspect the partial bottle in CrossOver before retrying.
 
-[Release notes and feedback](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7#feedback). Share counts and reproduction steps only. Omit raw logs, credentials, codes, cookies, account IDs and authorization URLs.
+[Feedback](https://github.com/ExpGiftia/azur-promilia-optimizer/issues). Share counts and reproduction steps only. Omit raw logs, credentials, codes, cookies, account IDs and authorization URLs.
 
 ## Build and test from source
 

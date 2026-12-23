@@ -3,6 +3,11 @@
 
 *.bat text eol=crlf
 tools/mac-test-kit/build.sh text eol=lf
+tools/mac-test-kit/*.command text eol=lf
+tools/mac-test-kit/*.swift text eol=lf
+tools/mac-test-kit/*.py text eol=lf
+tools/mac-test-kit/*.md text eol=lf
+tools/mac-test-kit/Info.plist text eol=lf
 
 # Keep Authenticode-signed scripts byte-for-byte on checkout.
 *.ps1 -text
