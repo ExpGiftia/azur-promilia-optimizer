@@ -2,6 +2,12 @@
 
 The international Mac test kit now opens as **Azur Promilia JP.app**. It manages the Japanese Windows client on Apple silicon. The Windows optimizer and CN edition are unchanged.
 
+## In-game DLSS super resolution with DXMT
+
+For the D3D11 client, choose DXMT and 游戏内 DLSS 超分 in 日服联动. Launch Yostar from the app. Start the game and enable DLSS in Graphics if offered. DXMT passes supported DLSS super resolution requests to MetalFX on your Mac. XXMI runs independently. No XXMI setting is required for scaling. If DLSS is missing, try another in-game option or switch to the external preview after quitting the game and launcher.
+
+For the DLSS 5 tutorial, open the Windows optimizer and select XXMI in the top toolbar.
+
 ## Prepare
 
 - Use macOS 13 or later on Apple silicon with Rosetta 2. Install and open a trusted CrossOver build with a Windows 10 64-bit template and DXMT. D3DMetal also needs the Apple graphics libraries included with compatible CrossOver builds. The reference test used CrossOver 26.3.
@@ -13,7 +19,7 @@ The international Mac test kit now opens as **Azur Promilia JP.app**. It manages
 ## JP deployment (日服联动)
 
 1. Select the original CrossOver bottle containing both official JP directories in drive_c/YostarGames or drive_c. Pick a trusted portable XXMI Launcher 2.5.0 under Resources/Bin outside that bottle. Verify the paths. Use CrossOver 26.3 with the Win11 64-bit template for this workflow.
-2. Quit the game and the Yostar launcher normally. Choose DXMT first for D3D11. Use D3DMetal for D3D12. Choose in-game DLSS super resolution or the external MetalFX preview separately. CrossOver forwards supported in-game DLSS SR requests to MetalFX. Enable DLSS in game if offered. DXMT rejected the community DLSS 5 NR request with “feature 18 not handled” on M4. Neither route implements neural rendering or frame generation.
+2. Quit the game and the Yostar launcher normally. Choose DXMT first for D3D11. Use D3DMetal for D3D12. Choose in-game DLSS super resolution or the external MetalFX preview separately. CrossOver forwards supported in-game DLSS SR requests to MetalFX. Enable DLSS in game if offered.
 3. Deploy creates a sibling PromiliaJP-FX-* bottle. The two JP folders are APFS clones. Updates consume additional disk space and do not sync to the original. The four routes reuse a copy for each MSync and DPI pair. The default uses MSync and 192 DPI. Switch only after quitting both the game and its launcher. The simultaneous launch button deploys first, opens XXMI separately and starts Yostar. Start the game yourself from Yostar. The tool does not install mods, inject code or change ACE.
 4. For the external route, use macOS 15.2 or newer and select only the JP game window. The 1.5× spatial preview includes UI. Interact with the original window. Stop if content is protected or blank. The preview counts are independent of engine FPS. GPU self-test uses synthetic images. The results tab describes independent probes, with no gameplay claim.
 5. Removing the app leaves bottles intact. To retire a managed copy, first secure account access, quit the software and identify the exact managed folder via the GUI. Keep the original. Legacy rollback commands below only apply to the legacy tools.

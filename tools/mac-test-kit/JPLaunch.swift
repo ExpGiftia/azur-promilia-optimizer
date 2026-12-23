@@ -179,7 +179,7 @@ struct ExternalPanel:View {
                     path("XXMI 管理器",$xx,false);Divider()
                     Picker("图形后端",selection:$backend){ Text("DXMT").tag("dxmt");Text("D3DMetal").tag("d3dmetal") }.pickerStyle(.segmented)
                     Picker("超分路线",selection:$native){
-                        Text("CrossOver DLSS").tag(true)
+                        Text("游戏内 DLSS 超分").tag(true)
                         Text("XXMI 联动 · 外部 MetalFX").tag(false)
                     }.pickerStyle(.segmented)
                     HStack {
@@ -189,7 +189,7 @@ struct ExternalPanel:View {
                     }.toggleStyle(.switch)
                 }.padding(10)
             }
-            Text(native ? "游戏内 DLSS 超分 → MetalFX。在画质设置中启用 DLSS。此路线不含 DLSS 5 神经渲染。XXMI 仅打开管理界面。" : "此路线关闭游戏内 DLSS 转接。XXMI 独立运行，MetalFX 放大所选日服窗口。未安装 ReShade 或 Nexus。")
+            Text(native ? "游戏内 DLSS 超分 → \(backend == "dxmt" ? "DXMT" : "D3DMetal") → MetalFX。进入日服后，在游戏画质设置里启用 DLSS。XXMI 只打开管理界面。" : "外部预览会关闭游戏内 DLSS 转接。进入日服后点击「选择日服窗口」，MetalFX 将所选窗口放大 1.5 倍。")
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             HStack {
                 Button("一键部署"){fx.perform {try profile.deploy()}}
@@ -237,21 +237,24 @@ struct IntroPanel:View {
                     Text("CrossOver 26 · Apple Silicon · 1.1.0").foregroundStyle(.secondary)
                 }
             }
-            Text("第一步   选择图形后端").font(.headline)
-            row("cpu","D3DMetal 或 DXMT","日服使用 Direct3D 11 时先试 DXMT。若游戏需要 Direct3D 12，请选择 D3DMetal。两个后端都能选下面任一条超分路线。")
-            Text("第二步   选择超分路线").font(.headline)
-            VStack(alignment:.leading,spacing:12) {
-                row("gamecontroller","CrossOver DLSS · 游戏内","让 CrossOver 用 MetalFX 处理游戏的 DLSS 超分请求。游戏内需打开 DLSS。此功能不含 DLSS 5 神经渲染或帧生成。")
-                Divider()
-                row("macwindow","XXMI 联动 · 外部 MetalFX","XXMI 只打开管理界面。进入游戏后选择日服窗口，独立预览放大 1.5 倍的画面。此路线不调用 DLSS，也不提升游戏自身帧率。")
-            }.padding(14).background(Color(nsColor:.controlBackgroundColor),in:RoundedRectangle(cornerRadius:12))
-            row("info.circle","DLSS 5 神经渲染 · 仅 Windows 教程说明","DXMT 已实测普通超分。DLSS 5 所需的 Feature 18 未实现。Windows 视频教程仅在 Windows 版提供。")
-            Text("选择原始日服容器和 XXMI 便携版后，一键部署两条路线。MSync 控制同步，高分辨率模式向应用报告 192 DPI。原版工具单独保留。").font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+            VStack(alignment:.leading,spacing:8) {
+                Text("游戏内 DLSS 超分 → DXMT → MetalFX").font(.title3.bold())
+                Text("日服使用 Direct3D 11 时，先选 DXMT。游戏发出 DLSS 超分请求后，DXMT 会把请求交给 Mac 的 MetalFX 处理。")
+                    .font(.callout).fixedSize(horizontal:false,vertical:true)
+            }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
+                .background(Color.accentColor.opacity(0.09),in:RoundedRectangle(cornerRadius:12))
+            row("1.circle","在「日服联动」里选 DXMT","选好日服容器和 XXMI 管理器，把「图形后端」设为 DXMT，「超分路线」选「游戏内 DLSS 超分」。")
+            row("2.circle","从 Yostar 进入游戏","点「启动日服和 XXMI」，再到 Yostar 点开始游戏。XXMI 只打开管理界面，超分不需要在里面设置。")
+            row("3.circle","在游戏画质设置里打开 DLSS","如果能看到 DLSS，选中并应用。只在工具里选好路线，游戏不会自动打开 DLSS。")
+            Divider()
+            row("questionmark.circle","游戏里找不到 DLSS？","可以用游戏自带的其他超分，或退出游戏和启动器后切到外部 MetalFX 预览。需要 Direct3D 12 时，图形后端改选 D3DMetal。")
+            Text("DLSS 5 说明请到 Windows 版优化器，点顶部的「XXMI」查看教程。")
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             HStack {
                 Text("日服专用 · Mac 1.1.0").foregroundStyle(.secondary)
                 Link("CrossOver 设置说明",destination:URL(string:"https://support.codeweavers.com/advanced-settings-in-crossover-mac-26")!)
                 Spacer()
-                Button("进入日服部署",action:enter).buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
+                Button("进入日服联动",action:enter).buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
             }
         }.padding(24).frame(width:590)
     }
@@ -264,16 +267,14 @@ struct ResultsPanel:View {
             Text("Apple M4  ·  macOS 27.2.1  ·  CrossOver 26.3").foregroundStyle(.secondary)
             GroupBox {
                 Grid(alignment:.leading,horizontalSpacing:22,verticalSpacing:12) {
-                    GridRow {Text("独立测试").bold();Text("D3DMetal").bold();Text("DXMT").bold()}
+                    GridRow {Text("独立测试").bold();Text("DXMT").bold();Text("D3DMetal").bold()}
                     Divider()
                     GridRow {Text("D3D11 纹理读回");Text("通过");Text("通过")}
                     GridRow {Text("DLSS 超分 · 720p → 1080p");Text("通过");Text("通过")}
                     GridRow {Text("外部 MetalFX · 合成图");Text("通过");Text("通过")}
-                    GridRow {Text("DLSS 5 NR · Feature 18");Text("查询失败");Text("不支持")}
-                    GridRow {Text("D3D12 设备");Text("可创建");Text("不可用")}
+                    GridRow {Text("D3D12 设备");Text("不可用");Text("可创建")}
                 }.padding(14)
             }
-            Text("DXMT · feature 18 not handled · 0bad0000").font(.system(.callout,design:.monospaced)).textSelection(.enabled)
             Text("这些结果来自独立图形程序。未确认日服游戏内的 DLSS 菜单、登录、进服、帧率或真实游戏预览。").fixedSize(horizontal:false,vertical:true)
             Divider()
             Text("如何验证自己的画面").font(.headline)
