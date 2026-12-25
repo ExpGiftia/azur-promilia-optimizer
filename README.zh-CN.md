@@ -20,6 +20,8 @@
 
 [English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
 
+单独下载 Foxo v0.7.2 · [完整便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 将 ZIP 完整解压到可写入的目录，运行 `Optimizer.exe`。本版仅含 Windows 图形界面，Foxo 和 BAT 工具需单独下载。
 
 ### NVIDIA 显卡推荐设置
@@ -176,7 +178,7 @@ M4 已通过四组独立图形测试。游戏登录、实际游玩和游戏内�
 
 点击「屏幕翻译」即可打开 Foxo，将游戏画面中的日文翻译成简体中文。
 
-1. 下载 [Foxo v0.7.1 便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip)，解压到可写入的目录。已安装 Foxo 可跳过这一步。
+1. 下载 [Foxo v0.7.2 便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip)，解压到可写入的目录。已安装 Foxo 可跳过这一步。
 2. 便携版已包含日中词库和两款日文 OCR 模型。
 3. 点击「屏幕翻译」。首次提示安装时，点「选择目录并启动」，选中包含 `Foxo.exe` 的目录。以后点击按钮即可直接启动。移动程序后，可在「设置」里的「Foxo 安装与位置」重新选择。
 
@@ -196,7 +198,7 @@ BAT 选项 5 使用 Foxo 源码环境，安装步骤见 [v1.1.0 指南](https://
 
 **如何单独更新 Foxo？**
 
-可在 Foxo 设置中检查软件更新。手动更新时，先退出 Foxo，再用 [v0.7.1 更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe) 替换 `Foxo.exe`，保留配置、词库和模型。
+可在 Foxo 设置中检查软件更新。手动更新时，先退出 Foxo，再用 [v0.7.2 更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe) 替换 `Foxo.exe`，保留配置、词库和模型。
 
 **模型加载失败或识别不到文字怎么办？**
 

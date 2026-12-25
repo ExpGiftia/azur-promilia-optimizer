@@ -2,6 +2,8 @@
 
 Windows x64 GUI stable release. Check the ZIP against `SHA256SUMS.txt`, extract it into a new folder and run `Optimizer.exe`. Keep the previous version and your recovery files. We used the same self-signed project certificate. Foxo and the BAT tools are separate downloads.
 
+**Foxo v0.7.2** · Japanese to Simplified Chinese · [Windows x64 portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [Update EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 **English** · [日本語](RELEASE-NOTES.ja.md) · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 **[Join our Discord](https://discord.gg/vSjsTCJsfH)**

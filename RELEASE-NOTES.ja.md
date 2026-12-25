@@ -2,6 +2,8 @@
 
 Windows x64 向け GUI 版の正式リリースです。ZIP ファイルの SHA-256 ハッシュ値が `SHA256SUMS.txt` の記載と一致することを確認してから、新しいフォルダーに展開し、`Optimizer.exe` を起動してください。旧バージョンと復元用ファイルはそのまま保管してください。署名には従来と同じ自己署名証明書を使用しています。Foxo と BAT ツールは別途ダウンロードしてください。
 
+**Foxo v0.7.2** · 日本語から簡体字中国語への画面翻訳 · [Windows x64 ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 [English](RELEASE-NOTES.md) · **日本語** · [繁體中文](RELEASE-NOTES.zh-TW.md) · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 **[Discordに参加する](https://discord.gg/vSjsTCJsfH)**

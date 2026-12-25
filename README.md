@@ -20,6 +20,8 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 [English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
 
+Foxo only v0.7.2 · [Portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [Update EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 Extract the entire ZIP to a writable folder and run `Optimizer.exe`. This release contains the Windows GUI only. Foxo and the BAT tools are separate downloads.
 
 ### NVIDIA App settings for GeForce RTX
@@ -174,7 +176,7 @@ Use these checks to investigate common issues in **Azur Promilia** on Windows.
 
 Use **Translate screen** to open Foxo for Japanese-to-Simplified-Chinese translation.
 
-1. Download the [Foxo v0.7.1 portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip) and extract it to a writable folder. Skip this step if Foxo is already installed.
+1. Download the [Foxo v0.7.2 portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) and extract it to a writable folder. Skip this step if Foxo is already installed.
 2. The portable ZIP includes the Japanese–Simplified Chinese glossary and both Japanese OCR models.
 3. Click **Translate screen**. If prompted, choose **Select folder and start** and select the folder containing `Foxo.exe`. The optimizer remembers it for the next launch. If you move Foxo, use **Foxo setup and location** in Options.
 
@@ -194,7 +196,7 @@ Run `Foxo.exe` from its folder. If it starts, select that folder under **Options
 
 **How do I update Foxo separately?**
 
-Check for updates in Foxo under **Settings → Software updates**. To update manually, close Foxo and replace only `Foxo.exe` with the [v0.7.1 executable](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe). Keep the configuration, glossary and models.
+Check for updates in Foxo under **Settings → Software updates**. To update manually, close Foxo and replace only `Foxo.exe` with the [v0.7.2 executable](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe). Keep the configuration, glossary and models.
 
 **What if a model fails to load or no text is recognized?**
 

@@ -2,6 +2,8 @@
 
 Windows x64 圖形介面正式版。請對照 `SHA256SUMS.txt` 驗證 ZIP，完整解壓縮到新資料夾，執行 `Optimizer.exe`。請保留舊版與還原紀錄。沿用專案原本的自我簽署憑證。Foxo 和 BAT 工具請另行下載。
 
+**Foxo v0.7.2** · 日文翻譯為簡體中文 · [Windows x64 可攜版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新程式](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 [English](RELEASE-NOTES.md) · [日本語](RELEASE-NOTES.ja.md) · **繁體中文** · [简体中文](RELEASE-NOTES.zh-CN.md)
 
 **[加入 Discord 社群](https://discord.gg/vSjsTCJsfH)**

@@ -20,6 +20,8 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 [English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
 
+Foxo 単体 v0.7.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
+
 ZIP ファイルの中身をすべて書き込み可能なフォルダーに展開し、`Optimizer.exe` を起動してください。このバージョンは Windows 用の GUI 版です。Foxo と BAT 版は別途ダウンロードしてください。
 
 ### GeForce RTX をお使いの方へ
@@ -180,7 +182,7 @@ PC 版『アズールプロミリア』でよくある次の 2 つの問題に�
 
 「画面翻訳」から Foxo を起動すると、ゲーム画面の日本語を簡体字中国語に翻訳できます。
 
-1. [Foxo v0.7.1 ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo-OCR-JP-win-x64-v0.7.1.zip) をダウンロードし、書き込み可能なフォルダーに展開してください。すでに Foxo をお使いの場合は、この手順を省略できます。
+1. [Foxo v0.7.2 ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) をダウンロードし、書き込み可能なフォルダーに展開してください。すでに Foxo をお使いの場合は、この手順を省略できます。
 2. ポータブル版には、日本語から簡体字中国語への翻訳に使う辞書と、2 種類の日本語 OCR モデルが含まれています。
 3. 「画面翻訳」をクリックします。案内が表示されたら「フォルダーを選んで起動」をクリックし、`Foxo.exe` があるフォルダーを選んでください。次回からは直接起動できます。Foxo のフォルダーを移動した場合は、設定の「Foxo の導入と保存先」から選び直せます。
 
@@ -200,7 +202,7 @@ Foxo のフォルダーにある `Foxo.exe` を直接起動してください。
 
 **Foxo だけを更新するには？**
 
-Foxo の設定からソフトウェアの更新を確認できます。手動で更新する場合は Foxo を終了し、[v0.7.1 の実行ファイル](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.1/Foxo.exe) で `Foxo.exe` だけを置き換えてください。設定、辞書、モデルはそのまま残してください。
+Foxo の設定からソフトウェアの更新を確認できます。手動で更新する場合は Foxo を終了し、[v0.7.2 の実行ファイル](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe) で `Foxo.exe` だけを置き換えてください。設定、辞書、モデルはそのまま残してください。
 
 **モデルを読み込めない、または文字を認識できない場合は？**
 
