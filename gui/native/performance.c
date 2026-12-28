@@ -403,6 +403,25 @@ static BOOL rollback_settings(BeforeSystem *s) {
     return recovered;
 }
 
+// Keep the launch transaction open briefly. A PID can appear and disappear
+// between two UI updates. Observe only the selected game, never stop it.
+static BOOL confirm_new_game(const Client *c, DWORD pid, ULONGLONG deadline) {
+    ULONGLONG now=GetTickCount64();
+    if (now>=deadline) return failure(c->exe, WAIT_TIMEOUT);
+    DWORD ms=(DWORD)min(deadline-now,2000ULL);
+    HANDLE process=OpenProcess(SYNCHRONIZE,FALSE,pid);
+    HANDLE handles[]={cancelMonitor,process};
+    // A restricted client may deny SYNCHRONIZE. Recheck its exact image path below.
+    DWORD result=WaitForMultipleObjects(process ? 2 : 1,handles,FALSE,ms);
+    DWORD err=GetLastError();
+    if (process) CloseHandle(process);
+    if (result==WAIT_FAILED) return failure(c->exe,err);
+    if (result==WAIT_OBJECT_0) return failure(c->exe,ERROR_CANCELLED);
+    if (result!=WAIT_TIMEOUT || process_id(c->exe)!=pid)
+        return failure(c->exe,ERROR_PROCESS_ABORTED);
+    return TRUE;
+}
+
 static BOOL run_settings(const Job *j, BeforeSystem *before) {
     if (j->action == SETUP || j->action == REMOVE_SETUP) {
         if (j->action == SETUP && !disable_capture(before))
@@ -454,7 +473,8 @@ static BOOL run_settings(const Job *j, BeforeSystem *before) {
     }
     if (j->action == TUNE)
         return !j->wsl || run_system(L"wsl.exe", L"--shutdown", NULL);
-    if (start && !process_id(c.exe)) {
+    BOOL newGame = start && !process_id(c.exe);
+    if (newGame) {
         const wchar_t *exe = j->compatibilityMode ? c.launcher : c.exe;
         const wchar_t *args = L"";
         if (!j->compatibilityMode)
@@ -481,6 +501,8 @@ static BOOL run_settings(const Job *j, BeforeSystem *before) {
             return failure(c.exe, ERROR_CANCELLED);
     if (!pid && !(acceptLauncher && process_id(c.launcher)))
         return failure(c.exe, WAIT_TIMEOUT);
+    if (newGame && pid && !launchOnly && !confirm_new_game(&c,pid,end))
+        return FALSE;
     if (!launchOnly && !remember_priority(before, &c, j->priority))
         return FALSE;
     if (j->action == FOXO) {

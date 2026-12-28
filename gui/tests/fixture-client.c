@@ -33,6 +33,13 @@ int WINAPI wWinMain(HINSTANCE h, HINSTANCE prev, PWSTR args, int show) {
         if (wcscmp(args, expected))
             return 3;
     }
+    if (!launcher && !_wcsnicmp(name,L"AzurPromilia",11)) {
+        PathCombineW(p,dir,L"exit-during-start");
+        if (GetFileAttributesW(p)!=INVALID_FILE_ATTRIBUTES) {
+            Sleep(1100);
+            return 37;
+        }
+    }
     if (launcher) {
         PathCombineW(p, dir, L"spawn-game");
         if (GetFileAttributesW(p) != INVALID_FILE_ATTRIBUTES) {

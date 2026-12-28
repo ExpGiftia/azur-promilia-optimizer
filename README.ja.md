@@ -8,7 +8,7 @@
 
 Windows でゲームの起動設定を調整し、シェーダーキャッシュを管理できます。カクつきが気になるときは、CPU、メモリ、GPU の使用状況を記録して原因を調べられます。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Windows 版 v2.3.1 をダウンロード</a> · <a href="docs/MAC-v1.1.0-mac.ja.md">Mac 版 v1.1.0 のご案内</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#バージョン履歴">バージョン履歴</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Windows 版 v2.3.2 をダウンロード</a> · <a href="docs/MAC-v2.3.2.ja.md">Mac 版 v2.3.2 のご案内</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#バージョン履歴">バージョン履歴</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <strong>日本語</strong>
 
@@ -16,13 +16,13 @@ Windows でゲームの起動設定を調整し、シェーダーキャッシュ
 
 </div>
 
-## [Windows x64 v2.3.1 · 正式版](./RELEASE-NOTES.ja.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/SHA256SUMS.txt)
+## [Windows x64 v2.3.2 · 正式版](./RELEASE-NOTES.ja.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt)
 
-[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-zh-TW.zip)
 
 Foxo 単体 v0.7.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新用 EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
 
-ZIP ファイルの中身をすべて書き込み可能なフォルダーに展開し、`Optimizer.exe` を起動してください。このバージョンは Windows 用の GUI 版です。Foxo と BAT 版は別途ダウンロードしてください。
+ZIP ファイルの中身をすべて書き込み可能なフォルダーに展開し、`Optimizer.exe` を起動してください。Windows 用の ZIP ファイルには GUI 版が含まれています。Foxo と BAT 版は別途ダウンロードしてください。
 
 ### GeForce RTX をお使いの方へ
 
@@ -67,9 +67,12 @@ RAM ディスクは任意の機能です。ご利用になる場合は、先に[
 
 旧バージョンで RAM ディスクを作成した場合は、旧バージョンの復元機能で元の状態に戻してから、新しいバージョンで RAM ディスクを作成し直してください。これにより、ログオン時に実行されるスクリプトが更新されます。
 
-## [Mac 版 v1.1.0 · 日本版専用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+## [Mac 版 v2.3.2 · 日本版専用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2)
 
-[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [動作環境と検証結果](docs/MAC-v1.1.0-mac.ja.md) · [使い方](tools/mac-test-kit/README.ja.md) · [ソースコードとテスト](tools/mac-test-kit/) · [過去の検証記録](docs/MAC-SUPPORT.ja.md)
+Mac では日本版用に Wine の修正を適用したボトルを作成できます。修正済みのボトルも引き続き使えます。フレーム時間とキャッシュの変化を記録する機能を追加しました。通常の CrossOver では 4 通りの単体テストに成功しました。Wine 修正モードでは、超解像機能は外部 MetalFX プレビューのみご利用いただけます。ログイン、マップへの移動、プレイ中のフレームレートは未確認です。
+
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/Azur-Promilia-JP-v2.3.2-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt) · [動作環境と検証結果](docs/MAC-v2.3.2.ja.md) · [使い方](tools/mac-test-kit/README.ja.md) · [ソースコードとテスト](tools/mac-test-kit/) · [過去の検証記録](docs/MAC-SUPPORT.ja.md)
 
 Apple M シリーズ搭載の Mac で、CrossOver を使って日本版のゲーム環境を複製するための専用ツールです。描画方式は DXMT と D3DMetal から選べます。macOS 13 以降、Rosetta 2、CrossOver、日本版のゲームクライアントをご用意ください。MetalFX の外部プレビューをご利用の場合は、macOS 15.2 以降が必要です。
 
@@ -121,10 +124,11 @@ Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/rel
 ## バージョン履歴
 
 <details>
-<summary>Windows 版の一覧（新しい順） · v2.3.1</summary>
+<summary>Windows 版の一覧（新しい順） · v2.3.2</summary>
 
 | バージョン | 種類 | 主な変更点 |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Windows x64 | Windows 版と Mac 版を同時に公開。従来の機能を維持 |
 | [v2.3.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) | GUI 正式版 | XXMI の解説動画と起動ボタンを追加。GeForce RTX 向けに NVIDIA App の推奨設定を掲載 |
 | [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | GUI 正式版 | 台湾版ランチャーの検出と RAM ディスクのバックグラウンド処理を修正 |
 | [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 | 最適化に失敗した際の設定の復元と Foxo 同梱版の配布 |
@@ -150,10 +154,11 @@ Foxo 単体 v0.6.2 · [ポータブル版](https://github.com/ExpGiftia/Foxo/rel
 </details>
 
 <details>
-<summary>Mac 版と過去の検証版（新しい順） · v1.1.0-mac</summary>
+<summary>Mac 版と過去の検証版（新しい順） · v2.3.2</summary>
 
 | バージョン | 種類 | 主な変更点 |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Mac ARM64 | 日本版向けの Wine の修正とフレーム時間・キャッシュの記録 |
 | [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | Apple シリコン搭載 Mac 向け日本版ツール | [4 言語の画面表示、DXMT と D3DMetal の切り替え、MetalFX の外部プレビューに対応](docs/MAC-v1.1.0-mac.ja.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日本版検証ツール | 日本版の動作検証ツールと 4 言語の導入ガイド |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac ベータ版 | 導入・レポート作成・削除を SwiftUI アプリに集約 |
@@ -194,7 +199,7 @@ BAT の［5］では Foxo のソース版を使用します。セットアップ
 
 **どの ZIP を選べばよいですか？**
 
-ご希望の言語の v2.3.1 をダウンロードしてください。翻訳機能を使う場合は Foxo も別途ご用意ください。旧版の v2.2.7 同梱版（Full）には Foxo v0.6.2 が含まれています。
+ご希望の言語の v2.3.2 をダウンロードしてください。翻訳機能を使う場合は Foxo も別途ご用意ください。旧版の v2.2.7 同梱版（Full）には Foxo v0.6.2 が含まれています。
 
 **「画面翻訳」が反応しない、または旧版が開く場合は？**
 

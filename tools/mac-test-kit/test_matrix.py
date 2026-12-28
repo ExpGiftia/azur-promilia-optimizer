@@ -11,7 +11,15 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('app', type=Path)
 parser.add_argument('probes', type=Path)
 parser.add_argument('--sr-only', action='store_true', help='Skip optional neural rendering diagnostics')
+parser.add_argument('--bottle', type=Path)
+parser.add_argument('--manager', type=Path)
+parser.add_argument('--fixed', action='store_true', help='Test external MetalFX and stale native preferences on W13')
 args = parser.parse_args()
+if bool(args.bottle) != bool(args.manager) or (args.fixed and not args.bottle):
+    parser.error("provide --bottle and --manager together for isolated tests")
+prefs = ['-JP.fx.measure', 'NO', '-JP.fx.wineMode', '2' if args.fixed else '0']
+if args.bottle:
+    prefs += ['-JP.external.bottle', args.bottle.resolve(), '-JP.external.manager', args.manager.resolve()]
 app = args.app.resolve()
 probes = args.probes.resolve()
 cx = Path('/Applications/CrossOver.app')
@@ -40,12 +48,15 @@ def require(data, *items):
             raise RuntimeError(f'missing {item}')
 
 
-for backend in ('dxmt', 'd3dmetal'):
-    for native in (True, False):
+for backend in (('dxmt',) if args.fixed else ('dxmt', 'd3dmetal')):
+    for request_native in (False, True):
+        native = request_native and not args.fixed
+        if args.fixed and request_native:
+            print('Stale SR preference must be ignored on W13')
         print('\n', backend, 'in-game SR' if native else 'external MetalFX', flush=True)
         setup = run([app, '--jp-deploy', '-JP.external.backend', backend,
-                     '-CrossOver.' + backend, cx, '-JP.fx.native', 'YES' if native else 'NO',
-                     '-JP.fx.sync', 'YES', '-JP.fx.high', 'YES'], report=False)
+                     '-CrossOver.' + backend, cx, '-JP.fx.native', 'YES' if request_native else 'NO',
+                     '-JP.fx.sync', 'YES', '-JP.fx.high', 'YES', *prefs], report=False)
         fields = dict(line.split('=', 1) for line in setup.splitlines() if '=' in line)
         profile, env = fields['PROFILE'], fields['ENV']
         seen.add(profile)
@@ -73,4 +84,4 @@ for backend in ('dxmt', 'd3dmetal'):
             require(sr, 'Init=bad00001')
             require(run([app, '--gpu-test']), 'PASS [31, 223, 223, 31]')
         print('PASS route (DLSS 5 and gameplay excluded)', flush=True)
-print('4/4 independent routes passed')
+print('W13 external route passed, including stale SR preference' if args.fixed else '4/4 independent routes passed')

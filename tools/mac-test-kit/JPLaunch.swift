@@ -4,6 +4,7 @@ import AppKit
 struct JPLaunch {
     let cx: String, bottle: String, xxmi: String, backend: String
     var graphics:String?=nil
+    var monitor:String?=nil
     static let managerName = "XXMI Launcher.exe"
     static let jpName = "AZUPRO_JP_Gamelauncher.exe"
     static var managerBottle:String {
@@ -60,6 +61,7 @@ struct JPLaunch {
         }
     }
     func start(_ exe:String,_ args:[String],wait:Bool=false) throws {
+        if exe=="/usr/bin/python3" {try ReleaseCheck.requireValid()}
         let p=Process()
         p.executableURL=URL(fileURLWithPath:exe); p.arguments=args
         p.standardInput=FileHandle.nullDevice
@@ -100,7 +102,11 @@ struct JPLaunch {
             try start(wine,["--bottle",bx,"--env","PYGLET_SHADOW_WINDOW=false","--workdir",(xxmi as NSString).deletingLastPathComponent,"--wait-children","--",xxmi,"--"])
         }
         if !jpRunning {
-            try start(wine,["--bottle",bottle,"--env",graphics ?? ("CX_GRAPHICS_BACKEND="+backend),"--workdir",(launcher as NSString).deletingLastPathComponent,"--wait-children","--",launcher,"--disable-gpu"])
+            let args=["--bottle",bottle,"--env",graphics ?? ("CX_GRAPHICS_BACKEND="+backend),"--workdir",(launcher as NSString).deletingLastPathComponent,"--wait-children","--",launcher,"--disable-gpu"]
+            if let monitor {
+                guard let file=Bundle.main.path(forResource:"jp_metrics",ofType:"py") else {throw JPError(L(.measureError))}
+                try start("/usr/bin/python3",["-EsB",file,"run",bottle,monitor,wine]+args)
+            } else {try start(wine,args)}
         }
         Thread.sleep(forTimeInterval:2)
         let after=Self.command(["-Aww","-o","args="])
@@ -140,6 +146,8 @@ struct ExternalPanel:View {
     @AppStorage("JP.fx.sync") var sync=true
     @AppStorage("JP.fx.high") var high=true
     @AppStorage("JP.fx.native") var native=true
+    @AppStorage("JP.fx.wineMode") var fixMode=0
+    @AppStorage("JP.fx.measure") var measure=false
     @AppStorage("JP.external.bottle") var jp=""
     @AppStorage("JP.external.manager") var xx=""
     @AppStorage("JP.external.backend") var backend="dxmt"
@@ -156,9 +164,10 @@ struct ExternalPanel:View {
         }
     }
     var body:some View{
-        let plan=JPLaunch(cx:m.runtime(for:backend),bottle:jp,xxmi:xx,backend:backend)
-        let profile=JPProfile(source:plan,sync:sync,high:high,native:native)
-        VStack(alignment:.leading,spacing:12) {
+        let selected=fixMode==0 ? backend:"dxmt"
+        let plan=JPLaunch(cx:m.runtime(for:selected),bottle:jp,xxmi:xx,backend:selected)
+        let profile=JPProfile(source:plan,sync:sync,high:high,native:native,fixMode:fixMode,measure:measure)
+        VStack(alignment:.leading,spacing:8) {
             HStack(spacing:14) {
                 Image(nsImage:NSApplication.shared.applicationIconImage).resizable().frame(width:58,height:58)
                 VStack(alignment:.leading){Text(L(.jpTitle)).font(.title.bold());Text("Yostar  /  CrossOver  /  ARM64").foregroundStyle(.secondary)}
@@ -166,42 +175,66 @@ struct ExternalPanel:View {
                 Text(L(.jpTag)).font(.caption.bold()).foregroundStyle(.blue)
             }
             GroupBox {
-                VStack(spacing:12) {
+                VStack(spacing:8) {
                     HStack {
                         Text("CrossOver").frame(width:115,alignment:.leading)
                         Text(plan.cx.isEmpty ? L(.missingRuntime) : (plan.cx as NSString).lastPathComponent)
                             .foregroundStyle(.secondary).help(plan.cx)
                         Spacer()
-                        Button(L(.browse)){m.api=Backend(rawValue:backend) ?? .d3dmetal; m.choose(true)}
+                        Button(L(.browse)){m.api=Backend(rawValue:selected) ?? .d3dmetal; m.choose(true)}
                     }
                     Divider()
                     path(L(.jpBottle),$jp,true);Divider()
                     path(L(.manager),$xx,false);Divider()
-                    Picker(L(.backend),selection:$backend){ Text("DXMT").tag("dxmt");Text("D3DMetal").tag("d3dmetal") }.pickerStyle(.segmented)
+                    Picker("Wine",selection:$fixMode){
+                        Text("CrossOver").tag(0)
+                        Text(L(.wineReuse)).tag(1)
+                        Text(L(.wineClone)).tag(2)
+                    }.pickerStyle(.segmented)
+                    if fixMode==0 {
+                        Picker(L(.backend),selection:$backend){ Text("DXMT").tag("dxmt");Text("D3DMetal").tag("d3dmetal") }.pickerStyle(.segmented)
+                    } else {Text(L(.wineNote)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)}
+                    if !profile.repaired {
                     Picker(L(.scaling),selection:$native){
                         Text(L(.internalSR)).tag(true)
                         Text(L(.externalSR)).tag(false)
                     }.pickerStyle(.segmented)
+                    } else {
+                        Label(L(.fixSR),systemImage:"display").font(.callout)
+                    }
+                    if fixMode != 1 {
                     HStack {
                         Toggle("MSync",isOn:$sync)
                         Spacer()
                         Toggle(L(.highDPI),isOn:$high)
                     }.toggleStyle(.switch)
+                    }
+                    HStack {
+                        Toggle(L(.measure),isOn:$measure).toggleStyle(.switch)
+                        Spacer()
+                        Button(L(.reports)){
+                            do {
+                                try fm.createDirectory(at:profile.monitorRoot,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+                                NSWorkspace.shared.open(profile.monitorRoot)
+                                fx.message=profile.latestReport()
+                            } catch {fx.message=error.localizedDescription}
+                        }
+                    }
                 }.padding(10)
             }
-            Text(native ? L(.bridgeHint,backend == "dxmt" ? "DXMT" : "D3DMetal") : L(.externalHint))
+            Text(fixMode==1 ? L(.wineKeep) : (profile.useNative ? L(.bridgeHint,selected == "dxmt" ? "DXMT" : "D3DMetal") : L(.externalHint)))
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             HStack {
-                Button(L(.deploy)){fx.perform {try profile.deploy()}}
+                if fixMode != 1 {Button(L(.deploy)){fx.perform {try profile.deploy()}}}
                 Button(L(.pair)){fx.perform {try profile.launch()} }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-                Button(L(.paths)){fx.perform {try plan.run(checkOnly:true)}}
+                Button(L(.paths)){fx.perform {try profile.check()}}
                 Spacer()
                 if fx.working {ProgressView().controlSize(.small)}
             }.controlSize(.large)
-            Text(L(.cloneHint)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+            Text(measure ? L(.measureHint) : (fixMode==1 ? L(.wineOKHint):L(.cloneHint))).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             Divider()
             HStack {
-                Button(L(.pickWindow)){fx.show()}.disabled(native)
+                Button(L(.pickWindow)){fx.show()}.disabled(profile.useNative)
                 Button(L(.gpuTest)){fx.perform { try Spatial.test().replacingOccurrences(of:" PASS ",with:" "+L(.pass)+" ") }}
                 Spacer()
                 Button(L(.showCopy)){NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath:profile.destination)])}.disabled(!fm.fileExists(atPath:profile.destination))
@@ -209,7 +242,7 @@ struct ExternalPanel:View {
             Text(fx.message).font(.callout).lineLimit(4).help(fx.message).textSelection(.enabled).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).padding(.horizontal,12).background(Color.secondary.opacity(0.08),in:RoundedRectangle(cornerRadius:10))
         }.disabled(fx.working || m.busy).padding(24).frame(width:644)
         .onAppear {
-            if !native, CommandLine.arguments.contains("--measure-jp"), !fx.autoPicked {
+            if !profile.useNative, CommandLine.arguments.contains("--measure-jp"), !fx.autoPicked {
                 fx.autoPicked=true
                 DispatchQueue.main.asyncAfter(deadline:.now()+0.8) {fx.show()}
             }
@@ -219,6 +252,7 @@ struct ExternalPanel:View {
 
 struct IntroPanel:View {
     let enter:()->Void
+    @AppStorage("JP.fx.wineMode") var fixMode=0
     private func row(_ icon:String,_ title:String,_ detail:String)->some View {
         HStack(alignment:.top,spacing:13) {
             Image(systemName:icon).font(.title2).foregroundStyle(.blue).frame(width:28)
@@ -238,16 +272,16 @@ struct IntroPanel:View {
                 }
             }
             VStack(alignment:.leading,spacing:8) {
-                Text(L(.pipeline)).font(.title3.bold())
-                Text(L(.flow))
+                Text(fixMode==0 ? L(.pipeline):L(.fixSR)).font(.title3.bold())
+                Text(fixMode==0 ? L(.flow):L(.wineNote))
                     .font(.callout).fixedSize(horizontal:false,vertical:true)
             }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
                 .background(Color.accentColor.opacity(0.09),in:RoundedRectangle(cornerRadius:12))
-            row("1.circle",L(.selectDXMT),L(.choosePath))
+            row("1.circle",fixMode==0 ? L(.selectDXMT):L(.jpBottle),fixMode==0 ? L(.choosePath):L(.wineOKHint))
             row("2.circle",L(.fromYostar),L(.pairHint))
-            row("3.circle",L(.enableDLSS),L(.menuHint))
+            row("3.circle",fixMode==0 ? L(.enableDLSS):L(.pickWindow),fixMode==0 ? L(.menuHint):L(.externalHint))
             Divider()
-            row("questionmark.circle",L(.missingDLSS),L(.alternatives))
+            if fixMode==0 {row("questionmark.circle",L(.missingDLSS),L(.alternatives))}
             Text(L(.windowsGuide))
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             HStack {
@@ -261,11 +295,12 @@ struct IntroPanel:View {
 }
 
 struct ResultsPanel:View {
+    @AppStorage("JP.fx.wineMode") var fixMode=0
     var body:some View {
         VStack(alignment:.leading,spacing:16) {
             Text(L(.compat)).font(.title.bold())
             Text("Apple M4  ·  macOS 27.2.1  ·  CrossOver 26.3").foregroundStyle(.secondary)
-            GroupBox {
+            if fixMode==0 { GroupBox {
                 Grid(alignment:.leading,horizontalSpacing:22,verticalSpacing:12) {
                     GridRow {Text(L(.independentTest)).bold();Text("DXMT").bold();Text("D3DMetal").bold()}
                     Divider()
@@ -274,11 +309,12 @@ struct ResultsPanel:View {
                     GridRow {Text(L(.externalTest));Text(L(.pass));Text(L(.pass))}
                     GridRow {Text(L(.device));Text(L(.unavailable));Text(L(.available))}
                 }.padding(14)
-            }
+            } }
             Text(L(.limits)).fixedSize(horizontal:false,vertical:true)
+            Text(L(.fixSR)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             Divider()
             Text(L(.testHow)).font(.headline)
-            Text(L(.checkSR)).fixedSize(horizontal:false,vertical:true)
+            if fixMode==0 {Text(L(.checkSR)).fixedSize(horizontal:false,vertical:true)}
             Text(L(.checkExternal)).fixedSize(horizontal:false,vertical:true)
             Link(L(.cxDocs),destination:URL(string:"https://support.codeweavers.com/advanced-settings-in-crossover-mac-26")!)
         }.padding(24).frame(width:644)

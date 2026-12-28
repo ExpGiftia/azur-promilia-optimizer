@@ -100,7 +100,7 @@ func detectedApp() -> String {
         log=""
         busy=true; failed=false; task=process
         status=launch ? L(.starting)+api.label+"…" : L(.checkFiles)
-        do { try process.run() } catch {
+        do { try ReleaseCheck.requireValid(); try process.run() } catch {
             status=error.localizedDescription; failed=true;busy=false;task=nil;return
         }
         if action=="--remove" {try? input.fileHandleForWriting.write(contentsOf:Data("MOVE\n".utf8))}
@@ -315,6 +315,27 @@ struct JPHome: View {
     @State private var tab=CommandLine.arguments.contains("--measure-jp") ? 1 : 0
     init() {
         let args=CommandLine.arguments
+        do { try ReleaseCheck.requireValid() }
+        catch {
+            let message=L(.badRelease)
+            if args.dropFirst().contains(where:{$0.hasPrefix("--")}) {
+                FileHandle.standardError.write(Data((message+"\n").utf8))
+            } else {
+                let alert=NSAlert()
+                alert.messageText=message
+                alert.alertStyle = .critical
+                alert.runModal()
+            }
+            exit(65)
+        }
+        if args.contains("--self-check") {
+            #if AP_SIGNED_RELEASE
+            print("PASS AP-INTL-ES256-V1 2.3.2 14 mac-arm64 jp")
+            exit(0)
+            #else
+            exit(78)
+            #endif
+        }
         if args.contains("--jp-deploy") || args.contains("--gpu-test") || args.contains("--jp-check") || args.contains("--jp-pair") {
             do {
                 if args.contains("--gpu-test") { print(try Spatial.test()) }
@@ -322,12 +343,14 @@ struct JPHome: View {
                     let d=UserDefaults.standard
                     let selectedBackend=d.string(forKey:"JP.external.backend") ?? "dxmt"
                     let jp=JPLaunch(cx:d.string(forKey:"CrossOver."+selectedBackend) ?? detectedApp(),bottle:d.string(forKey:"JP.external.bottle") ?? "",xxmi:d.string(forKey:"JP.external.manager") ?? "",backend:d.string(forKey:"JP.external.backend") ?? "dxmt")
-                    let profile=JPProfile(source:jp,sync:d.object(forKey:"JP.fx.sync") == nil || d.bool(forKey:"JP.fx.sync"),high:d.object(forKey:"JP.fx.high") == nil || d.bool(forKey:"JP.fx.high"),native:d.object(forKey:"JP.fx.native") == nil || d.bool(forKey:"JP.fx.native"))
+                    let profile=JPProfile(source:jp,sync:d.object(forKey:"JP.fx.sync") == nil || d.bool(forKey:"JP.fx.sync"),high:d.object(forKey:"JP.fx.high") == nil || d.bool(forKey:"JP.fx.high"),native:d.object(forKey:"JP.fx.native") == nil || d.bool(forKey:"JP.fx.native"),fixMode:d.integer(forKey:"JP.fx.wineMode"),measure:d.bool(forKey:"JP.fx.measure"))
                     if args.contains("--jp-deploy") {
                         print(try profile.deploy())
                         print("PROFILE="+profile.destination)
                         print("ENV="+profile.variables)
-                    } else {print(try jp.run(checkOnly:args.contains("--jp-check")))}
+                    } else if args.contains("--jp-check") {print(try profile.check())}
+                    else if profile.repaired || profile.measure {print(try profile.launch())}
+                    else {print(try jp.run())}
                 }
                 exit(0)
             } catch { print(error.localizedDescription); exit(1) }

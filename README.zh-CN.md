@@ -8,7 +8,7 @@
 
 在 Windows 上调整游戏启动设置、管理着色器缓存，并记录 CPU、内存和显卡占用，排查游戏卡顿。
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载 Windows v2.3.1</a> · <a href="docs/MAC-v1.1.0-mac.zh-CN.md">Mac v1.1.0 指南</a> · <a href="#快速开始">快速开始</a> · <a href="#版本记录">版本记录</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">下载 Windows v2.3.2</a> · <a href="docs/MAC-v2.3.2.zh-CN.md">Mac v2.3.2 指南</a> · <a href="#快速开始">快速开始</a> · <a href="#版本记录">版本记录</a>
 
 <strong>简体中文</strong> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <a href="./README.md" lang="en">English</a> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -16,13 +16,13 @@
 
 </div>
 
-## [Windows x64 v2.3.1 · 正式版](./RELEASE-NOTES.zh-CN.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/SHA256SUMS.txt)
+## [Windows x64 v2.3.2 · 正式版](./RELEASE-NOTES.zh-CN.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt)
 
-[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-zh-TW.zip)
 
 单独下载 Foxo v0.7.2 · [完整便携包](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [更新程序](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
 
-将 ZIP 完整解压到可写入的目录，运行 `Optimizer.exe`。本版仅含 Windows 图形界面，Foxo 和 BAT 工具需单独下载。
+将 ZIP 完整解压到可写入的目录，运行 `Optimizer.exe`。Windows 压缩包仅含 Windows 图形界面，Foxo 和 BAT 工具需单独下载。
 
 ### NVIDIA 显卡推荐设置
 
@@ -67,9 +67,12 @@
 
 旧版已安装内存盘的用户，请先用旧版还原，再用新版重新创建，才能更新登录重建脚本。
 
-## [Mac 版 v1.1.0 · 日服专用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+## [Mac 版 v2.3.2 · 日服专用](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2)
 
-[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [安装条件与测试结果](docs/MAC-v1.1.0-mac.zh-CN.md) · [使用说明](tools/mac-test-kit/使用说明.md) · [源码与测试](tools/mac-test-kit/) · [历次测试记录](docs/MAC-SUPPORT.zh-CN.md)
+Mac 日服新增 Wine 修复副本和沿用现有修复容器两种方式，可选记录帧时间和缓存变化。标准 CrossOver 四组独立图形测试通过。Wine 修复模式只提供外部 MetalFX 预览。登录、进地图和实际帧率待确认。
+
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/Azur-Promilia-JP-v2.3.2-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt) · [安装条件与测试结果](docs/MAC-v2.3.2.zh-CN.md) · [使用说明](tools/mac-test-kit/使用说明.md) · [源码与测试](tools/mac-test-kit/) · [历次测试记录](docs/MAC-SUPPORT.zh-CN.md)
 
 这款独立工具可在 Apple M 系列 Mac 上通过 CrossOver 创建日服游戏环境的副本，支持切换 DXMT 和 D3DMetal，也可使用 MetalFX 外部预览。请先准备 macOS 13 或更高版本、Rosetta 2、CrossOver 和日服客户端。外部预览需要 macOS 15.2 或更高版本。
 
@@ -119,10 +122,11 @@ M4 已通过四组独立图形测试。游戏登录、实际游玩和游戏内�
 ## 版本记录
 
 <details>
-<summary>Windows 版本（从新到旧） · v2.3.1</summary>
+<summary>Windows 版本（从新到旧） · v2.3.2</summary>
 
 | 版本 | 类型 | 主要改动 |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Windows x64 | Windows 与 Mac 同版发布，保留原有功能 |
 | [v2.3.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) | GUI 正式版 | 新增 XXMI 教程和管理器入口，补充 GeForce RTX 显卡的 NVIDIA App 设置建议 |
 | [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | GUI 正式版 | 修复台服启动器识别和内存盘后台窗口闪现问题 |
 | [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | GUI 正式版 | 优化失败时还原设置，另提供 Foxo 完整包 |
@@ -148,10 +152,11 @@ M4 已通过四组独立图形测试。游戏登录、实际游玩和游戏内�
 </details>
 
 <details>
-<summary>Mac 版本和历次测试（从新到旧） · v1.1.0-mac</summary>
+<summary>Mac 版本和历次测试（从新到旧） · v2.3.2</summary>
 
 | 版本 | 类型 | 主要改动 |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Mac ARM64 | 日服 Wine 修复、帧时间与缓存对照 |
 | [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | Apple 芯片 Mac 日服工具 | [支持四语界面、DXMT 与 D3DMetal 切换和 MetalFX 外部预览](docs/MAC-v1.1.0-mac.zh-CN.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | 日服测试工具 | 日服测试工具和四语安装指南 |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac 测试版 | 用 SwiftUI 整合部署、报告和移除功能 |
@@ -190,7 +195,7 @@ BAT 选项 5 使用 Foxo 源码环境，安装步骤见 [v1.1.0 指南](https://
 
 **应该下载哪个包？**
 
-请选择对应语言的 v2.3.1 ZIP。需要翻译时，另行下载 Foxo。旧版 v2.2.7 的完整包（Full）内含 Foxo v0.6.2。
+请选择对应语言的 v2.3.2 ZIP。需要翻译时，另行下载 Foxo。旧版 v2.2.7 的完整包（Full）内含 Foxo v0.6.2。
 
 **点击「屏幕翻译」没有反应，或打开了旧版怎么办？**
 

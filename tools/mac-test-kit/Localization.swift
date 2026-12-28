@@ -43,6 +43,21 @@ func L(_ key: Message, _ values: Any...) -> String {
 
 // Each row follows UILanguage.supported. Technical log lines remain verbatim.
 enum Message: CaseIterable {
+    case cacheDelta
+    case noFrames
+    case fixSR
+    case wineReuse
+    case wineClone
+    case wineNote
+    case wineKeep
+    case wineOKHint
+    case wineOK
+    case wineError
+    case measure
+    case reports
+    case measureHint
+    case measureError
+    case badRelease
     case chooseRuntime
     case chooseBottle
     case chooseManager
@@ -220,6 +235,36 @@ enum Message: CaseIterable {
     case guideMissing
     var strings: [String] {
         switch self {
+        case .cacheDelta:
+            return ["{0} 跨启动 · 保留 {1} · 元数据变化 {2} · 内容变化 {3} · 消失 {4} · 新增 {5}","{0} 跨啟動 · 保留 {1} · 中繼資料變更 {2} · 內容變更 {3} · 消失 {4} · 新增 {5}","{0} 前回終了時との比較 · 同一 {1} · 属性のみ {2} · 内容変更 {3} · 消失 {4} · 新規 {5}","{0} since last exit · unchanged {1} · metadata {2} · changed {3} · missing {4} · new {5}"]
+        case .noFrames:
+            return ["最近一次记录暂无可用的游戏帧时间。","最近一次紀錄尚無可用的遊戲幀時間。","直近の記録にはまだゲームのフレーム時間がありません。","No game frame times available for the latest session."]
+        case .fixSR:
+            return ["Wine 修复模式仅提供 DXMT 和外部 MetalFX 预览。","Wine 修復模式僅提供 DXMT 和外部 MetalFX 預覽。","Wine 修正モードでは DXMT と外部 MetalFX プレビューのみご利用いただけます。","Wine repair mode offers DXMT with external MetalFX preview only."]
+        case .wineReuse:
+            return ["沿用修复容器","沿用修復容器","修正済みを使用","Use fixed bottle"]
+        case .wineClone:
+            return ["新建修复副本","建立修復副本","修正を適用して複製","Clone with fix"]
+        case .wineNote:
+            return ["新建副本需将 dxmt-v0.81.tar.gz 放入下载文件夹。沿用模式请选择已修复的日服容器。需 CrossOver 26.3 和 Python 3.9+。","建立副本前請將 dxmt-v0.81.tar.gz 放入下載資料夾。沿用時請選擇已修復的容器。需 CrossOver 26.3 與 Python 3.9 以上。","新規作成には dxmt-v0.81.tar.gz を「ダウンロード」に保存してください。既存の修正済みボトルも選べます。CrossOver 26.3 と Python 3.9 以降が必要です。","For a new copy, save dxmt-v0.81.tar.gz in Downloads. To reuse a fix, select its bottle. Requires CrossOver 26.3 and Python 3.9+."]
+        case .wineKeep:
+            return ["沿用容器中的同步、分辨率和限帧设置。XXMI 仍在独立容器中打开。","沿用容器的同步、解析度與幀率上限設定。XXMI 仍會在獨立容器中開啟。","同期、解像度、フレームレートの上限は現在の設定を引き継ぎます。XXMI は別のボトルで開きます。","Keeps sync, DPI and frame cap settings. XXMI still opens in its own bottle."]
+        case .wineOKHint:
+            return ["游戏会在选中的容器里保存数据。启动后请在 Yostar 中手动开始。","遊戲會將資料存入選取的容器。請在 Yostar 中手動開始。","ゲームのデータは選択したボトルに保存されます。Yostar で「スタート」を押してください。","The game saves in the selected bottle. Press Start in Yostar."]
+        case .wineOK:
+            return ["本机 Wine 修复检查通过 · DXMT 0.81","本機 Wine 修復檢查通過 · DXMT 0.81","修正済みの Wine を確認しました · DXMT 0.81","Local Wine fix verified · DXMT 0.81"]
+        case .wineError:
+            return ["未能验证 Wine 修复。请检查修复容器、运行时版本和 Python。","無法驗證 Wine 修復。請檢查修復容器、執行環境版本及 Python。","修正済みの Wine を確認できません。ボトルと実行環境のバージョン、Python をご確認ください。","Could not verify the Wine fix. Check the repaired bottle, runtime versions and Python."]
+        case .measure:
+            return ["记录帧时间和缓存变化","記錄幀時間與快取變化","フレーム時間とキャッシュの変化を記録","Record frame times and cache changes"]
+        case .reports:
+            return ["查看记录","檢視紀錄","記録を開く","Open reports"]
+        case .measureHint:
+            return ["启动时开启 Metal HUD。退出后查看帧时间和缓存对照。需要 Python 3.9+。","啟動時開啟 Metal HUD。結束後可查看幀時間與快取比對結果。需要 Python 3.9 以上。","起動時に Metal HUD が有効になります。終了後に記録をご確認ください。Python 3.9 以降が必要です。","Enables Metal HUD at launch. Check timing and cache reports after quitting. Requires Python 3.9+."]
+        case .badRelease:
+            return ["应用完整性检查失败。请重新解压官方安装包，使用完整的应用。","App 完整性檢查失敗。請重新解壓縮官方安裝包，使用完整的 App。","アプリの検証に失敗しました。公式の ZIP ファイルをもう一度展開し、アプリを丸ごと入れ直してください。","App verification failed. Extract a fresh copy of the entire app from the official ZIP."]
+        case .measureError:
+            return ["准备采集失败，请检查 Python 和容器路径。","無法準備擷取，請檢查 Python 與容器路徑。","記録の準備ができません。Python とボトルの場所をご確認ください。","Could not prepare recording. Check Python and the bottle path."]
         case .guideMissing:
             return ["未找到使用说明，请重新解压完整安装包。", "找不到使用說明，請重新解壓縮完整套件。", "ガイドが見つかりません。ZIP ファイル全体をもう一度展開してください。", "The guide is missing. Extract the full ZIP again."]
         case .chooseRuntime:
@@ -337,7 +382,7 @@ enum Message: CaseIterable {
         case .windowsGuide:
             return ["DLSS 5 说明请到 Windows 版优化器，点顶部的「XXMI」查看教程。", "DLSS 5 說明請到 Windows 版最佳化工具，點上方的「XXMI」查看教學。", "DLSS 5 の解説は、Windows 版最適化ツールの「XXMI」からご覧ください。", "For the DLSS 5 tutorial, select XXMI in the Windows optimizer toolbar."]
         case .jpOnly:
-            return ["日服专用 · Mac 1.1.0", "日服專用 · Mac 1.1.0", "日本版専用 · Mac 1.1.0", "JP only · Mac 1.1.0"]
+            return ["日服专用 · Mac 2.3.2", "日服專用 · Mac 2.3.2", "日本版専用 · Mac 2.3.2", "JP only · Mac 2.3.2"]
         case .cxGuide:
             return ["CrossOver 设置说明", "CrossOver 設定說明", "CrossOver の設定", "CrossOver settings"]
         case .goSetup:

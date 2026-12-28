@@ -1746,14 +1746,36 @@ int WINAPI wWinMain(HINSTANCE h, HINSTANCE previous, PWSTR cmd, int show) {
     (void)previous;
     (void)cmd;
     SetDllDirectoryW(L"");
-    GetModuleFileNameW(NULL, self, CAP);
+    DWORD exeLen=GetModuleFileNameW(NULL, self, CAP);
+    if (!exeLen || exeLen>=CAP) return ERROR_BAD_PATHNAME;
     StringCchCopyW(appdir, CAP, self);
     PathRemoveFileSpecW(appdir);
+#if defined(AP_SIGNED_RELEASE) && !MAINLAND
+    extern BOOL check_release(void);
+    if (!SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32) || !check_release()) {
+        static const wchar_t *const reasons[] = {
+            L"Package integrity check failed. Extract the complete official ZIP to a new folder and try again.",
+            L"ファイルの検証に失敗しました。公式の ZIP ファイルを新しいフォルダーにすべて展開してから、もう一度お試しください。",
+            L"檔案完整性檢查失敗。請將官方 ZIP 完整解壓縮到新資料夾後再試一次。"
+        };
+        if (!cmd || !*cmd) MessageBoxW(NULL,reasons[DEFAULT_LANGUAGE],L"Azur Promilia",MB_ICONERROR);
+        return ERROR_INVALID_DATA;
+    }
+#endif
+    // Windows PowerShell 5.1 Start-Process appends a space. Parse all
+    // switches with the same Windows argv rules, after package verification.
+    int argc = 0;
+    wchar_t **args = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (!args) return ERROR_INVALID_PARAMETER;
+#if defined(AP_SIGNED_RELEASE) && !MAINLAND
+    if (argc == 2 && (!wcscmp(args[1], L"--self-check") || !wcscmp(args[1], L"--verify-package"))) {
+        LocalFree(args);
+        return 0;
+    }
+#endif
     resource_text(h, 101);
     resource_text(h, 102);
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
-    int argc = 0;
-    wchar_t **args = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (argc > 1) {
         int code;
         if (argc == 2 && !wcscmp(args[1], L"--xxmi-guide")) {

@@ -2,6 +2,34 @@
 * text=auto
 
 *.bat text eol=crlf
+# Keep the bytes used in the v2.3.1 Windows ZIPs independent of core.autocrlf.
+/LICENSE text eol=crlf
+/LICENSE-Foxo-Icon.txt text eol=lf
+/LICENSE-PolyForm-Noncommercial-1.0.0.md text eol=lf
+gui/ram/LICENSE text eol=lf
+gui/ram/LICENSE-CC-BY-SA-4.0.txt text eol=lf
+gui/ram/THIRD-PARTY-LICENSES.txt text eol=lf
+gui/ram/THIRD-PARTY.md text eol=lf
+docs/GUI-*.md text eol=crlf
+docs/MAC-SUPPORT.md text eol=crlf
+docs/PERFORMANCE.md text eol=crlf
+docs/SIGNING.*.md text eol=crlf
+docs/WINDOWS-XXMI*.md text eol=crlf
+gui/app.manifest text eol=lf
+gui/native/version.h text eol=lf
+gui/native/intl-files.inc text eol=lf
+gui/native/integrity.c text eol=lf
+gui/native/window.c text eol=lf
+gui/native/performance.c text eol=lf
+gui/tests/fixture-client.c text eol=lf
+gui/tests/win10.c text eol=lf
+tools/release/*.pub text eol=lf
+tools/release/*.py text eol=lf
+tools/release/*.md text eol=lf
+tools/mac-test-kit/ReleaseFiles.txt text eol=lf
+RELEASE-NOTES*.md text eol=lf
+tools/mac-test-kit/*.c text eol=lf
+tools/mac-test-kit/*.cpp text eol=lf
 tools/mac-test-kit/build.sh text eol=lf
 tools/mac-test-kit/*.command text eol=lf
 tools/mac-test-kit/*.swift text eol=lf

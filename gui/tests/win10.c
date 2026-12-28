@@ -478,6 +478,37 @@ static int exercise(const wchar_t *root) {
     stop_fixture(fixture.launcher);
     TEST(IsEqualGUID(&plan, &balanced) && capture() == MAXDWORD);
     wprintf(L"PASS locked later root, launch timeout, cache, power and missing DVR value restored\n");
+    // The game can disappear after process discovery, before startup is confirmed.
+    Path early;
+    TEST(write_sample(fixture.root,L"spawn-game",spawn));
+    TEST(write_sample(fixture.root,L"exit-during-start",early));
+    j.wait=5;
+    j.keep=TRUE;
+    BOOL accepted=execute_job(&j);
+    DWORD startError=GetLastError();
+    stop_fixture(fixture.launcher);
+    stop_fixture(fixture.exe);
+    TEST(DeleteFileW(early) && DeleteFileW(spawn));
+    TEST(!accepted && startError==ERROR_PROCESS_ABORTED);
+    TEST(file(shader) && file(another) && !file(state) && IsEqualGUID(&plan,&balanced) && capture()==MAXDWORD);
+    wprintf(L"PASS early game exit 37, rollback of power and absent DVR, cache retained\n");
+    // Test a bounded wait on an isolated suspended helper, never a user process.
+    Path helper;
+    TEST(pathjoin(helper,root,L"fixture.exe"));
+    STARTUPINFOW si={sizeof(si)};
+    PROCESS_INFORMATION pi={0};
+    TEST(CreateProcessW(helper,NULL,NULL,NULL,FALSE,CREATE_SUSPENDED,NULL,root,&si,&pi));
+    BOOL done=wait_process(pi.hProcess,100,L"fixture");
+    DWORD waitError=GetLastError(),exitCode=0;
+    TEST(GetExitCodeProcess(pi.hProcess,&exitCode));
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    TEST(!done && waitError==ERROR_TIMEOUT && exitCode==ERROR_TIMEOUT);
+    TEST(!run_system(L"cmd.exe",L"/d /c exit 37",&exitCode) && exitCode==37);
+    TEST(run_system(L"cmd.exe",L"/d /c exit 0",&exitCode) && !exitCode);
+    wprintf(L"PASS helper timeout, nonzero exit and next successful command\n");
+    j.keep=FALSE;
+    j.wait=0;
     DWORD previous = 1;
     TEST(!RegSetKeyValueW(HKEY_CURRENT_USER, dvrKey, L"AppCaptureEnabled", REG_DWORD, &previous, 4));
     deny = TRUE;

@@ -8,7 +8,7 @@
 
 Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU usage to investigate stuttering on Windows.
 
-<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download Windows v2.3.1</a> · <a href="docs/MAC-v1.1.0-mac.md">Mac v1.1.0 guide</a> · <a href="#quick-start">Quick start</a> · <a href="#version-history">Version history</a>
+<a href="https://github.com/ExpGiftia/azur-promilia-optimizer/releases/latest">Download Windows v2.3.2</a> · <a href="docs/MAC-v2.3.2.md">Mac v2.3.2 guide</a> · <a href="#quick-start">Quick start</a> · <a href="#version-history">Version history</a>
 
 <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-TW.md" lang="zh-TW">繁體中文</a> · <strong>English</strong> · <a href="./README.ja.md" lang="ja">日本語</a>
 
@@ -16,13 +16,13 @@ Adjust launch settings, manage the shader cache, and record CPU, memory, and GPU
 
 </div>
 
-## [Windows x64 v2.3.1 · Stable release](./RELEASE-NOTES.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/SHA256SUMS.txt)
+## [Windows x64 v2.3.2 · Stable release](./RELEASE-NOTES.md) · [GitHub](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt)
 
-[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.1/AzurPromilia-PC-Optimizer-GUI-v2.3.1-zh-TW.zip)
+[English ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-en.zip) · [日本語 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-ja.zip) · [繁體中文 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/AzurPromilia-PC-Optimizer-GUI-v2.3.2-zh-TW.zip)
 
 Foxo only v0.7.2 · [Portable ZIP](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo-OCR-JP-win-x64-v0.7.2.zip) · [Update EXE](https://github.com/ExpGiftia/Foxo/releases/download/v0.7.2/Foxo.exe)
 
-Extract the entire ZIP to a writable folder and run `Optimizer.exe`. This release contains the Windows GUI only. Foxo and the BAT tools are separate downloads.
+Extract the entire ZIP to a writable folder and run `Optimizer.exe`. The Windows archive contains the Windows GUI only. Foxo and the BAT tools are separate downloads.
 
 ### NVIDIA App settings for GeForce RTX
 
@@ -63,9 +63,12 @@ Close the game and launcher first. Setup, manual start and logon rebuild check f
 
 If you installed a RAM disk with an earlier version, restore it with that version and set it up again to update the logon worker.
 
-## [Mac v1.1.0 · Japanese client](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac)
+## [Mac v2.3.2 · Japanese client](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2)
 
-[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/Azur-Promilia-JP-v1.1.0-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v1.1.0-mac/SHA256SUMS.txt) · [Setup and test results](docs/MAC-v1.1.0-mac.md) · [User guide](tools/mac-test-kit/README.en.md) · [Source and tests](tools/mac-test-kit/) · [Earlier Mac tests](docs/MAC-SUPPORT.md)
+Mac JP can create a new Wine repair profile or use an existing repaired bottle. Frame timing and cache comparisons are optional. Standard CrossOver passed four standalone graphics tests. Wine repair offers external MetalFX preview only. Sign-in, gameplay and frame rate still need testing.
+
+
+[ARM64 ZIP](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/Azur-Promilia-JP-v2.3.2-mac-arm64.zip) · [SHA-256](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/download/v2.3.2/SHA256SUMS.txt) · [Setup and test results](docs/MAC-v2.3.2.md) · [User guide](tools/mac-test-kit/README.en.md) · [Source and tests](tools/mac-test-kit/) · [Earlier Mac tests](docs/MAC-SUPPORT.md)
 
 On Apple M-series Macs, this separate utility sets up a copy of the Japanese Windows client in CrossOver. It supports DXMT and D3DMetal, with an optional external MetalFX preview. You’ll need macOS 13 or later, Rosetta 2, CrossOver and your own JP client. The preview requires macOS 15.2 or later.
 
@@ -117,10 +120,11 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 ## Version history
 
 <details>
-<summary>Windows releases, newest first · v2.3.1</summary>
+<summary>Windows releases, newest first · v2.3.2</summary>
 
 | Version | Release | Highlights |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Windows x64 | Combined release with the existing Windows features |
 | [v2.3.1](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.1) | Stable GUI | Added the XXMI guide and manager button. Added NVIDIA App recommendations for GeForce RTX |
 | [v2.3.0 LTSC](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0) | Stable GUI | TW launcher detection and a fix for flashing PowerShell windows |
 | [v2.2.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.2.7) | Stable GUI | Rollback after failed optimization and optional Foxo bundles |
@@ -146,10 +150,11 @@ When turning off compatibility mode, wait 15 seconds in the confirmation dialog,
 </details>
 
 <details>
-<summary>Mac releases and earlier tests, newest first · v1.1.0-mac</summary>
+<summary>Mac releases and earlier tests, newest first · v2.3.2</summary>
 
 | Version | Release | Highlights |
 | --- | --- | --- |
+| [v2.3.2](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.2) | Mac ARM64 | JP Wine repair, timing and cache comparisons |
 | [v1.1.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.1.0-mac) | JP utility for Apple silicon | [Four interface languages, DXMT and D3DMetal options, and a MetalFX preview](docs/MAC-v1.1.0-mac.md) |
 | [v1.0.0-mac](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v1.0.0-mac) | JP test utility | JP test utility with setup guides in four languages |
 | [v2.3.0-mac-beta.7](https://github.com/ExpGiftia/azur-promilia-optimizer/releases/tag/v2.3.0-mac-beta.7) | Mac beta | SwiftUI app for setup, reports and removal |
@@ -188,7 +193,7 @@ For BAT option 5, use the Foxo source installation in the [v1.1.0 guide](https:/
 
 **Which ZIP should I download?**
 
-Use the v2.3.1 ZIP for your language. Download Foxo separately if you need translation. The older v2.2.7 Full ZIP includes Foxo v0.6.2.
+Use the v2.3.2 ZIP for your language. Download Foxo separately if you need translation. The older v2.2.7 Full ZIP includes Foxo v0.6.2.
 
 **What if Translate screen does nothing or opens an older copy?**
 

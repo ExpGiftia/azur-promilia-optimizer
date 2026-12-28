@@ -11,6 +11,33 @@ struct JPError: LocalizedError {
     var errorDescription: String? { text }
 }
 
+// ScreenCaptureKit can coalesce or drop frames. Never merge these intervals with game HUD data.
+final class WindowIntervals {
+    private var file:FileHandle?
+    private var last:[String:Double]=[:]
+    private var buffer="source,timestamp_s,interval_ms\n"
+    init(folder:URL) throws {
+        try fm.createDirectory(at:folder,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+        let path=folder.appendingPathComponent("preview-"+UUID().uuidString+".csv")
+        guard fm.createFile(atPath:path.path,contents:nil,attributes:[.posixPermissions:0o600]) else {throw JPError(L(.measureError))}
+        file=try FileHandle(forWritingTo:path)
+    }
+    func add(_ source:String,_ timestamp:Double) {
+        guard timestamp.isFinite,timestamp>0 else{return}
+        if let prior=last[source] {
+            guard timestamp>prior else{return}
+            buffer+="\(source),\(timestamp),\((timestamp-prior)*1000)\n"
+            if buffer.utf8.count>=4096 {flush()}
+        }
+        last[source]=timestamp
+    }
+    func flush(){
+        try? file?.write(contentsOf:Data(buffer.utf8))
+        buffer=""
+    }
+    deinit {flush();try? file?.close()}
+}
+
 // Private textures isolate the scaler from the lifetime and access flags of the capture surface.
 final class Spatial {
     let device: MTLDevice, queue: MTLCommandQueue, scaler: MTLFXSpatialScaler
@@ -101,6 +128,7 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
     private var cache:CVMetalTextureCache?
     private var framePending = false
     private var generation = 0
+    private var timing:WindowIntervals?
     private var observing = false
     private var kind = ""
     private var lastSample = 0.0
@@ -140,6 +168,7 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
         picker.present(using:.window)
     }
     func stop() {
+        timing=nil
         if stream != nil {report("stop source=\(kind) frames=\(completed)")}
         meter?.invalidate();meter=nil
         seen=0;presented=0;previous=(0,0,0);litCount=nil
@@ -170,6 +199,9 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
         }
         kind=JPLaunch.source(pid) ?? "unknown"
         guard kind != "unknown" else {throw JPError(L(.gone))}
+        if kind=="game",UserDefaults.standard.bool(forKey:"JP.fx.measure"){
+            timing=try WindowIntervals(folder:home.appendingPathComponent("Library/Application Support/AzurPromiliaJP/Measurements"))
+        }
         let w = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale)) & ~1
         let h = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale)) & ~1
         let fx = try Spatial(width:w,height:h)
@@ -207,6 +239,7 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
               let value=info[.status] as? Int, SCFrameStatus(rawValue:value) == .complete,
               let pix = sample.imageBuffer else {return}
         seen+=1
+        timing?.add("window",sample.presentationTimeStamp.seconds)
         guard !framePending,
               let p = pipe, let cache, let cmd = p.queue.makeCommandBuffer(),
               CVPixelBufferGetWidth(pix)==p.input.width, CVPixelBufferGetHeight(pix)==p.input.height else {return}
@@ -231,6 +264,7 @@ final class Preview: NSObject, SCContentSharingPickerObserver, SCStreamOutput, S
             DispatchQueue.main.async {
                 guard let self,self.generation==ticket else {return}
                 self.presented+=1
+                self.timing?.add("preview",d.presentedTime)
             }
         }
         cmd.present(draw)
